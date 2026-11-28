@@ -1,7 +1,7 @@
 # SEH WORLD - Play, Fun & Challenges!
 
-> Your daily dose of fun! Games, challenges, stories & more - all in one place.
-> Made with ❤️ by **Soufiane El Haddaoui**
+> Your daily dose of fun! Games, stories, points & challenges - all in one place.
+> Made with ❤️ by **Soufyane El Haddaoui**
 
 ![HTML](https://img.shields.io/badge/HTML-96.7%25-orange)
 ![CSS](https://img.shields.io/badge/CSS-3.3%25-blue)
@@ -14,30 +14,31 @@
 
 ### 👉 **[https://souf2002yane.github.io/SEH-WORLD/](https://souf2002yane.github.io/SEH-WORLD/)**
 
-Click the link and start playing! No download, no login, just fun! 🎉
+Click the link and start playing! No download needed! 🎉
 
 ---
 
-## 🎮 GAMES INSIDE - 6 EPIC GAMES!
+## 🎮 GAMES INSIDE - 6 GAMES TO TRAIN YOUR BRAIN!
 
-| Game | Players | Description |
-| :--- | :--- | :--- |
-| 🎉 **Challenge Party** | 4 Players | Random challenges, test your luck! |
-| ❌⭕ **Tic Tac Toe** | 2 Players | The classic XO game, who is smarter? |
-| ✊✋✌️ **Rock Paper Scissors** | You Vs Computer | Can you beat the computer? |
-| ♟️ **Checkers** | 2 Players | Classic board game, become a King 👑 |
-| 🧠 **Memory Game** | 1 Player | Find all matching pairs, test your memory! |
-| ❓ **Quiz - Questions** | 1 Player | Are you smart? Answer 5 questions! |
+| Game | What it trains |
+| :--- | :--- |
+| 🧠 **Memory Game** | Test your memory - Find all matching pairs! |
+| ⚡ **Reaction Game** | Test your speed - How fast can you react? |
+| 🎯 **Target Game** | Test your focus - Hit the target! |
+| 🔢 **Number Game** | Test your logic - Guess and calculate! |
+| 🎨 **Color Game** | Test your eyes - Find the right color fast! |
+| 🧩 **Puzzle Game** | Challenge your intelligence! |
 
 ---
 
 ## ✨ WHAT ELSE IS IN THE SITE?
 
 - 🏠 **MENU** - Clean and easy navigation
-- 👤 **INFO PERSONAL** - Know more about me
-- 📞 **CONTACT** - Press *CONTACT ME* on the ABOUT page to write to us
-- 🎮 **GAME** - 6 games in one place
-- 📚 **STORIES** - Read cool stories
+- 👤 **INFO PERSONAL** - Your profile, points, level and leaderboard
+- 🎮 **GAME** - 6 games in one place + Shop to unlock VIP features
+- 📚 **STORIES** - Read original motivational stories, comment and share
+- 🏆 **POINTS & LEVELS** - Play, earn points, level up from Level 1 to Level 1000
+- 👥 **INVITE FRIENDS** - Invite your friends and earn bonus points
 
 ---
 
@@ -54,7 +55,8 @@ Click the link and start playing! No download, no login, just fun! 🎉
 
 - **HTML** - Structure
 - **CSS** - Design & Style
-- **JavaScript** - Games Logic
+- **JavaScript** - Games Logic, Points, Levels and Leaderboard
+- **Google Firebase** - Accounts (Authentication) + Data (Firestore)
 - **GitHub Pages** - Hosting - Free & Fast!
 
 ---
@@ -64,26 +66,27 @@ Click the link and start playing! No download, no login, just fun! 🎉
 1. Open the link: **[SEH World](https://souf2002yane.github.io/SEH-WORLD/)**
 2. Click on **🎮 GAME** in the menu
 3. Choose your favorite game
-4. Enjoy! 😍
+4. Create an account to save your points, or play as Guest!
+5. Enjoy! 😍
 
 ---
 
 ## 🔥 WHY YOU WILL LOVE IT?
 
-> - 100% FREE
-> - No Ads
+> - 100% FREE to play
 > - No Download
 > - Works anywhere: open the link in your browser (an internet connection is needed) and start playing!
-> - New Games Every Week!
+> - Save your progress with your account
+> - New stories and improvements coming regularly!
 
 ---
 
 ## 👤 ABOUT THE CREATOR
 
-**Hi, I'm Soufiane El Haddaoui!** 👋
+**Hi, I'm Soufyane El Haddaoui!** 👋
 
 I love creating fun websites and games. This is my first big project and I'm very proud of it.
-More games and features are coming soon, stay tuned!
+I learned web development by myself, line by line, and SEH World is the result of that passion.
 
 **Follow my journey and play my games!**
 
@@ -111,16 +114,18 @@ If you like my website, please:
 
 - [Privacy Policy](https://souf2002yane.github.io/SEH-WORLD/PRIVACY.html) (Moroccan law 09-08 / CNDP)
 - [Terms of Use - CGU](https://souf2002yane.github.io/SEH-WORLD/CGU.html)
-- Profiles are stored only in the visitor's own browser (localStorage). No backend, no API keys in the code.
+- [About Us](https://souf2002yane.github.io/SEH-WORLD/ABOUT.html)
+- [Contact Us](https://souf2002yane.github.io/SEH-WORLD/CONTACT.html)
+- Accounts, points and comments are saved with Google Firebase (Firestore). Guest data stays only in your browser (localStorage).
+- This site may in the future display ads through Google AdSense to keep it free. See Privacy Policy for details.
 
 ---
 
 ## ⚙️ SETUP NOTES (for the owner)
 
 1. **HTTPS**: GitHub repo → *Settings → Pages → Enforce HTTPS* (this is the real 301 redirect; the pages also contain a JavaScript fallback).
-2. **Cloudflare Turnstile**: create a widget, then put the *public* site key in `seh-extra.js` (`turnstileSiteKey`). Never put the secret key in the website. Without a backend the check cannot be verified server-side, see the comment at the top of `seh-extra.js`.
-3. **Plausible**: add `souf2002yane.github.io` as a site in your Plausible account. The script only loads for visitors who accept the cookie banner.
-4. **Images**: keep every image under 200 KB (run `python3 tools/compress_images.py IMAGES`).
+2. **Firebase**: Accounts and points are managed with Firebase Authentication + Firestore. Never put secret keys in the website, only the public web config.
+3. **Images**: keep every image under 200 KB.
 
 ---
 

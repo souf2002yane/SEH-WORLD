@@ -28,11 +28,7 @@
 
 <body class="about-page">
 
-<!-- MENU BUTTON -->
-<button class="menu-btn" onclick="toggleMenu2()">
-☰
-</button>
-<!-- SIDEBAR -->
+<button class="menu-btn" onclick="toggleMenu2()">☰</button>
 <aside class="sidebar" id="sidebar">
     <div class="logo">SEH</div>
     <nav>
@@ -40,12 +36,11 @@
         <a href="#about" onclick="closeMenu()">👤 ABOUT ME</a>
         <a href="#skills" onclick="closeMenu()">💻 SKILLS</a>
         <a href="#projects" onclick="closeMenu()">🚀 PROJECTS</a>
+        <a href="#vision" onclick="closeMenu()">🌍 MY VISION</a>
         <a href="CONTACT.html" onclick="closeMenu()">📞 CONTACT</a>
     </nav>
 </aside>
-<!-- MAIN -->
 <main>
-    <!-- HOME -->
     <div class="hero" id="home">
         <h1>SOUFYANE EL HADDAOUI</h1>
         <p>
@@ -53,11 +48,9 @@
             <br>
             Developer | Technology | Creativity
         </p>
-        <a href="#about" class="btn">
-            EXPLORE MORE
-        </a>
+        <a href="#about" class="btn">EXPLORE MORE</a>
     </div>
-    <!-- ABOUT -->
+
     <section id="about">
         <h2>ABOUT ME</h2>
         <div class="card">
@@ -66,61 +59,110 @@
                 Welcome to my personal website. My name is Soufyane El Haddaoui, a developer from Morocco, and this is my digital space where I share my projects, skills and creativity.
             </p>
             <p>
-                I created SEH World to share what I love: fun interactive games, original stories, and useful web tools like my smart calculator. My goal is simple: to create simple, fast and enjoyable websites for everyone, using only HTML, CSS and JavaScript.
+                I created SEH World to share what I love: fun interactive games, original stories that inspire you, and a personal space where every visitor can create a profile, collect points, and level up. My goal is simple: to create simple, fast and enjoyable websites for everyone, using only HTML, CSS and JavaScript, with Firebase to save your progress safely.
+            </p>
+            <p>
+                I started learning web development by myself, from scratch. I did not go to a big school to learn coding. I learned by watching, trying, failing, and trying again. Every page on this website was built line by line, with passion. When something did not work, I searched, I asked, and I fixed it. That is how SEH World was born: from curiosity and persistence.
             </p>
             <p>
                 This website is my portfolio and my playground at the same time. Here you will find my games, my stories, and all my new ideas. Thank you for visiting SEH World, I hope you enjoy your time here.
             </p>
         </div>
     </section>
-    <!-- SKILLS -->
+
+    <section id="what-you-find">
+        <h2>WHAT WILL YOU FIND IN SEH WORLD?</h2>
+        <div class="card">
+            <h3>1. GAME WORLD - PLAY AND LEARN</h3>
+            <p>
+                In the GAME page, you will find several small games made to train your brain: a memory game to train your memory, a reaction game to test your speed, a target game to improve your focus, a number game, a color game, and a puzzle game to challenge your intelligence.
+            </p>
+            <p>
+                Every time you play and win, you earn points. Points help you level up. You start at Level 1, and every 50 points you go up one level, up to Level 1000. You can also use your points in the Shop inside GAME to unlock VIP features, colors, dark mode, extra games, your personal diary, and sound packs.
+            </p>
+            <h3>2. STORY WORLD - READ AND GET INSPIRED</h3>
+            <p>
+                In the STORIES page, you will find original short stories written to motivate you. Each story talks about real life: patience, courage, hard work, never giving up, and believing in your dream even when others laugh at you.
+            </p>
+            <p>
+                You can read a story, leave a comment, like other readers' comments, and download your favorite story as an image to share it with your friends. Reading one story a day can change the way you think about your day.
+            </p>
+            <h3>3. INFO - YOUR PERSONAL SPACE</h3>
+            <p>
+                In the INFO page, you can create your own profile: your name, your age, your city, your hobbies, and your languages. Your profile helps us personalize your experience. You can also see your points, your level, your rank in the leaderboard, and manage your account.
+            </p>
+            <p>
+                You can also invite your friends. When a friend creates an account with your invite link, you earn bonus points. Sharing SEH World with your friends is the fastest way to grow together.
+            </p>
+        </div>
+    </section>
+
     <section id="skills">
         <h2>MY SKILLS</h2>
         <div class="cards">
             <div class="card">
                 <h3>HTML</h3>
-                <p>Modern Web Structure</p>
+                <p>Modern Web Structure. I use semantic HTML to build clean pages that work on phone, tablet and PC, and that Google can understand easily.</p>
             </div>
             <div class="card">
                 <h3>CSS</h3>
-                <p>Creative Web Design</p>
+                <p>Creative Web Design. I design responsive layouts, animations, colors and cards that make the website beautiful and easy to use on mobile.</p>
             </div>
             <div class="card">
                 <h3>JAVASCRIPT</h3>
-                <p>Interactive Experiences</p>
+                <p>Interactive Experiences. I use JavaScript to create games, points system, levels, leaderboard, comments, and all the interactive parts of SEH World.</p>
+            </div>
+            <div class="card">
+                <h3>FIREBASE</h3>
+                <p>Accounts and Data. I use Google Firebase Authentication and Firestore to save accounts, points, comments and reports safely, so your progress is never lost.</p>
             </div>
         </div>
     </section>
-    <!-- PROJECTS -->
+
     <section id="projects">
         <h2>MY PROJECTS</h2>
         <div class="cards">
             <div class="card">
                 <h3>MY WEBSITE</h3>
-                <p>Personal Portfolio - SEH World</p>
-            </div>
-            <div class="card">
-                <h3>CALCULATOR</h3>
-                <p>Smart Calculator</p>
+                <p>Personal Portfolio - SEH World. My first complete website, with games, stories, accounts, points, and leaderboard.</p>
             </div>
             <div class="card">
                 <h3>GAMES</h3>
-                <p>Fun Interactive Games</p>
+                <p>Fun Interactive Games. 6 games to train memory, speed, focus and intelligence. New games are added regularly.</p>
             </div>
             <div class="card">
                 <h3>STORIES</h3>
-                <p>Original Stories to Read</p>
+                <p>Original Stories to Read. Motivational stories about patience, courage and dreams, written for young readers in Morocco and everywhere.</p>
+            </div>
+            <div class="card">
+                <h3>POINTS SYSTEM</h3>
+                <p>Gamification System. A complete system with points, daily limits, levels from 1 to 1000, leaderboard, shop and invite rewards.</p>
             </div>
         </div>
     </section>
-    <!-- CONTACT -->
+
+    <section id="vision">
+        <h2>MY VISION</h2>
+        <div class="card">
+            <h3>WHERE IS SEH WORLD GOING?</h3>
+            <p>
+                My vision is simple: I want SEH World to become a place where young people in Morocco and everywhere can have fun, learn, and get motivated at the same time. A place where you do not just scroll, but you play, you read, you grow, and you earn something for your effort.
+            </p>
+            <p>
+                In the future, I want to add more games, more stories in Arabic and English, more challenges, and more features for the community. I want to listen to your reports and suggestions, because this website is built for you. If you have an idea, send it to me from the Contact page, I read every message.
+            </p>
+            <p>
+                SEH World started as one small website made by one person. But the story is not complete without you. Join us, create your account, play, read, and be part of the beginning.
+            </p>
+        </div>
+    </section>
+
     <section id="contact">
         <h2>CONTACT ME</h2>
         <p>Thank you for visiting my website! If you have a question, a suggestion or a business inquiry, feel free to contact me.</p>
         <p style="margin:15px 0;">Email: souf2002yane@gmail.com</p>
-        <a href="CONTACT.html" class="btn main-cta">
-            CONTACT ME
-        </a>
+        <a href="CONTACT.html" class="btn main-cta">CONTACT ME</a>
+        <p style="margin-top:15px;font-size:14px;color:#666;">See also: <a href="PRIVACY.html">Privacy Policy</a> · <a href="CGU.html">Terms of Use</a></p>
     </section>
     <footer>
         © 2026 SOUFYANE EL HADDAOUI | SEH
@@ -128,13 +170,11 @@
 </main>
 <script>
 function toggleMenu2() {
-    document.getElementById("sidebar")
-    .classList.toggle("active");
+    document.getElementById("sidebar").classList.toggle("active");
 }
 function closeMenu() {
     if (window.innerWidth <= 768) {
-        document.getElementById("sidebar")
-        .classList.remove("active");
+        document.getElementById("sidebar").classList.remove("active");
     }
 }
 </script>
