@@ -15,7 +15,6 @@
 <span id="todayDate">📅 Loading date...</span>
 <button id="sehLangBtn" onclick="SEH_LANG.toggle()" style="background:#111;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer">🌐 عربي</button>
 </div>
-
 <nav class="bottom-row">
     <a href="index.html" class="nav-item">🏠<br><small data-i18n="menu">MENU</small></a>
     <a href="INFO.html" class="nav-item active">👤<br><small data-i18n="info">INFO PERSONAL</small></a>
@@ -23,91 +22,72 @@
     <a href="STORIES.html" class="nav-item">📚<br><small data-i18n="stories">STORIES</small></a>
 </nav>
 <hr>
-
 <style>
 fieldset{max-width:650px;margin:15px auto}
 .steps{text-align:center;font-weight:800;color:#B7791F;margin:10px 0}
 .steps span{background:#E9C46A;color:#111;padding:5px 12px;border-radius:20px}
 .top-nav{display:flex;justify-content:space-between;max-width:650px;margin:0 auto;align-items:center}
 .back-btn{background:#111;color:white;border:none;padding:10px 18px;border-radius:12px;font-size:16px;cursor:pointer}
-.btn-next{width:100%;padding:14px;border:none;border-radius:13px;background:linear-gradient(135deg,#E9C46A,#B7791F);font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
-.btn-confirm{width:100%;padding:15px;border:none;border-radius:13px;background:linear-gradient(135deg,#22c55e,#15803d);color:white;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px}
+.btn-next{width:100%;padding:14px;border:none;border-radius:13px;background:#111;color:#fff;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
+.btn-confirm{width:100%;padding:15px;border:none;border-radius:13px;background:#22c55e;color:white;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px}
 .btn-login{width:100%;padding:15px;border:none;border-radius:13px;background:#0866ff;color:white;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px}
 input.error{border:2px solid red !important}
 .err-msg{color:red;font-weight:bold;text-align:center;display:none}
-/* ===== NEW GAMER DESIGN - نفس الـ IDs، غير الـ CSS تبدل ===== */
-.profile-card{background:linear-gradient(180deg,#0f0f0f 0%,#1a1208 55%,#111 100%);color:white;border-radius:28px;padding:0;max-width:650px;margin:12px auto;border:2px solid #E9C46A;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
-.profile-hero{background:linear-gradient(135deg,#E9C46A,#B7791F 55%,#00ff41 130%);padding:22px 18px 28px;text-align:center;position:relative}
-.profile-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;background:#111;border-radius:22px 22px 0 0}
-.profile-top{display:flex;flex-direction:column;align-items:center;gap:0;position:relative;z-index:2}
-.avatar-wrap{position:relative;width:96px;height:96px}
-.profile-avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#E9C46A,#B7791F);color:#111;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;border:4px solid #fff;overflow:hidden;cursor:pointer;flex-shrink:0;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+/* ===== PROFILE CLEAN - بلا كثرة الزواق ===== */
+.profile-card{background:#fff;border-radius:20px;max-width:500px;margin:16px auto;border:1px solid #eee;box-shadow:0 6px 20px rgba(0,0,0,.06);overflow:hidden;padding:0}
+.profile-top{text-align:center;padding:28px 20px 18px;border-bottom:1px solid #f0f0f0}
+.profile-avatar{width:92px;height:92px;border-radius:50%;background:#111;color:#E9C46A;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;border:3px solid #E9C46A;overflow:hidden;cursor:pointer;margin:0 auto;flex-shrink:0}
 .profile-avatar img{width:100%;height:100%;object-fit:cover}
-.crown-badge{position:absolute;top:-14px;right:-6px;background:#111;color:#E9C46A;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;border:2px solid #E9C46A;z-index:3}
-.level-badge{background:#111;color:#00ff41;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:900;display:inline-block;margin-top:8px;border:1px solid #00ff41;letter-spacing:.5px}
-.profile-body{padding:0 16px 18px}
-.progress{background:rgba(255,255,255,.15);height:14px;border-radius:20px;margin-top:14px;overflow:hidden;border:1px solid rgba(233,196,106,.4)}
-.progress div{height:100%;background:linear-gradient(90deg,#E9C46A,#00ff41);border-radius:20px;transition:.5s}
-.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:15px 0}
-.stat-box{background:#1e1e1e;border:1px solid #2a2a2a;border-radius:16px;padding:14px 5px;text-align:center}
-.stat-box b{font-size:22px;display:block;color:#E9C46A}
-.stat-box span{font-size:12px;color:#ccc}
+.level-badge{background:#111;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block;margin-top:10px}
+.profile-body{padding:18px}
+.progress{background:#f1f1f1;height:10px;border-radius:20px;margin-top:14px;overflow:hidden}
+.progress div{height:100%;background:#E9C46A;border-radius:20px;transition:.5s}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+.stat-box{background:#fafafa;border:1px solid #eee;border-radius:14px;padding:14px 5px;text-align:center}
+.stat-box b{font-size:22px;display:block;color:#111}
+.stat-box span{font-size:12px;color:#888}
+.streak-box{background:#FFF8E1;border:1px solid #E9C46A;border-radius:14px;padding:12px;text-align:center;margin-bottom:14px}
+.streak-box b{font-size:16px}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.info-item{border-radius:14px;padding:12px;border:1px solid transparent}
-.info-item small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.3px}
+.info-item{background:#fafafa;border:1px solid #eee;border-radius:12px;padding:12px}
+.info-item small{font-size:11px;font-weight:800;color:#888;text-transform:uppercase}
 .info-item b{font-size:13px;display:block;margin-top:4px;word-break:break-word;color:#111}
-.info-item.c-blue{background:#e0f2fe;border-color:#93c5fd}.info-item.c-blue small{color:#1d4ed8}
-.info-item.c-purple{background:#ede9fe;border-color:#c4b5fd}.info-item.c-purple small{color:#6d28d9}
-.info-item.c-pink{background:#fce7f3;border-color:#f9a8d4}.info-item.c-pink small{color:#be185d}
-.info-item.c-green{background:#dcfce7;border-color:#86efac}.info-item.c-green small{color:#15803d}
-.info-item.c-orange{background:#ffedd5;border-color:#fdba74}.info-item.c-orange small{color:#c2410c}
-.info-item.c-red{background:#fee2e2;border-color:#fca5a5}.info-item.c-red small{color:#b91c1c}
-.info-item.c-cyan{background:#cffafe;border-color:#67e8f9}.info-item.c-cyan small{color:#0e7490}
-.info-item.c-gold{background:#fef3c7;border-color:#fcd34d}.info-item.c-gold small{color:#92400e}
-.btn-pro{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-.btn-gold{background:linear-gradient(135deg,#E9C46A,#B7791F);color:#111;box-shadow:0 8px 20px rgba(233,196,106,.35)}
-.btn-white{background:white;color:#111}
-.btn-red{background:#ff3b30;color:white}
-.btn-dark{background:#2a2a2a;color:white;border:1px solid #444}
+.btn-pro{width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
+.btn-gold{background:#111;color:#fff}
+.btn-white{background:#f1f1f1;color:#111}
+.btn-red{background:#fff;color:#ff3b30;border:1px solid #ff3b30}
+.btn-dark{background:#fff;color:#111;border:1px solid #ddd}
 </style>
-
-<!-- PROFILE - NEW DESIGN -->
+<!-- PROFILE - CLEAN DESIGN -->
 <div id="profileBox" class="profile-card" style="display:none">
-  <div class="profile-hero">
-    <div class="profile-top">
-      <div class="avatar-wrap">
-        <div class="profile-avatar" id="dashAvatar" onclick="document.getElementById('photoInput').click()">S</div>
-        <div class="crown-badge">👑</div>
-      </div>
-      <div style="margin-top:10px">
-        <h2 id="dashName" style="margin:0;color:#111;font-size:24px;line-height:1.1">Soufyane</h2>
-        <p id="dashCity" style="margin:4px 0 0;color:#3b2a1a;font-size:13px;font-weight:700">Martil • Morocco 🇲🇦</p>
-        <p style="margin:4px 0 0;color:#111;font-size:12px;font-weight:600;opacity:.75">🎮 SEH Gamer • Member of SEH World</p>
-        <span class="level-badge" id="dashLevel">⭐ LEVEL 1</span>
-      </div>
-    </div>
+  <div class="profile-top">
+    <div class="profile-avatar" id="dashAvatar" onclick="document.getElementById('photoInput').click()">S</div>
+    <h2 id="dashName" style="margin:12px 0 0;font-size:23px;line-height:1.1">Soufyane</h2>
+    <p id="dashCity" style="margin:5px 0 0;color:#888;font-size:13px">Martil • Morocco 🇲🇦</p>
+    <span class="level-badge" id="dashLevel">⭐ LEVEL 1 / 1000</span>
   </div>
   <div class="profile-body">
-    <div class="progress"><div id="levelBar" style="width:10%"></div></div>
-    <p id="levelText" style="font-size:12px;text-align:right;color:#E9C46A;margin-top:6px">10 / 100 points to next level</p>
+    <div class="streak-box"><span style="font-size:20px">🔥</span> <b id="streakText">Streak: 1 Day</b><br><small id="streakSub" style="color:#888">Come back tomorrow for +5 Points</small></div>
+    <div class="progress"><div id="levelBar" style="width:0%"></div></div>
+    <p id="levelText" style="font-size:12px;text-align:right;color:#888;margin-top:6px">0 / 50 points to next level</p>
     <div class="stats-row">
       <div class="stat-box"><b id="dashPoints">0</b><span data-i18n="points">⭐ Points</span></div>
-      <div class="stat-box"><b id="dashAge">--</b><span data-i18n="age_label">🎂 Age</span></div>
+      <div class="stat-box"><b id="dashLevelNum">1</b><span>🏆 Level</span></div>
       <div class="stat-box"><b id="dashDays">1</b><span data-i18n="days_label">📅 Days with us</span></div>
     </div>
     <div class="info-grid">
-      <div class="info-item c-blue"><small data-i18n="phone_label">📞 Phone</small><b id="infoPhone">-</b></div>
-      <div class="info-item c-purple"><small data-i18n="email_label">📧 Email</small><b id="infoEmail">-</b></div>
-      <div class="info-item c-pink"><small data-i18n="gender_label">👤 Gender</small><b id="infoGender">-</b></div>
-      <div class="info-item c-green"><small data-i18n="hobby_label">❤️ Hobby</small><b id="infoHobby">-</b></div>
-      <div class="info-item c-orange"><small data-i18n="address_label">📍 Address</small><b id="infoAddress">-</b></div>
-      <div class="info-item c-red"><small data-i18n="marital_label">💍 Marital Status</small><b id="infoMarital">-</b></div>
-      <div class="info-item c-cyan"><small data-i18n="time_label">🕒 Time</small><b id="infoTime">-</b></div>
-      <div class="info-item c-gold"><small data-i18n="language_label">🌍 Language</small><b id="infoLang">-</b></div>
+      <div class="info-item"><small data-i18n="phone_label">📞 Phone</small><b id="infoPhone">-</b></div>
+      <div class="info-item"><small data-i18n="email_label">📧 Email</small><b id="infoEmail">-</b></div>
+      <div class="info-item"><small data-i18n="gender_label">👤 Gender</small><b id="infoGender">-</b></div>
+      <div class="info-item"><small>Hobby</small><b id="infoHobby">-</b></div>
+      <div class="info-item"><small data-i18n="address_label">📍 Address</small><b id="infoAddress">-</b></div>
+      <div class="info-item"><small data-i18n="marital_label">💍 Marital Status</small><b id="infoMarital">-</b></div>
+      <div class="info-item"><small data-i18n="time_label">🕒 Time</small><b id="infoTime">-</b></div>
+      <div class="info-item"><small>🌍 Language</small><b id="infoLang">-</b></div>
     </div>
-    <p id="infoAbout" style="background:#1e1e1e;border:1px solid #2a2a2a;padding:12px;border-radius:14px;font-size:13px;line-height:1.6;margin:12px 0 0;color:#eee">-</p>
+    <p id="infoAbout" style="background:#fafafa;border:1px solid #eee;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:12px 0 0;color:#333">-</p>
     <div id="badgesBox" style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap"></div>
-    <button class="btn-pro btn-gold main-cta" onclick="location.href='GAME.html'" data-i18n="go_games">🎮 Go To Games</button>
+    <button class="btn-pro btn-gold" onclick="location.href='GAME.html'" data-i18n="go_games">🎮 Go To Games</button>
     <button class="btn-pro btn-white" onclick="editProfile()" data-i18n="edit_info">✏️ Edit My Info</button>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <button class="btn-pro btn-dark" onclick="logoutAccount()" data-i18n="logout_btn">🚪 Logout</button>
@@ -117,7 +97,6 @@ input.error{border:2px solid red !important}
     <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="changePhoto(event)">
   </div>
 </div>
-
 <div id="allSteps">
 <div id="loginBox" style="display:none">
   <h1 align="center" data-i18n="welcome_back">Welcome Back 👋</h1>
@@ -135,7 +114,6 @@ input.error{border:2px solid red !important}
     <p style="text-align:center;font-size:13px;margin-top:12px"><span data-i18n="no_account">No account yet?</span> <a href="#" onclick="showRegister();return false;" style="color:#0866ff;font-weight:800" data-i18n="create_one">Create one</a></p>
   </fieldset>
 </div>
-
 <div id="step1" style="display:none">
   <p class="steps"><span>STEP 1 / 3</span> - <span data-i18n="step1_title">Personal Info</span></p>
   <h1 align="center" data-i18n="signup_first">Sign Up - First Time</h1>
@@ -159,7 +137,6 @@ input.error{border:2px solid red !important}
     <p style="text-align:center;font-size:13px;margin-top:10px"><span data-i18n="already_have">Already have an account?</span> <a href="#" onclick="showLoginBox();return false;" style="color:#0866ff;font-weight:800" data-i18n="login_btn">Login</a></p>
   </fieldset>
 </div>
-
 <div id="step2" style="display:none">
   <div class="top-nav">
     <button class="back-btn" onclick="showStep(1)" data-i18n="back_btn">⬅️ Back</button>
@@ -176,7 +153,6 @@ input.error{border:2px solid red !important}
   </fieldset>
   <div style="max-width:650px;margin:0 auto"><button class="btn-next main-cta" onclick="goToStep3()" data-i18n="next_btn">NEXT ➡️</button></div>
 </div>
-
 <div id="step3" style="display:none">
   <div class="top-nav">
     <button class="back-btn" onclick="showStep(2)" data-i18n="back_btn">⬅️ Back</button>
@@ -202,7 +178,6 @@ input.error{border:2px solid red !important}
   </fieldset>
 </div>
 </div>
-
 <div id="resetBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center">
   <div style="background:white;border-radius:18px;padding:22px;width:90%;max-width:400px">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -216,7 +191,6 @@ input.error{border:2px solid red !important}
     <p id="resetMsg2" style="color:green;font-size:13px;text-align:center"></p>
   </div>
 </div>
-
 <script src="seh-lang.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -227,51 +201,86 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 window.__seh = { auth, db, getUser: ()=> auth.currentUser };
-
-// ===== FIX: نفس النقاط ديال قاع الموقع - INFO هو الأصل =====
-function sehSyncPointsForAllPages(){
-  let oldShop = localStorage.getItem('shopPoints');
-  let cur = localStorage.getItem('seh_points');
-  if(oldShop && !cur) localStorage.setItem('seh_points', oldShop);
-  if(cur && !oldShop) localStorage.setItem('shopPoints', cur);
-  let p = localStorage.getItem('seh_points') || '0';
-  localStorage.setItem('seh_points', p);
-  localStorage.setItem('shopPoints', p);
-  return parseInt(p||'0');
-}
-
+// ===== LEVEL على 1000 - نفس الحساب في كل الموقع =====
+window.getLevelFromPoints = function(p){ let lvl = Math.floor((p||0)/50)+1; if(lvl>1000) lvl=1000; if(lvl<1) lvl=1; return lvl; };
+window.getPointsToNextLevel = function(p){ return 50 - ((p||0)%50); };
+// ===== FIX: Firebase هو الأصل - localStorage غير للعرض =====
+window.sehPoints = 0;
+function sehGetPoints(){ return window.sehPoints || 0; }
 async function syncPointsFromFirebase(user){
   if(!user) return;
-  try{ const s = await getDoc(doc(db,"users",user.uid)); if(s.exists() && typeof s.data().points==='number'){ const fbPoints = s.data().points; const localPoints = sehSyncPointsForAllPages(); if(fbPoints > localPoints){ localStorage.setItem('seh_points', String(fbPoints)); localStorage.setItem('shopPoints', String(fbPoints)); } else if(localPoints > fbPoints){ await setDoc(doc(db,"users",user.uid), { points: localPoints }, {merge:true}); } } }catch(e){}
-  try{ const s = await getDoc(doc(db,"users",user.uid)); if(s.exists()){ const d = s.data(); const acc = JSON.parse(localStorage.getItem('seh_account')||'{}'); const merged = {...d, ...acc, name: d.name || acc.name, email: user.email, photo: d.photo || acc.photo}; localStorage.setItem('seh_account', JSON.stringify(merged)); localStorage.setItem('seh_name', merged.name||''); sehSyncPointsForAllPages(); showProfile(merged); } }catch(e){}
+  try{
+    const s = await getDoc(doc(db,"users",user.uid));
+    if(s.exists()){
+      const d = s.data();
+      window.sehPoints = d.points||0;
+      localStorage.setItem('seh_points', String(window.sehPoints));
+      localStorage.setItem('shopPoints', String(window.sehPoints));
+      const acc = JSON.parse(localStorage.getItem('seh_account')||'{}');
+      const merged = {...d, ...acc, name: d.name || acc.name, email: user.email, photo: d.photo || acc.photo};
+      localStorage.setItem('seh_account', JSON.stringify(merged));
+      localStorage.setItem('seh_name', merged.name||'');
+      updateStreak();
+      showProfile(merged);
+    }
+  }catch(e){}
 }
-
+function updateStreak(){
+  const today = new Date().toDateString();
+  const last = localStorage.getItem('seh_streak_last');
+  let streak = parseInt(localStorage.getItem('seh_streak')||'0');
+  if(last === today){ } else {
+    const yesterday = new Date(Date.now()-86400000).toDateString();
+    if(last === yesterday) streak += 1; else streak = 1;
+    localStorage.setItem('seh_streak', String(streak));
+    localStorage.setItem('seh_streak_last', today);
+  }
+  return streak;
+}
 onAuthStateChanged(auth, async (user)=>{
-  if(user){ await syncPointsFromFirebase(user); const acc = JSON.parse(localStorage.getItem('seh_account')||'{}'); if(acc.name) showProfile(acc); else { try{ const s = await getDoc(doc(db,"users",user.uid)); if(s.exists()) showProfile(s.data()); }catch(e){} } }
-  else { const acc = JSON.parse(localStorage.getItem('seh_account')||'{}'); if(acc.name && localStorage.getItem('seh_logged')==='1') showProfile(acc); }
+  if(user){
+    // جهاز واحد = حساب واحد
+    let saved = localStorage.getItem('seh_device_uid');
+    if(saved && saved !== user.uid){ alert('This device already has an account! Please login with the first account.'); await signOut(auth); return; }
+    if(!saved) localStorage.setItem('seh_device_uid', user.uid);
+    await syncPointsFromFirebase(user);
+  } else {
+    const acc = JSON.parse(localStorage.getItem('seh_account')||'{}');
+    if(acc.name && localStorage.getItem('seh_logged')==='1') showProfile(acc);
+  }
 });
-
 window.__doFirebaseLogin = async (email, pass)=> signInWithEmailAndPassword(auth, email, pass);
-window.__doFirebaseSignup = async (email, pass, profile)=>{ const cred = await createUserWithEmailAndPassword(auth, email, pass); if(profile.name) await updateProfile(cred.user, {displayName: profile.name}); const points = sehSyncPointsForAllPages(); await setDoc(doc(db,"users",cred.user.uid), {...profile, email, points, createdAt: new Date()}, {merge:true}); return cred; };
+window.__doFirebaseSignup = async (email, pass, profile)=>{
+  // منع حساب ثاني من نفس الجهاز
+  let saved = localStorage.getItem('seh_device_uid');
+  if(saved){ throw new Error('This device already has an account! Please login with the first account.'); }
+  const cred = await createUserWithEmailAndPassword(auth, email, pass);
+  if(profile.name) await updateProfile(cred.user, {displayName: profile.name});
+  localStorage.setItem('seh_device_uid', cred.user.uid);
+  await setDoc(doc(db,"users",cred.user.uid), {...profile, email, points: 0, createdAt: new Date()}, {merge:true});
+  return cred;
+};
 window.__doFirebaseLogout = ()=> signOut(auth);
 window.__sendReset = (email)=> sendPasswordResetEmail(auth, email);
 window.__saveProfileToFirebase = async (profile)=>{ const u = auth.currentUser; if(!u) return; await setDoc(doc(db,"users",u.uid), {...profile, email: u.email, updatedAt: new Date()}, {merge:true}); };
 window.__deleteFirebase = async ()=>{ const u = auth.currentUser; if(!u) return; try{ await deleteDoc(doc(db,"users",u.uid)); }catch(e){} try{ await deleteUser(u); }catch(e){ alert(e.message); } };
 </script>
-
 <script>
 document.getElementById('todayDate').innerText = "📅 " + new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 function hideAll(){ ['loginBox','step1','step2','step3'].forEach(id=>document.getElementById(id).style.display='none'); }
 function showStep(n){ hideAll(); document.getElementById('step'+n).style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
 function showLoginBox(){ let acc=JSON.parse(localStorage.getItem('seh_account')||'{}'); hideAll(); document.getElementById('loginBox').style.display='block'; document.getElementById('loginWelcome').textContent = acc.name ? 'Welcome back '+acc.name+' 👋' : ''; if(acc.email) document.getElementById('loginEmail').value=acc.email; window.scrollTo({top:0,behavior:'smooth'}); }
-function showRegister(){ hideAll(); document.getElementById('step1').style.display='block'; window.scrollTo({top:0,behavior:'smooth'}); }
-
+function showRegister(){
+  let saved = localStorage.getItem('seh_device_uid');
+  if(saved){ alert('This device already has an account! Please login with the first account.'); showLoginBox(); return; }
+  hideAll(); document.getElementById('step1').style.display='block'; window.scrollTo({top:0,behavior:'smooth'});
+}
 async function doLogin(){
   let email=document.getElementById('loginEmail').value.trim();
   let pass=document.getElementById('loginPass').value;
   let err=document.getElementById('loginError');
   if(!email || !pass){ err.style.display='block'; err.textContent='Please fill email and password ❌'; return; }
-  err.style.display='none'; err.textContent='Loading...'; err.style.display='block';
+  err.style.display='block'; err.textContent='Loading...';
   try{
     await window.__doFirebaseLogin(email, pass);
     localStorage.setItem('seh_logged','1');
@@ -319,7 +328,6 @@ async function confirmAll(){
   temp.createdAt=old.createdAt||Date.now(); temp.photo=old.photo||'';
   if(!temp.about) temp.about='Member of SEH community, I want to improve myself and learn every day.';
   if(!temp.address) temp.address='Martil';
-  let keepPoints = localStorage.getItem('seh_points') || localStorage.getItem('shopPoints') || '0';
   try{
     const currentUser = window.__seh ? window.__seh.getUser() : null;
     if(currentUser){
@@ -333,8 +341,6 @@ async function confirmAll(){
       localStorage.setItem('seh_name', temp.name);
       localStorage.setItem('seh_logged','1');
     }
-    localStorage.setItem('seh_points', keepPoints);
-    localStorage.setItem('shopPoints', keepPoints);
     localStorage.removeItem('seh_temp');
     alert('Congratulations '+temp.name+' ✅ Your profile is saved! Next time just login with your Email + Password');
     showProfile(temp);
@@ -345,21 +351,26 @@ function showProfile(acc){
   if(!acc.name) return;
   document.getElementById('profileBox').style.display='block';
   document.getElementById('allSteps').style.display='none';
-  let points=parseInt(localStorage.getItem('seh_points')||localStorage.getItem('shopPoints')||'0');
-  localStorage.setItem('seh_points', String(points));
-  localStorage.setItem('shopPoints', String(points));
-  let level=Math.floor(points/100)+1, rest=points%100;
+  let points = window.sehPoints || parseInt(localStorage.getItem('seh_points')||'0');
+  let level = window.getLevelFromPoints ? window.getLevelFromPoints(points) : Math.floor(points/50)+1;
+  if(level>1000) level=1000;
+  let rest = points % 50;
+  let toNext = 50 - rest;
+  if(rest===0 && points>0) toNext = 50;
   let days=1; if(acc.createdAt) days=Math.floor((Date.now()-acc.createdAt)/(1000*60*60*24))+1;
+  let streak = parseInt(localStorage.getItem('seh_streak')||'1');
   let av=document.getElementById('dashAvatar');
   if(acc.photo) av.innerHTML='<img src="'+acc.photo+'" alt="Your profile photo">'; else av.textContent=acc.name.charAt(0).toUpperCase();
   document.getElementById('dashName').textContent=acc.name+' '+(acc.family||'');
   document.getElementById('dashCity').textContent=(acc.address||'Martil')+' • Morocco 🇲🇦';
-  document.getElementById('dashLevel').textContent='⭐ LEVEL '+level;
-  document.getElementById('levelBar').style.width=rest+'%';
-  document.getElementById('levelText').textContent=rest+' / 100 points to Level '+(level+1);
+  document.getElementById('dashLevel').textContent='⭐ LEVEL '+level+' / 1000';
+  document.getElementById('levelBar').style.width=(rest/50*100)+'%';
+  document.getElementById('levelText').textContent = level>=1000 ? 'MAX LEVEL - You are King 👑' : (toNext)+' / 50 points to Level '+(level+1);
   document.getElementById('dashPoints').textContent=points;
-  document.getElementById('dashAge').textContent=acc.age||'--';
+  document.getElementById('dashLevelNum').textContent=level;
   document.getElementById('dashDays').textContent=days;
+  document.getElementById('streakText').textContent='Streak: '+streak+' Day'+(streak>1?'s':'');
+  document.getElementById('streakSub').textContent = 'Come back tomorrow for +5 Points';
   document.getElementById('infoPhone').textContent=acc.phone||'-';
   document.getElementById('infoEmail').textContent=acc.email||'-';
   document.getElementById('infoGender').textContent=acc.gender||'-';
@@ -371,10 +382,10 @@ function showProfile(acc){
   document.getElementById('infoAbout').textContent=(acc.about||'')+' | Language: '+(acc.lang||'')+' | Arabic '+(acc.arabic||50)+'% • English '+(acc.english||50)+'% • French '+(acc.french||50)+'% • Spanish '+(acc.spanish||50)+'%';
   let badges=[];
   if(days>=1) badges.push('🎉 New Member');
-  if(points>=50) badges.push('⭐ 50 Points');
-  if(points>=100) badges.push('👑 100 Points - Legend');
-  if(points>=500) badges.push('💎 500 Points - King of SEH');
-  document.getElementById('badgesBox').innerHTML=badges.map(b=>'<span style="background:#E9C46A;color:#111;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">'+b+'</span>').join('')||'<span style="color:#aaa;font-size:13px">Play to earn badges 🏆</span>';
+  if(points>=50) badges.push('⭐ Level 2');
+  if(points>=500) badges.push('👑 500 Points');
+  if(points>=5000) badges.push('💎 5000 Points - Legend');
+  document.getElementById('badgesBox').innerHTML=badges.map(b=>'<span style="background:#111;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">'+b+'</span>').join('')||'<span style="color:#aaa;font-size:13px">Play to earn badges 🏆</span>';
 }
 function changePhoto(e){
   let file=e.target.files[0]; if(!file) return;
@@ -412,7 +423,7 @@ async function logoutAccount(){
 async function deleteAccount(){
   if(!confirm('Are you sure you want to delete your account? This cannot be undone.')) return;
   try{ await window.__deleteFirebase(); }catch(e){}
-  localStorage.removeItem('seh_account'); localStorage.removeItem('seh_name'); localStorage.removeItem('seh_logged'); localStorage.removeItem('seh_points'); localStorage.removeItem('shopPoints'); localStorage.removeItem('seh_temp');
+  localStorage.removeItem('seh_account'); localStorage.removeItem('seh_name'); localStorage.removeItem('seh_logged'); localStorage.removeItem('seh_points'); localStorage.removeItem('shopPoints'); localStorage.removeItem('seh_temp'); localStorage.removeItem('seh_device_uid'); localStorage.removeItem('seh_streak'); localStorage.removeItem('seh_streak_last');
   alert('Deleted 🗑️'); location.reload();
 }
 ['Arabic','English','French','Spanish'].forEach(function(l){
@@ -420,9 +431,6 @@ async function deleteAccount(){
   if(r) r.addEventListener('input',function(){ document.getElementById('val'+l).textContent=this.value+'%'; });
 });
 (function(){
-  let p = localStorage.getItem('seh_points') || localStorage.getItem('shopPoints') || '0';
-  localStorage.setItem('seh_points', p);
-  localStorage.setItem('shopPoints', p);
   let acc=JSON.parse(localStorage.getItem('seh_account')||'{}');
   let logged=localStorage.getItem('seh_logged');
   if(acc.name && logged=='1'){ showProfile(acc); }

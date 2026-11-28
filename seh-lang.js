@@ -197,7 +197,7 @@ const SEH_LANG = {
     shop_go_title: { en: '🛒 Points Shop', ar: '🛒 متجر النقاط' },
     shop_go_desc: { en: 'Shop is now in GAME - VIP, Color, Extra Game, My Diary, Sound Pack', ar: 'أصبح المتجر الآن في صفحة الألعاب - VIP، اللون، لعبة إضافية، مذكراتي، حزمة الأصوات' },
     shop_go_btn: { en: '🛒 Go to Shop in GAME →', ar: '🛒 الذهاب إلى المتجر في الألعاب →' },
-    // ===== SHOP PRICES - الحقيقيين ديال GAME =====
+    // ===== SHOP PRICES =====
     vip_badge: { en: 'VIP Badge - 500 Points', ar: 'شارة VIP - 500 نقطة' },
     vip_desc: { en: 'Crown + 2x Points', ar: 'تاج + نقاط مضاعفة' },
     color_theme: { en: 'Color Theme - 250 Points', ar: 'تغيير اللون - 250 نقطة' },
@@ -228,7 +228,29 @@ const SEH_LANG = {
     unlock: { en: '🔒 2 New Games locked - Reach 1000 Points', ar: '🔒 لعبتان جديدتان مقفلتان - اجمع 1000 نقطة' },
     lb_show_all:  { en: '👀 Show All', ar: '👀 عرض الكل' },
     lb_show_10: { en: '🔙 Show 10 Only', ar: '🔙 عرض 10 فقط' },
-   
+    // ===== STORIES 5-10 - NEW TODAY | القصص 5-10 - جديد اليوم =====
+    unlock_1000: { en: 'Unlock for 1000 Points', ar: 'فتح بـ 1000 نقطة' },
+    unlock_story: { en: 'Unlock this story for 1000 Points?', ar: 'فتح هذه القصة بـ 1000 نقطة؟' },
+    not_enough_points: { en: 'Not enough points! You need 1000 points to unlock this story.', ar: 'ليس لديك نقاط كافية! تحتاج إلى 1000 نقطة لفتح هذه القصة.' },
+    story_unlocked: { en: 'Story unlocked! Enjoy reading 🎉', ar: 'تم فتح القصة! قراءة ممتعة 🎉' },
+    locked_story: { en: 'Locked - 1000 Points', ar: 'مقفلة - 1000 نقطة' },
+    locked_story_desc: { en: 'Pay 1000 points to unlock this story, it stays unlocked forever', ar: 'ادفع 1000 نقطة لفتح هذه القصة، وتبقى مفتوحة للأبد' },
+    your_points_story: { en: 'Your points:', ar: 'نقاطك:' },
+    one_account_device: { en: 'This device already has an account! Please login with the first account.', ar: 'هذا الجهاز لديه حساب بالفعل! سجّل الدخول بالحساب الأول.' },
+    // ===== WHEEL OF FORTUNE - NEW TODAY | عجلة الحظ - جديد اليوم =====
+    wheel_title: { en: 'Wheel of Fortune', ar: 'عجلة الحظ' },
+    wheel_sub: { en: '✨ 1 Free Spin Every Day', ar: '✨ دورة مجانية واحدة كل يوم' },
+    wheel_spin: { en: '🎡 SPIN NOW', ar: '🎡 دوّر الآن' },
+    wheel_awesome: { en: 'Awesome!', ar: 'رائع!' },
+    wheel_tomorrow: { en: 'Come Back Tomorrow! 🎡', ar: 'عُد غدًا! 🎡' },
+    wheel_used_today: { en: 'You used your spin today, come back tomorrow', ar: 'استخدمت دورتك اليوم، عُد غدًا' },
+    wheel_login: { en: 'Please login first!', ar: 'سجّل الدخول أولًا!' },
+    wheel_won: { en: 'You Won! 🎉', ar: 'لقد ربحت! 🎉' },
+    wheel_jackpot: { en: 'JACKPOT! 💎', ar: 'الجائزة الكبرى! 💎' },
+    wheel_free_story: { en: 'FREE STORY! 📚', ar: 'قصة مجانية! 📚' },
+    wheel_try_again: { en: 'Try Again Tomorrow', ar: 'حاول مرة أخرى غدًا' },
+    wheel_spinning: { en: 'Spinning... ⏳', ar: 'جارٍ التدوير... ⏳' },
+    streak: { en: 'Streak: ...', ar: 'السلسلة: ...' },
   },
   apply() {
     document.documentElement.lang = this.current === 'ar' ? 'ar' : 'en';
@@ -259,11 +281,9 @@ const SEH_LANG = {
     if (authPass) authPass.placeholder = this.current==='ar' ? 'كلمة المرور' : 'Password';
     const inv = document.getElementById('inviteLink');
     if (inv && !inv.value.includes('http')) inv.value = this.current==='ar' ? 'سجّل الدخول لعرض رابط الدعوة الخاص بك' : 'Log in to show your invite link';
-    // Music button text
     const musicBtn = document.getElementById('musicBtn');
     if (musicBtn) {
       let isPlaying = window.sehMusicOn || false;
-      // ما نبدلوش إلا كان كاين Sound Pack، نخليو GAME يتحكم
     }
   },
   toggle() {
@@ -279,8 +299,8 @@ document.addEventListener('DOMContentLoaded', () => SEH_LANG.apply());
 
 // SHOP + DIARY + SNAKE + MUSIC - EN base, AR Fusha
 const SEH_SHOP_DICT = {
-  en: { shop_title:"🛒 Points Shop", shop_sub:"Buy with your points - Real items, real effects", your_points:"You have", points_word:"points", my_items:"My Items", choose_color:"Choose Site Color:", enable_sounds:"Enable Sounds", diary_title:"📝 My Diary - Private", diary_sub:"Only you can see this. Saved on your phone.", diary_unlock:"🔓 Unlock", diary_pin_hint:"First time? Write a PIN and Unlock, it will be saved.", diary_save:"💾 Save in My Diary (+5 Points)", diary_lock:"🔒 Lock Diary", buy_btn:"Buy", snake_title:"🐍 Snake Game", music_title:"🎵 Game Music", music_play:"🎵 Play Music", music_pause:"⏸ Pause Music" },
-  ar: { shop_title:"🛒 متجر النقاط", shop_sub:"اشترِ بنقاطك - عناصر حقيقية ذات تأثير فعلي", your_points:"لديك", points_word:"نقطة", my_items:"عناصري", choose_color:"اختر لون الموقع:", enable_sounds:"تفعيل الأصوات", diary_title:"📝 مذكراتي - خاصة", diary_sub:"أنت فقط من يستطيع رؤيتها. محفوظة على هاتفك.", diary_unlock:"🔓 فتح", diary_pin_hint:"أول مرة؟ اكتب رمزًا ثم اضغط على فتح، وسيتم حفظه.", diary_save:"💾 حفظ في مذكراتي (+5 نقاط)", diary_lock:"🔒 قفل المذكرات", buy_btn:"شراء", snake_title:"🐍 لعبة الثعبان", music_title:"🎵 موسيقى الألعاب", music_play:"🎵 تشغيل الموسيقى", music_pause:"⏸ إيقاف الموسيقى" }
+  en: { shop_title:"🛒 Points Shop", shop_sub:"Buy with your points - Real items, real effects", your_points:"You have", points_word:"points", my_items:"My Items", choose_color:"Choose Site Color:", enable_sounds:"Enable Sounds", diary_title:"📝 My Diary - Private", diary_sub:"Only you can see this. Saved on your phone.", diary_unlock:"🔓 Unlock", diary_pin_hint:"First time? Write a PIN and Unlock, it will be saved.", diary_save:"💾 Save in My Diary (+5 Points)", diary_lock:"🔒 Lock Diary", buy_btn:"Buy", snake_title:"🐍 Snake Game", music_title:"🎵 Game Music", music_play:"🎵 Play Music", music_pause:"⏸ Pause Music", wheel_title:"Wheel of Fortune", wheel_sub:"✨ 1 Free Spin Every Day", wheel_spin:"🎡 SPIN NOW", wheel_awesome:"Awesome!", unlock_1000:"Unlock for 1000 Points", not_enough_points:"Not enough points! You need 1000 points to unlock this story." },
+  ar: { shop_title:"🛒 متجر النقاط", shop_sub:"اشترِ بنقاطك - عناصر حقيقية ذات تأثير فعلي", your_points:"لديك", points_word:"نقطة", my_items:"عناصري", choose_color:"اختر لون الموقع:", enable_sounds:"تفعيل الأصوات", diary_title:"📝 مذكراتي - خاصة", diary_sub:"أنت فقط من يستطيع رؤيتها. محفوظة على هاتفك.", diary_unlock:"🔓 فتح", diary_pin_hint:"أول مرة؟ اكتب رمزًا ثم اضغط على فتح، وسيتم حفظه.", diary_save:"💾 حفظ في مذكراتي (+5 نقاط)", diary_lock:"🔒 قفل المذكرات", buy_btn:"شراء", snake_title:"🐍 لعبة الثعبان", music_title:"🎵 موسيقى الألعاب", music_play:"🎵 تشغيل الموسيقى", music_pause:"⏸ إيقاف الموسيقى", wheel_title:"عجلة الحظ", wheel_sub:"✨ دورة مجانية واحدة كل يوم", wheel_spin:"🎡 دوّر الآن", wheel_awesome:"رائع!", unlock_1000:"فتح بـ 1000 نقطة", not_enough_points:"ليس لديك نقاط كافية! تحتاج إلى 1000 نقطة لفتح هذه القصة." }
 };
 function applyShopLang(lang){
   let t = SEH_SHOP_DICT[lang] || SEH_SHOP_DICT.en;

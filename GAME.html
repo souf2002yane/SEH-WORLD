@@ -116,10 +116,31 @@
   .snake-btn{background:#333;color:#fff;border:none;padding:12px 20px;border-radius:12px;font-size:20px;cursor:pointer}
   .snake-btn:active{background:#00ff41;color:#111}
   .lb-toggle-btn{width:100%;padding:12px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:800;cursor:pointer;margin-bottom:14px;font-size:15px}
+  /* ===== عجلة الحظ - ديزاين واعر ===== */
+  .seh-wheel-wrap{text-align:center;background:linear-gradient(135deg,#111,#2a0a4a);border-radius:24px;padding:22px 14px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);border:2px solid #E9C46A;position:relative;overflow:hidden;max-width:500px;margin:0 auto 14px auto}
+  .seh-wheel-wrap h2{margin:0 0 5px;font-size:22px}
+  .seh-wheel-wrap p{color:#E9C46A;font-size:13px;margin:0 0 14px}
+  .wheel-box{position:relative;width:280px;height:280px;margin:0 auto}
+  .wheel-pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:10;font-size:34px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+  #sehWheel{width:280px;height:280px;border-radius:50%;border:6px solid #E9C46A;box-shadow:0 0 0 6px #fff,0 0 25px #ff00ff,0 0 50px rgba(255,0,255,.4);transition:transform 4.5s cubic-bezier(0.15,0.9,0.25,1);background:conic-gradient(#FFD700 0 45deg,#ff4d6d 45deg 90deg,#00c853 90deg 135deg,#2575fc 135deg 180deg,#ff00ff 180deg 225deg,#ff8c00 225deg 270deg,#00e5ff 270deg 315deg,#999 315deg 360deg);position:relative}
+  .wheel-label{position:absolute;width:100%;height:100%;top:0;left:0}
+  .wheel-label span{position:absolute;left:50%;top:50%;font-weight:bold;color:#fff;text-shadow:0 2px 4px #000;font-size:13px;transform-origin:0 0}
+  #sehSpinBtn{background:linear-gradient(45deg,#FFD700,#ff00ff);color:#fff;border:none;padding:14px 32px;border-radius:25px;font-weight:bold;font-size:17px;cursor:pointer;margin-top:18px;box-shadow:0 5px 15px rgba(255,0,255,.5)}
+  #sehSpinBtn:disabled{background:#555;cursor:not-allowed;box-shadow:none}
+  .wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.4);border:3px solid #E9C46A}
+  #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
+  .prize-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;justify-content:center;align-items:center;padding:15px}
+  .prize-modal.show{display:flex}
+  .prize-box{background:#fff;border-radius:22px;padding:26px;text-align:center;max-width:320px;width:100%;animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+  .prize-box h3{font-size:24px;margin:5px 0}
+  .prize-box p{color:#555;font-size:14px}
+  .prize-box button{background:#111;color:#fff;border:none;padding:12px 24px;border-radius:20px;font-weight:bold;margin-top:12px;cursor:pointer;width:100%}
+  .level-badge-game{background:linear-gradient(135deg,#E9C46A,#B7791F);color:#111;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px;display:inline-block;margin-top:6px}
 </style>
 <div style="max-width:500px;margin:0 auto">
   <div class="seg"><button id="offlineBtn" class="active" onclick="setGameMode('offline')" data-i18n="offline">📱 OFFLINE</button><button id="onlineBtn" onclick="setGameMode('online')" data-i18n="online">🌐 ONLINE</button></div>
-  <div class="progress-box"><b id="unlockText" data-i18n="unlock">🔒 2 New Games locked - Reach 1000 Points</b><div class="progress-bar"><div class="progress-fill" id="unlockFill"></div></div><small id="unlockSub">0 / 1000</small></div>
+  <div class="progress-box"><b id="unlockText" data-i18n="unlock">🔒 2 New Games locked - Reach 1000 Points</b><div class="progress-bar"><div class="progress-fill" id="unlockFill"></div></div><small id="unlockSub">0 / 1000</small><br><span class="level-badge-game">🏆 <span data-i18n="level">Level</span>: <b id="levelNumGame">1 / 1000</b></span></div>
   <div class="daily-box"><b>🎁 <span data-i18n="daily">Daily Reward</span></b><p id="starsText" style="margin:6px 0">⭐ Stars: 0 / 30</p><button class="btn" id="dailyBtn" onclick="claimDaily()" style="margin-top:0" data-i18n="claim">Claim +5 ⭐ Today</button><small id="dailyMsg" style="display:block;margin-top:6px;color:#666"></small></div>
   <div style="background:white;border-radius:16px;padding:14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:14px">
     <h3 style="margin:0">🎵 Game Music</h3>
@@ -128,6 +149,19 @@
     <p id="musicStatus" style="font-size:12px;color:green;margin-top:6px"></p>
   </div>
 </div>
+<!-- ===== عجلة الحظ ===== -->
+<div class="seh-wheel-wrap">
+  <h2>🎡 <span data-i18n="wheel_title">Wheel of Fortune</span></h2>
+  <p id="wheelStatus" data-i18n="wheel_sub">✨ 1 Free Spin Every Day</p>
+  <div class="wheel-box">
+    <div class="wheel-pointer">👇</div>
+    <div id="sehWheel"><div class="wheel-label" id="wheelLabels"></div><div class="wheel-center">🎡</div></div>
+  </div>
+  <button id="sehSpinBtn" onclick="spinWheel()" data-i18n="wheel_spin">🎡 SPIN NOW</button>
+  <p style="font-size:12px;color:#aaa;margin-top:10px">🏆 <span data-i18n="level">Level</span>: <b id="wheelLevel">1 / 1000</b> | ⭐ <span data-i18n="points">Points</span>: <b id="wheelPoints">0</b></p>
+</div>
+<canvas id="confettiCanvas"></canvas>
+<div id="prizeModal" class="prize-modal"><div class="prize-box"><div style="font-size:50px" id="prizeEmoji">🎉</div><h3 id="prizeTitle">You Won!</h3><p id="prizeText">+50 Points</p><button onclick="closePrize()" data-i18n="wheel_awesome">Awesome!</button></div></div>
 <h2 class="games-title" data-i18n="game_title">🎮 Choose Your Game</h2>
 <p class="games-sub" data-i18n="game_sub">Click on an image to play - 9 Games</p>
 <div class="games-grid" id="gamesMenu">
@@ -202,12 +236,12 @@
 </div>
 <div class="lb-wrap"><h1 style="margin-bottom:5px" data-i18n="lb_title">🏆 Leaderboard </h1><p style="text-align:center;color:#888;font-size:14px;margin-bottom:18px" data-i18n="lb_sub">Top Players in SEH</p><div class="lb-my-card"><div style="font-size:32px">👑</div><h2 id="myNameLB" style="margin:5px 0">Guest</h2>
 <p id="myRankLB" style="color:#E9C46A;font-weight:800;margin:0">Guest - 0 Points</p>
-<p id="myLevelLB" style="color:white;font-size:13px;margin-top:5px">LEVEL 1</p></div>
+<p id="myLevelLB" style="color:white;font-size:13px;margin-top:5px">LEVEL 1 / 1000</p></div>
 <button id="lbToggleBtn" class="lb-toggle-btn" onclick="toggleLeaderboardView()" data-i18n="lb_show_all">👀 Show All</button><div id="leaderList"></div></div>
 <script src="seh-lang.js"></script>
 <script type="module"> 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, orderBy, limit, getDocs, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const firebaseConfig = { apiKey: "AIzaSyApOzh9J8QCiLcHdZOq3zMgWrmK1ToY9Cg", authDomain: "seh-world.firebaseapp.com", projectId: "seh-world", storageBucket: "seh-world.firebasestorage.app", messagingSenderId: "888057068574", appId: "1:888057068574:web:796fdde71679597931020f", measurementId: "G-KESK983LBH" };
 const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app);
@@ -219,9 +253,24 @@ let sehLastAdd = 0;
 const MAX_PER_CLICK = 5, MAX_PER_DAY = 700, MAX_TOTAL = 50000;
 function sehCheckDay(){ const t=new Date().toDateString(); if(sehDailyDate!==t){ sehDailyDate=t; sehDailyPoints=0; } }
 window.sehOnSnap = onSnapshot; window.sehDoc = doc; window.sehSetDoc = setDoc; window.sehUpdateDoc = updateDoc;
+// ===== LEVEL على 1000 - 50000 نقطة = Level 1000 =====
+window.getLevelFromPoints = function(p){ let lvl = Math.floor((p||0)/50)+1; if(lvl>1000) lvl=1000; if(lvl<1) lvl=1; return lvl; };
+window.updateLevelUI = function(){ const lvl = window.getLevelFromPoints(window.sehPoints||0); const a=document.getElementById('levelNumGame'); if(a) a.textContent = lvl+' / 1000'; const b=document.getElementById('wheelLevel'); if(b) b.textContent = lvl+' / 1000'; const c=document.getElementById('wheelPoints'); if(c) c.textContent = window.sehPoints||0; };
+// ===== جيمايل: حساب واحد فقط - جهاز واحد = حساب واحد - بلا تبديل قواعد =====
+function checkOneAccountPerDevice(user){
+  if(!user) return true;
+  let saved = localStorage.getItem('seh_device_uid');
+  if(saved && saved !== user.uid){
+    alert('This device already has an account! Please login with the first account.');
+    signOut(auth); window.sehUser = null; return false;
+  }
+  if(!saved) localStorage.setItem('seh_device_uid', user.uid);
+  return true;
+}
 onAuthStateChanged(auth, async (user) => {
   await checkMaintenanceGame(user);
   if (user) {
+    if(!checkOneAccountPerDevice(user)) return;
     window.sehUser = user;
     const ref = doc(db, "users", user.uid);
     const snap = await getDoc(ref);
@@ -235,7 +284,7 @@ onAuthStateChanged(auth, async (user) => {
       else { sehDailyPoints = snap.data().dailyPoints||0; sehDailyDate = today; }
     }
   } else { window.sehUser = null; }
-  renderLeaderboardReal(); updateUnlockUI(); updateStarsUI(); if(window.sehUpdateShopUI) sehUpdateShopUI(); if(window.sehUpdateSnakeLock) sehUpdateSnakeLock();
+  renderLeaderboardReal(); updateUnlockUI(); updateStarsUI(); if(window.sehUpdateShopUI) sehUpdateShopUI(); if(window.sehUpdateSnakeLock) sehUpdateSnakeLock(); if(window.updateLevelUI) window.updateLevelUI();
 });
 window.addPoints = async function(n) {
   sehCheckDay();
@@ -251,9 +300,23 @@ window.addPoints = async function(n) {
   try {
     await updateDoc(doc(db, "users", window.sehUser.uid), { points: increment(n), dailyPoints: increment(n), dailyDate: sehDailyDate });
     window.sehPoints += n; sehDailyPoints += n;
-    renderLeaderboardReal(); updateUnlockUI(); if(window.sehUpdateShopUI) sehUpdateShopUI();
+    renderLeaderboardReal(); updateUnlockUI(); if(window.sehUpdateShopUI) sehUpdateShopUI(); if(window.updateLevelUI) window.updateLevelUI();
     return true;
   } catch(e){ console.log('Points blocked', e.message); return false; }
+};
+// ===== عجلة الحظ: زيادة نقاط العجلة - بلا تبديل القواعد =====
+window.sehAddWheelPoints = async function(n){
+  if(!window.sehUser) return false;
+  sehCheckDay();
+  let add = n;
+  if(window.sehPoints + add > MAX_TOTAL) add = MAX_TOTAL - window.sehPoints;
+  if(add <= 0) return false;
+  try{
+    await updateDoc(doc(db, "users", window.sehUser.uid), { points: increment(add), dailyPoints: increment(add), dailyDate: sehDailyDate });
+    window.sehPoints += add; sehDailyPoints += add;
+    renderLeaderboardReal(); updateUnlockUI(); if(window.sehUpdateShopUI) sehUpdateShopUI(); if(window.updateLevelUI) window.updateLevelUI();
+    return true;
+  }catch(e){ console.log('Wheel points error', e.message); return false; }
 };
 async function checkMaintenanceGame(user){
   try{
@@ -269,9 +332,8 @@ async function checkMaintenanceGame(user){
 window.spendPoints = async function(price){
   if(!window.sehUser) return false;
   if(window.sehPoints < price) return false;
-  try{ await updateDoc(doc(db, "users", window.sehUser.uid), { points: increment(-price) }); window.sehPoints -= price; updateUnlockUI(); if(window.sehUpdateShopUI) sehUpdateShopUI(); return true; }catch(e){ return false; }
+  try{ await updateDoc(doc(db, "users", window.sehUser.uid), { points: increment(-price) }); window.sehPoints -= price; updateUnlockUI(); if(window.sehUpdateShopUI) sehUpdateShopUI(); if(window.updateLevelUI) window.updateLevelUI(); return true; }catch(e){ return false; }
 };
-// ===== Leaderboard Show All / Show 10 Only =====
 let sehShowAllLB = false;
 window.toggleLeaderboardView = function(){
   sehShowAllLB = !sehShowAllLB;
@@ -283,14 +345,13 @@ window.toggleLeaderboardView = function(){
   }
   renderLeaderboardReal();
 };
-
 window.renderLeaderboardReal = async function() {
   const listEl = document.getElementById('leaderList'); if (!listEl) return;
   let myPoints = window.sehPoints || 0;
   if (!window.sehUser) {
     let accName = ''; try{ accName = JSON.parse(localStorage.getItem('seh_account')||'{}').name || ''; }catch(e){}
-    if(accName){ document.getElementById('myNameLB').textContent = accName; document.getElementById('myRankLB').textContent = accName + ' - ' + myPoints + ' Points'; document.getElementById('myLevelLB').textContent = 'LEVEL ' + (Math.floor(myPoints/100)+1); listEl.innerHTML = `<div class="lb-row"><div style="flex:1;text-align:center;padding:10px">Welcome ${accName} 👋<br>Play to earn points</div></div>`; return; }
-    document.getElementById('myNameLB').textContent = "Guest"; document.getElementById('myRankLB').textContent = "Guest - 0 Points"; document.getElementById('myLevelLB').textContent = "LEVEL 1"; listEl.innerHTML = `<div class="lb-row"><div style="flex:1;text-align:center;padding:10px">Login to see real leaderboard<br><a href="INFO.html"> log in</a></div></div>`; return;
+    if(accName){ document.getElementById('myNameLB').textContent = accName; document.getElementById('myRankLB').textContent = accName + ' - ' + myPoints + ' Points'; document.getElementById('myLevelLB').textContent = 'LEVEL ' + window.getLevelFromPoints(myPoints) + ' / 1000'; listEl.innerHTML = `<div class="lb-row"><div style="flex:1;text-align:center;padding:10px">Welcome ${accName} 👋<br>Play to earn points</div></div>`; return; }
+    document.getElementById('myNameLB').textContent = "Guest"; document.getElementById('myRankLB').textContent = "Guest - 0 Points"; document.getElementById('myLevelLB').textContent = "LEVEL 1 / 1000"; listEl.innerHTML = `<div class="lb-row"><div style="flex:1;text-align:center;padding:10px">Login to see real leaderboard<br><a href="INFO.html"> log in</a></div></div>`; return;
   }
   let myName = window.sehUser.displayName || window.sehUser.email || "Player";
   try {
@@ -299,11 +360,11 @@ window.renderLeaderboardReal = async function() {
     players.sort((a,b)=> (b.points||0) - (a.points||0));
     const playersToShow = sehShowAllLB ? players : players.slice(0, 10);
     let medals = ['🥇','🥈','🥉']; let html = '';
-    playersToShow.forEach((p, i)=>{ let medal = medals[i] || ('#' + (i+1)); let level = Math.floor((p.points||0)/100)+1; let letter = (p.name||"P").charAt(0).toUpperCase(); let isMe = p.id === window.sehUser.uid; html += `<div class="lb-row ${isMe ? 'me' : ''}"><div style="font-size:22px;font-weight:900;width:38px;text-align:center">${medal}</div><div class="lb-avatar">${letter}</div><div style="flex:1"><b style="display:block;font-size:15px">${p.name||"Player"} ${isMe ? ' (You) ⭐' : ''}</b><small style="color:#888;font-size:12px">⭐ LEVEL ${level}</small></div><div style="font-weight:900;color:#B7791F;font-size:16px;text-align:right">${p.points||0}<small style="display:block;color:#888;font-size:11px;font-weight:400">points</small></div></div>`; });
+    playersToShow.forEach((p, i)=>{ let medal = medals[i] || ('#' + (i+1)); let level = window.getLevelFromPoints(p.points||0); let letter = (p.name||"P").charAt(0).toUpperCase(); let isMe = p.id === window.sehUser.uid; html += `<div class="lb-row ${isMe ? 'me' : ''}"><div style="font-size:22px;font-weight:900;width:38px;text-align:center">${medal}</div><div class="lb-avatar">${letter}</div><div style="flex:1"><b style="display:block;font-size:15px">${p.name||"Player"} ${isMe ? ' (You) ⭐' : ''}</b><small style="color:#888;font-size:12px">⭐ LEVEL ${level} / 1000</small></div><div style="font-weight:900;color:#B7791F;font-size:16px;text-align:right">${p.points||0}<small style="display:block;color:#888;font-size:11px;font-weight:400">points</small></div></div>`; });
     listEl.innerHTML = html || "No players yet";
     let myRank = players.findIndex(p=>p.id===window.sehUser.uid) + 1; if (myRank === 0) myRank = players.length + 1;
-    let myLevel = Math.floor(myPoints/100)+1;
-    document.getElementById('myNameLB').textContent = myName; document.getElementById('myRankLB').textContent = 'Your Rank: #' + myRank + ' • ⭐ ' + myPoints + ' Points'; document.getElementById('myLevelLB').textContent = '⭐ LEVEL ' + myLevel;
+    let myLevel = window.getLevelFromPoints(myPoints);
+    document.getElementById('myNameLB').textContent = myName; document.getElementById('myRankLB').textContent = 'Your Rank: #' + myRank + ' • ⭐ ' + myPoints + ' Points'; document.getElementById('myLevelLB').textContent = '⭐ LEVEL ' + myLevel + ' / 1000';
   } catch(e){ console.log("Leaderboard error", e); }
 };
 </script>
@@ -313,11 +374,97 @@ let gameMode='offline';
 function setGameMode(m){ gameMode=m; document.getElementById('offlineBtn').classList.toggle('active',m=='offline'); document.getElementById('onlineBtn').classList.toggle('active',m=='online'); document.querySelectorAll('.game-card').forEach(c=>{ let modes=(c.dataset.mode||'offline').split(' '); c.style.display = modes.includes(m) ? 'block' : 'none'; }); if(m=='online'){ openGame('xo',document.querySelector('[onclick*="xo"]')); setXoMode('online'); } }
 function setGameLang(l){ localStorage.setItem('seh_lang', l); localStorage.setItem('seh_game_lang', l); if(window.SEH_LANG){ SEH_LANG.current = l; SEH_LANG.apply(); } }
 function getPoints(){ return window.sehPoints || 0; }
-function updateUnlockUI(){ let p=getPoints(); let fill=document.getElementById('unlockFill'); if(fill) fill.style.width=Math.min(100,p/10)+'%'; let sub=document.getElementById('unlockSub'); if(sub) sub.textContent=p+' / 1000'; let txt=document.getElementById('unlockText'); if(txt) txt.textContent = p>=1000 ? '✅ New Games Unlocked! 🎉' : `🔒 2 New Games locked - ${1000-p} Points left`; document.querySelectorAll('[data-locked="1"]').forEach(c=>{ if(p>=1000){ c.classList.remove('locked'); const lb=c.querySelector('.lock-badge'); if(lb) lb.style.display='none'; } }); }
+function updateUnlockUI(){ let p=getPoints(); let fill=document.getElementById('unlockFill'); if(fill) fill.style.width=Math.min(100,p/10)+'%'; let sub=document.getElementById('unlockSub'); if(sub) sub.textContent=p+' / 1000'; let txt=document.getElementById('unlockText'); if(txt) txt.textContent = p>=1000 ? '✅ New Games Unlocked! 🎉' : `🔒 2 New Games locked - ${1000-p} Points left`; document.querySelectorAll('[data-locked="1"]').forEach(c=>{ if(p>=1000){ c.classList.remove('locked'); const lb=c.querySelector('.lock-badge'); if(lb) lb.style.display='none'; } }); if(window.updateLevelUI) window.updateLevelUI(); }
 function tryOpenLocked(name,el){ if(getPoints()<1000){ alert('🔒 You need 1000 Points to unlock this game!\nYou have '+getPoints()+' Points.\nPlay more to unlock!'); return; } openGame(name,el); }
 function getStars(){ return parseInt(localStorage.getItem('seh_stars')||'0'); }
 function updateStarsUI(){ let s=getStars(); let el=document.getElementById('starsText'); if(el) el.textContent=`⭐ Stars: ${s} / 30`; let btn=document.getElementById('dailyBtn'); let today=new Date().toDateString(); let last=localStorage.getItem('seh_daily_last'); if(btn){ if(last==today){ btn.textContent='✅ Already claimed today - Come back tomorrow'; btn.disabled=true; btn.style.opacity='.6'; } else { btn.textContent='Claim +5 ⭐ Today'; btn.disabled=false; btn.style.opacity='1'; } } }
 async function claimDaily(){ let today=new Date().toDateString(); if(localStorage.getItem('seh_daily_last')==today){ alert('Already claimed today!'); return; } let s=getStars()+5; localStorage.setItem('seh_daily_last',today); if(s>=30){ s=s-30; localStorage.setItem('seh_stars',s); await addPoints(5); alert('🎉 30 Stars! You got +5 Points!'); } else { localStorage.setItem('seh_stars',s); } updateStarsUI(); document.getElementById('dailyMsg').textContent='You got +5 ⭐! Come back tomorrow.'; }
+// ===== عجلة الحظ - حركة + نفاخات =====
+const WHEEL_PRIZES = [
+  { label: '+5', points: 5, emoji: '⭐' },
+  { label: 'TRY AGAIN', points: 0, emoji: '😅' },
+  { label: '+50', points: 50, emoji: '🔥' },
+  { label: '+10', points: 10, emoji: '✨' },
+  { label: 'JACKPOT +100', points: 100, emoji: '💎' },
+  { label: '+20', points: 20, emoji: '🎁' },
+  { label: 'TRY AGAIN', points: 0, emoji: '😅' },
+  { label: 'FREE STORY', points: -1, emoji: '📚' },
+];
+let isSpinning = false; let currentDeg = 0;
+(function(){
+  const box = document.getElementById('wheelLabels'); if(!box) return;
+  WHEEL_PRIZES.forEach((p,i)=>{
+    const s = document.createElement('span'); s.textContent = p.label;
+    const angle = i * 45 + 22.5;
+    s.style.transform = `rotate(${angle}deg) translate(90px) rotate(90deg)`;
+    s.style.fontSize = p.points === 100 ? '11px' : '13px';
+    box.appendChild(s);
+  });
+})();
+function canSpinToday(){ const today = new Date().toDateString(); return localStorage.getItem('seh_wheel_date') !== today; }
+function updateWheelUI(){
+  const btn = document.getElementById('sehSpinBtn'); const status = document.getElementById('wheelStatus');
+  const isAr = (localStorage.getItem('seh_lang')||'en')==='ar';
+  if(!canSpinToday()){
+    if(btn){ btn.disabled = true; btn.innerText = isAr ? 'رجع غدا! 🎡' : 'Come Back Tomorrow! 🎡'; }
+    if(status) status.innerText = isAr ? 'ساليتي الدورة ديال اليوم، رجع غدا' : 'You used your spin today, come back tomorrow';
+  }
+}
+updateWheelUI();
+async function spinWheel(){
+  if(isSpinning) return;
+  if(!window.sehUser){ alert('Please login first! / دخل بالحساب أولا!'); window.location.href='INFO.html'; return; }
+  if(!canSpinToday()){ alert('Come back tomorrow! / رجع غدا!'); return; }
+  isSpinning = true;
+  const btn = document.getElementById('sehSpinBtn'); btn.disabled = true; btn.innerText = 'Spinning... ⏳';
+  const idx = Math.floor(Math.random() * WHEEL_PRIZES.length);
+  const prize = WHEEL_PRIZES[idx];
+  const segmentAngle = 360 / WHEEL_PRIZES.length;
+  const targetAngle = 360 - (idx * segmentAngle + segmentAngle/2);
+  currentDeg += 360*5 + targetAngle - (currentDeg % 360);
+  const wheel = document.getElementById('sehWheel'); wheel.style.transform = `rotate(${currentDeg}deg)`;
+  if(navigator.vibrate) navigator.vibrate(100);
+  setTimeout(async ()=>{
+    isSpinning = false;
+    localStorage.setItem('seh_wheel_date', new Date().toDateString());
+    updateWheelUI();
+    if(prize.points > 0){
+      await window.sehAddWheelPoints(prize.points);
+      showPrize(prize.emoji, prize.points === 100 ? 'JACKPOT! 💎' : 'You Won! 🎉', `+${prize.points} Points`);
+      launchConfetti();
+    } else if(prize.points === -1){
+      let unlocked = JSON.parse(localStorage.getItem('seh_unlocked_stories') || '[1,2,3,4]');
+      if(!unlocked.includes(5)){ unlocked.push(5); localStorage.setItem('seh_unlocked_stories', JSON.stringify(unlocked)); }
+      showPrize('📚', 'FREE STORY! 📚', 'Story 5 Unlocked! Go to STORIES to read it');
+      launchConfetti();
+    } else {
+      showPrize('😅', 'Try Again Tomorrow', 'No luck today, come back tomorrow!');
+    }
+  }, 4600);
+}
+function showPrize(emoji, title, text){
+  document.getElementById('prizeEmoji').innerText = emoji;
+  document.getElementById('prizeTitle').innerText = title;
+  document.getElementById('prizeText').innerText = text;
+  document.getElementById('prizeModal').classList.add('show');
+  if(navigator.vibrate) navigator.vibrate([100,50,100,50,200]);
+}
+function closePrize(){ document.getElementById('prizeModal').classList.remove('show'); }
+function launchConfetti(){
+  const canvas = document.getElementById('confettiCanvas'); const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight; canvas.style.display = 'block';
+  const colors = ['#FFD700','#ff00ff','#00c853','#2575fc','#ff4d6d','#ff8c00','#00e5ff'];
+  const emojis = ['🎉','⭐','🎊','💎','🔥','✨'];
+  let pieces = [];
+  for(let i=0;i<180;i++){ pieces.push({ x: Math.random()*canvas.width, y: -20 - Math.random()*300, w: 8+Math.random()*8, h: 10+Math.random()*10, color: colors[Math.floor(Math.random()*colors.length)], speed: 3+Math.random()*4, rot: Math.random()*360, rotSpeed: -5+Math.random()*10, emoji: Math.random() > 0.85 ? emojis[Math.floor(Math.random()*emojis.length)] : null }); }
+  let frames = 0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{ p.y += p.speed; p.rot += p.rotSpeed; p.x += Math.sin(p.y/30)*1.5; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); if(p.emoji){ ctx.font = '22px sans-serif'; ctx.fillText(p.emoji,0,0); } else { ctx.fillStyle = p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); } ctx.restore(); });
+    frames++; if(frames < 220) requestAnimationFrame(draw); else { canvas.style.display = 'none'; ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+  draw();
+}
 let sehSnake=null, sehSnakeFood=null, sehSnakeDx=1, sehSnakeDy=0, sehSnakeTimer=null, sehSnakeScore=0, sehSnakeRewarded=false;
 let sehMusicCtx=null, sehMusicTimer=null, sehMusicOn=false, sehMusicNotes=[523,659,784,659,523,659,784,1046], sehMusicIdx=0;
 function sehHasItem(id){ try{ return JSON.parse(localStorage.getItem('seh_inventory')||'[]').includes(id); }catch(e){ return false; } }

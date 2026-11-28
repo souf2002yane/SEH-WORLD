@@ -23,6 +23,7 @@ body{font-family:sans-serif; padding:20px; padding-bottom:110px; max-width:999px
 .top-auth{display:flex;justify-content:space-between;align-items:center;background:#111;color:#fff;padding:10px 14px;border-radius:14px;margin-bottom:15px;gap:8px;flex-wrap:wrap}
 .top-auth button{background:#E9C46A;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .top-auth button#authBtn{background:#fff;color:#111}
+.level-badge{background:#E9C46A;color:#111;padding:4px 10px;border-radius:20px;font-weight:bold;font-size:13px;white-space:nowrap}
 .story-item{ background:white; border-radius:18px; margin-bottom:18px; box-shadow:0 6px 18px rgba(0,0,0,0.07); overflow:hidden; position:relative; border:1px solid #eee; }
 .story-item::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:rgb(255, 0, 255); }
 .story-title{ padding:16px 20px 16px 25px; font-weight:bold; font-size:17px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; }
@@ -50,6 +51,13 @@ body{font-family:sans-serif; padding:20px; padding-bottom:110px; max-width:999px
 .comment-form button{background:#111;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
 .locked-preview{background:#fff8e1;border:1px dashed #E9C46A;padding:14px;border-radius:12px;margin-top:10px;line-height:1.7}
 .locked-btn{background:#793502;color:#fff;border:none;padding:11px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:10px;width:100%}
+.locked-btn:disabled{background:#999;cursor:not-allowed}
+.story-lock-box{background:#fff8e1;border:2px dashed #E9C46A;padding:16px;border-radius:14px;text-align:center;margin-top:10px}
+.story-lock-box .lock-icon{font-size:32px}
+.story-lock-box .lock-price{font-size:18px;font-weight:bold;color:#793502;margin:8px 0}
+.story-lock-box .lock-note{font-size:13px;color:#777}
+.unlock-btn{background:#793502;color:#fff;border:none;padding:12px 20px;border-radius:20px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px;font-size:15px}
+.unlock-btn:disabled{background:#999;cursor:not-allowed}
 .coming-box{ background:white; border-radius:18px; margin-top:25px; padding:20px; border:1px solid #eee; position:relative; overflow:hidden; }
 .coming-box::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:rgb(255,0,255); }
 .coming-item{ display:flex; align-items:center; gap:12px; padding:12px 10px; border-radius:12px; background:#fdfdfd; border:1px dashed #e0c2ff; margin-bottom:10px; cursor:pointer; }
@@ -69,7 +77,7 @@ body{font-family:sans-serif; padding:20px; padding-bottom:110px; max-width:999px
 }
 </style>
 
-<div class="top-auth"><span id="userLabel">🔥 SEH WORLD - STORIES</span><span>⭐ <span data-i18n="points">Points</span>: <b id="pointsNum">0</b></span><div style="display:flex;gap:6px"><button id="authBtn">Login / Sign Up</button><button id="sehLangBtn" onclick="SEH_LANG.toggle()" style="background:#fff;color:#111">🌐 عربي</button></div></div>
+<div class="top-auth"><span id="userLabel">🔥 SEH WORLD - STORIES</span><span class="level-badge">🏆 <span data-i18n="level">Level</span>: <b id="levelNum">1 / 1000</b></span><span>⭐ <span data-i18n="points">Points</span>: <b id="pointsNum">0</b></span><div style="display:flex;gap:6px"><button id="authBtn">Login / Sign Up</button><button id="sehLangBtn" onclick="SEH_LANG.toggle()" style="background:#fff;color:#111">🌐 عربي</button></div></div>
 
 <form autocomplete="off" onsubmit="return false;" style="margin:0">
   <input type="text" name="seh_search_xyz_987" id="searchBox" placeholder="🔍 Search stories (e.g. lion, honest, phone...)" onkeyup="searchStory()" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" onblur="this.setAttribute('readonly','readonly')" style="width:100%; padding:12px 18px; border-radius:25px; border:2px solid #ddd; outline:none; font-size:15px; margin-bottom:20px;">
@@ -117,7 +125,50 @@ const MAX_PER_CLICK = 5, MAX_PER_DAY = 700, MAX_TOTAL = 50000;
 function sehCheckDay(){ const t=new Date().toDateString(); if(dailyDate!==t){ dailyDate=t; dailyPoints=0; } }
 let isSignup = false;
 window.__seh = { auth, db, getUser: ()=>currentUser };
-function updatePointsUI(){ const el=document.getElementById('pointsNum'); if(el) el.innerText=points; }
+
+// ===== LEVEL على 1000 - من 1 حتى 1000 =====
+// 50000 نقطة = Level 1000 | كل 50 نقطة = Level واحد
+function getLevelFromPoints(p){
+  let lvl = Math.floor((p||0) / 50) + 1;
+  if(lvl > 1000) lvl = 1000;
+  if(lvl < 1) lvl = 1;
+  return lvl;
+}
+function updateLevelUI(){
+  const el = document.getElementById('levelNum');
+  if(el) el.innerText = getLevelFromPoints(points) + ' / 1000';
+}
+function updatePointsUI(){ const el=document.getElementById('pointsNum'); if(el) el.innerText=points; updateLevelUI(); }
+
+// ===== القصص 5-10 مقفولين بـ 1000 نقطة =====
+const STORY_PRICE = 1000;
+let unlockedStories = JSON.parse(localStorage.getItem('seh_unlocked_stories') || '[1,2,3,4]');
+function sehIsAr(){ return (localStorage.getItem('seh_lang') || 'en') === 'ar'; }
+function sehT(en, ar){ return sehIsAr() ? ar : en; }
+function canOpenStory(id){
+  id = Number(id);
+  if(id <= 4) return true;
+  if(id >= 5 && id <= 10) return unlockedStories.includes(id);
+  return true;
+}
+window.canOpenStory = canOpenStory;
+
+// ===== جيمايل: حساب واحد فقط - جهاز واحد = حساب واحد =====
+// Firebase أصلا: إيميل واحد = حساب واحد، هادي كتزيد تمنع جوج حسابات من نفس الجهاز بلا ما نبدل قواعد Firebase
+function checkOneAccountPerDevice(user){
+  if(!user) return true;
+  let savedUid = localStorage.getItem('seh_device_uid');
+  if(savedUid && savedUid !== user.uid){
+    alert(sehT('This device already has an account! Please login with the first account.', 'هاد الجهاز فيه حساب واحد فقط! دخل بالحساب الأول.'));
+    signOut(auth);
+    return false;
+  }
+  if(!savedUid){
+    localStorage.setItem('seh_device_uid', user.uid);
+  }
+  return true;
+}
+
 // الوحيدة اللي كتزيد النقاط
 window.addPoints = async function(n){
   sehCheckDay();
@@ -135,9 +186,38 @@ window.addPoints = async function(n){
     points+=n; dailyPoints+=n; updatePointsUI(); return true;
   }catch(e){ console.log('Points blocked', e.message); return false; }
 };
+// شراء قصة 5-10 بـ 1000 نقطة
+window.buyStory = async function(id){
+  id = Number(id);
+  if(canOpenStory(id)){ window.toggleStory(id); return true; }
+  if(!currentUser){ document.getElementById('authModal').classList.add('show'); return false; }
+  if(points < STORY_PRICE){
+    alert(sehT('Not enough points! You need 1000 points to unlock this story.', 'ماعندكش نقاط كافية! خاصك 1000 نقطة باش تفتح هاد القصة.'));
+    return false;
+  }
+  if(!confirm(sehT('Unlock this story for 1000 Points?', 'تفتح هاد القصة بـ 1000 نقطة؟'))) return false;
+  try{
+    await updateDoc(doc(db,"users",currentUser.uid), { points: increment(-STORY_PRICE) });
+    points -= STORY_PRICE;
+    if(!unlockedStories.includes(id)) unlockedStories.push(id);
+    localStorage.setItem('seh_unlocked_stories', JSON.stringify(unlockedStories));
+    // حفظ في Firestore بلا تبديل القواعد - نفس حقل المستخدم
+    await setDoc(doc(db,"users",currentUser.uid), { unlockedStories: unlockedStories }, { merge: true });
+    updatePointsUI();
+    if(window.renderStories) window.renderStories();
+    alert(sehT('Story unlocked! Enjoy reading 🎉', 'تم فتح القصة! قراءة ممتعة 🎉'));
+    window.toggleStory(id);
+    return true;
+  }catch(e){ alert(sehT('Error, try again', 'خطأ، عاود حاول')); return false; }
+};
 updatePointsUI();
 onAuthStateChanged(auth, async (user)=>{
   await checkMaintenanceStories(user);
+  // حساب واحد فقط لكل جهاز
+  if(user){
+    const ok = checkOneAccountPerDevice(user);
+    if(!ok) return;
+  }
   currentUser=user; const btn=document.getElementById('authBtn'); const label=document.getElementById('userLabel');
   if(user){
     if(btn) btn.innerText="Logout";
@@ -149,7 +229,13 @@ onAuthStateChanged(auth, async (user)=>{
         const today=new Date().toDateString();
         if(s.data().dailyDate!==today){ dailyPoints=0; dailyDate=today; }
         else { dailyPoints=s.data().dailyPoints||0; dailyDate=today; }
+        // جيب القصص المحلولة من Firestore
+        if(Array.isArray(s.data().unlockedStories) && s.data().unlockedStories.length){
+          unlockedStories = s.data().unlockedStories;
+          localStorage.setItem('seh_unlocked_stories', JSON.stringify(unlockedStories));
+        }
         updatePointsUI();
+        if(window.renderStories) window.renderStories();
       }
     }catch(e){}
   }
@@ -157,7 +243,6 @@ onAuthStateChanged(auth, async (user)=>{
   for(let i=1;i<=15;i++){ loadLikes(i); loadUserLike(i); loadReadStatus(i); }
 });
 // وضع الصيانة - صفحة القصص
-// إذا كانت الصفحة متوقفة، لا يدخل إليها إلا المدير
 async function checkMaintenanceStories(user){
   try{
     const s = await getDoc(doc(db, "config", "site"));
@@ -173,9 +258,13 @@ async function checkMaintenanceStories(user){
 const authBtnEl = document.getElementById('authBtn');
 if(authBtnEl){ authBtnEl.onclick=()=>{ if(currentUser) signOut(auth); else document.getElementById('authModal').classList.add('show'); }; }
 window.closeAuth=()=>document.getElementById('authModal').classList.remove('show');
-window.requireLogin=()=>{ if(!currentUser){ document.getElementById('authModal').classList.add('show'); } else { alert('This story will be unlocked soon. Thank you for logging in.'); } };
+window.requireLogin=()=>{ if(!currentUser){ document.getElementById('authModal').classList.add('show'); } else { alert(sehT('This story will be unlocked soon. Thank you for logging in.', 'هاد القصة غادي تتحل قريبا. شكرا لدخولك.')); } };
 document.getElementById('authToggle').onclick=()=>{ isSignup=!isSignup; document.getElementById('authTitle').innerText=isSignup?"Create Account":"Login"; document.getElementById('authSubmit').innerText=isSignup?"Sign Up":"Login"; document.getElementById('authToggle').innerText=isSignup?"You already have an account? Login":"You do not have an account? Create an account"; document.getElementById('authName').style.display=isSignup?"block":"none"; };
-document.getElementById('authSubmit').onclick=async()=>{ const email=document.getElementById('authEmail').value.trim(); const pass=document.getElementById('authPass').value; const name=document.getElementById('authName').value.trim(); const err=document.getElementById('authError'); err.innerText=""; try{ if(isSignup){ const cred=await createUserWithEmailAndPassword(auth,email,pass); if(name) await updateProfile(cred.user,{displayName:name}); await setDoc(doc(db,"users",cred.user.uid),{name,email,points:0,dailyPoints:0,dailyDate:new Date().toDateString(),createdAt:new Date()},{merge:true}); } else { await signInWithEmailAndPassword(auth,email,pass); } closeAuth(); }catch(e){ err.innerText=e.message; } };
+document.getElementById('authSubmit').onclick=async()=>{ const email=document.getElementById('authEmail').value.trim(); const pass=document.getElementById('authPass').value; const name=document.getElementById('authName').value.trim(); const err=document.getElementById('authError'); err.innerText=""; try{ if(isSignup){ 
+  // حساب واحد فقط: إلا كان الجهاز فيه حساب من قبل، منع إنشاء حساب جديد
+  let savedUid = localStorage.getItem('seh_device_uid');
+  if(savedUid){ err.innerText = sehT('This device already has an account! Please login.', 'هاد الجهاز فيه حساب واحد فقط! دخل بالحساب ديالك.'); return; }
+  const cred=await createUserWithEmailAndPassword(auth,email,pass); if(name) await updateProfile(cred.user,{displayName:name}); await setDoc(doc(db,"users",cred.user.uid),{name,email,points:0,dailyPoints:0,dailyDate:new Date().toDateString(),unlockedStories:[1,2,3,4],createdAt:new Date()},{merge:true}); localStorage.setItem('seh_device_uid', cred.user.uid); } else { await signInWithEmailAndPassword(auth,email,pass); } closeAuth(); }catch(e){ err.innerText=e.message; } };
 document.getElementById('forgotPass').onclick = async () => { const email=document.getElementById('authEmail').value.trim(); const err=document.getElementById('authError'); const msg=document.getElementById('resetMsg'); err.innerText=""; msg.innerText=""; if(!email){ err.innerText="Please write your email first"; return; } try{ await sendPasswordResetEmail(auth, email); msg.innerText="Check your email. We sent you a link to reset your password."; }catch(e){ err.innerText=e.message; } };
 async function loadComments(n){ const list=document.getElementById('commentsList'+n); if(!list) return; try{ const q=query(collection(db,"comments"), where("storyId","==",String(n)), orderBy("createdAt","desc")); onSnapshot(q,(snap)=>{ if(snap.empty){ list.innerHTML='<p style="color:#888;font-size:13px">No comments yet. Be the first to comment.</p>'; return; } list.innerHTML=""; snap.forEach(d=>{ const c=d.data(); const div=document.createElement('div'); div.className='comment-item'; const date=c.createdAt?.toDate?c.createdAt.toDate().toLocaleDateString('en-GB'):""; div.innerHTML='<b>'+(c.name||'User')+'</b><span>'+date+'</span><p></p>'; div.querySelector('p').textContent=c.text; list.appendChild(div); }); }); }catch(e){} }
 window.__loadComments = loadComments;
@@ -186,18 +275,18 @@ window.markAsRead=async function(n){
   if(!currentUser){ document.getElementById('authModal').classList.add('show'); return; }
   const today=new Date().toDateString();
   const key='seh_read_'+n+'_'+today;
-  if(localStorage.getItem(key)==='1'){ alert('You have already received points for this story today.'); return; }
+  if(localStorage.getItem(key)==='1'){ alert(sehT('You have already received points for this story today.', 'راك خديتي النقاط ديال هاد القصة اليوم.')); return; }
   try{
     const snap=await getDoc(doc(db,"users",currentUser.uid));
     const readKey='read_'+n+'_'+today;
     if(snap.exists() && snap.data()[readKey]){
       localStorage.setItem(key,'1');
       const btn=document.getElementById('read'+n); if(btn){ btn.innerText='✓ Completed - Thank You'; btn.classList.add('done'); }
-      alert('You have already received points for this story today.'); return;
+      alert(sehT('You have already received points for this story today.', 'راك خديتي النقاط ديال هاد القصة اليوم.')); return;
     }
     localStorage.setItem(key,'1');
     const ok=await window.addPoints(5);
-    if(!ok){ localStorage.removeItem(key); alert('Daily limit reached (700). Come back tomorrow!'); return; }
+    if(!ok){ localStorage.removeItem(key); alert(sehT('Daily limit reached (700). Come back tomorrow!', 'وصلتي للحد اليومي (700). رجع غدا!')); return; }
     const btn=document.getElementById('read'+n); if(btn){ btn.innerText='✓ Completed - Thank You (+5)'; btn.classList.add('done'); }
     await updateDoc(doc(db,"users",currentUser.uid),{ [readKey]: true });
   }catch(e){ alert('Error, try again'); }
@@ -222,18 +311,23 @@ function renderStories(){
   }
   container.innerHTML = '';
   SEH_STORIES.forEach(s => {
+    const locked = (s.id >= 5 && s.id <= 10) && !(JSON.parse(localStorage.getItem('seh_unlocked_stories') || '[1,2,3,4]').includes(Number(s.id)));
     const div = document.createElement('div');
     div.className = 'story-item'; div.setAttribute('data-story', s.id);
+    // إلا كانت مقفولة 5-10: نوري غير القفل + زر الشراء بـ 1000 نقطة، ماشي القصة كاملة
+    let contentHTML = '';
+    if(locked){
+      contentHTML = `<div class="story-lock-box"><div class="lock-icon">🔒</div><div class="lock-price">${isAr ? 'مقفولة - 1000 نقطة' : 'Locked - 1000 Points'}</div><div class="lock-note">${isAr ? 'خلص 1000 نقطة باش تفتح هاد القصة، و كتبقى محلولة ديما' : 'Pay 1000 points to unlock this story, it stays unlocked forever'}</div><button class="unlock-btn" onclick="window.buyStory(${s.id})">🔓 ${isAr ? 'فتح بـ 1000 نقطة' : 'Unlock for 1000 Points'}</button><div style="font-size:12px;color:#999;margin-top:8px">${isAr ? 'النقاط ديالك:' : 'Your points:'} <b id="lockPoints${s.id}">...</b></div></div>`;
+    } else {
+      contentHTML = `<div class="story-text" id="text${s.id}-main" style="${isAr ? 'direction:rtl;text-align:right' : ''}">${isAr ? s.body_ar : s.body_en}<div class="moral">${isAr ? s.moral_ar : s.moral_en}</div></div><div class="like-row"><button class="like-btn" id="like${s.id}" onclick="toggleLike(${s.id})">❤️ Like (<span id="likeCount${s.id}">0</span>)</button><button class="read-btn" id="read${s.id}" onclick="markAsRead(${s.id})">✓ Mark as Read +5 Points</button></div><div class="share-row"><button class="share-btn share-wa" onclick="shareStory(${s.id},'wa')">📤 WhatsApp</button><button class="share-btn share-fb" onclick="shareStory(${s.id},'fb')">📘 Facebook</button></div><div class="comments-box"><h4>💬 Comments - Visible to Everyone</h4><div id="commentsList${s.id}"><p style="color:#888;font-size:13px">Loading comments...</p></div><div class="comment-form"><input id="commentInput${s.id}" placeholder="Write your comment..." autocomplete="off"><button onclick="postComment(${s.id})">Send</button></div></div>`;
+    }
     div.innerHTML = `
-    <div class="story-title" onclick="toggleStory(${s.id})"><div class="title-left"><img src="${s.img}" alt="${isAr ? s.title_ar : s.title_en}" loading="lazy" onerror="this.style.display='none'"><b>${isAr ? s.title_ar : s.title_en}</b></div><div class="story-icon" id="icon${s.id}">+</div></div>
-    <div class="story-content" id="story${s.id}">
-      <div class="story-text" id="text${s.id}-main" style="${isAr ? 'direction:rtl;text-align:right' : ''}">${isAr ? s.body_ar : s.body_en}<div class="moral">${isAr ? s.moral_ar : s.moral_en}</div></div>
-      <div class="like-row"><button class="like-btn" id="like${s.id}" onclick="toggleLike(${s.id})">❤️ Like (<span id="likeCount${s.id}">0</span>)</button><button class="read-btn" id="read${s.id}" onclick="markAsRead(${s.id})">✓ Mark as Read +5 Points</button></div>
-      <div class="share-row"><button class="share-btn share-wa" onclick="shareStory(${s.id},'wa')">📤 WhatsApp</button><button class="share-btn share-fb" onclick="shareStory(${s.id},'fb')">📘 Facebook</button></div>
-      <div class="comments-box"><h4>💬 Comments - Visible to Everyone</h4><div id="commentsList${s.id}"><p style="color:#888;font-size:13px">Loading comments...</p></div><div class="comment-form"><input id="commentInput${s.id}" placeholder="Write your comment..." autocomplete="off"><button onclick="postComment(${s.id})">Send</button></div></div>
-    </div>`;
+    <div class="story-title" onclick="toggleStory(${s.id})"><div class="title-left"><img src="${s.img}" alt="${isAr ? s.title_ar : s.title_en}" loading="lazy" onerror="this.style.display='none'"><b>${isAr ? s.title_ar : s.title_en} ${locked ? '🔒' : ''}</b></div><div class="story-icon" id="icon${s.id}">+</div></div>
+    <div class="story-content" id="story${s.id}">${contentHTML}</div>`;
     container.appendChild(div);
-    if(window.__loadComments) window.__loadComments(s.id);
+    if(!locked && window.__loadComments) window.__loadComments(s.id);
+    // عرض النقاط في القفل
+    if(locked){ setTimeout(()=>{ const pEl=document.getElementById('lockPoints'+s.id); if(pEl) pEl.innerText = document.getElementById('pointsNum') ? document.getElementById('pointsNum').innerText : '0'; }, 200); }
   });
   const lockedBox = document.getElementById('lockedContainer');
   if(!lockedBox) return;
@@ -241,13 +335,24 @@ function renderStories(){
   const list = document.getElementById('lockedList');
   if(typeof SEH_LOCKED !== 'undefined' && SEH_LOCKED){
     SEH_LOCKED.forEach(s => {
+      // إلا كانت القصة من 5-10 في SEH_LOCKED، حتى هي بنفس نظام 1000 نقطة
+      const is5to10 = s.id >= 5 && s.id <= 10;
+      const isUnlocked = JSON.parse(localStorage.getItem('seh_unlocked_stories') || '[1,2,3,4]').includes(Number(s.id));
+      const locked5to10 = is5to10 && !isUnlocked;
+      let btnHTML = '';
+      if(locked5to10){
+        btnHTML = `<button class="locked-btn" onclick="window.buyStory(${s.id})">🔓 ${isAr ? 'فتح بـ 1000 نقطة' : 'Unlock for 1000 Points'}</button>`;
+      } else {
+        btnHTML = `<button class="locked-btn" onclick="requireLogin()">🔒 Login to Read The Full Story</button>`;
+      }
       const item = document.createElement('div');
-      item.innerHTML = `<div class="coming-item" onclick="openLocked(${s.id})"><img src="${s.img}" loading="lazy" onerror="this.style.display='none'"><b>${isAr ? s.title_ar : s.title_en}</b><span>🔒</span></div><div id="locked${s.id}" style="display:none"><div class="locked-preview">${isAr ? s.preview_ar : s.preview_en}</div><button class="locked-btn" onclick="requireLogin()">🔒 Login to Read The Full Story</button><div class="comments-box"><h4>💬 Comments</h4><div id="commentsList${s.id}"></div><div class="comment-form"><input id="commentInput${s.id}" placeholder="Write your comment..." autocomplete="off"><button onclick="postComment(${s.id})">Send</button></div></div></div>`;
+      item.innerHTML = `<div class="coming-item" onclick="openLocked(${s.id})"><img src="${s.img}" loading="lazy" onerror="this.style.display='none'"><b>${isAr ? s.title_ar : s.title_en}</b><span>${locked5to10 ? '🔒 1000' : '🔒'}</span></div><div id="locked${s.id}" style="display:none"><div class="locked-preview">${isAr ? s.preview_ar : s.preview_en}</div>${btnHTML}<div class="comments-box"><h4>💬 Comments</h4><div id="commentsList${s.id}"></div><div class="comment-form"><input id="commentInput${s.id}" placeholder="Write your comment..." autocomplete="off"><button onclick="postComment(${s.id})">Send</button></div></div></div>`;
       list.appendChild(item);
       if(window.__loadComments) window.__loadComments(s.id);
     });
   }
 }
+window.renderStories = renderStories;
 renderStories();
 function clearAutofillEmail(){
   var s = document.getElementById('searchBox');
@@ -268,11 +373,23 @@ function searchStory(){
   if(input.indexOf('@') !== -1) input = '';
   document.querySelectorAll('.story-item').forEach(item => {
     let title = item.querySelector('.story-title b').textContent.toLowerCase();
-    let text = item.querySelector('.story-text').textContent.toLowerCase();
+    let text = item.querySelector('.story-text') ? item.querySelector('.story-text').textContent.toLowerCase() : '';
     item.style.display = (input==='' || title.includes(input) || text.includes(input)) ? "block" : "none";
   });
 }
 function toggleStory(n){
+  // إلا كانت القصة 5-10 و مقفولة، ما تتحلش، سير للشراء
+  const unlocked = JSON.parse(localStorage.getItem('seh_unlocked_stories') || '[1,2,3,4]');
+  if(n >= 5 && n <= 10 && !unlocked.includes(Number(n))){
+    // فتح القفل و عرض زر الشراء
+    let c=document.getElementById('story'+n); let ic=document.getElementById('icon'+n);
+    if(c && !c.classList.contains('show')){
+      document.querySelectorAll('.story-content').forEach(x=>x.classList.remove('show'));
+      document.querySelectorAll('.story-icon').forEach(x=>{x.textContent='+'; x.style.background='#f0f0f0';});
+      c.classList.add('show'); if(ic){ ic.textContent='−'; ic.style.background='#FFD700'; ic.style.color='white'; }
+    }
+    return;
+  }
   let c=document.getElementById('story'+n); let ic=document.getElementById('icon'+n);
   if(!c) return;
   let isOpen=c.classList.contains('show');
@@ -280,6 +397,7 @@ function toggleStory(n){
   document.querySelectorAll('.story-icon').forEach(x=>{x.textContent='+'; x.style.background='#f0f0f0';});
   if(!isOpen){ c.classList.add('show'); if(ic){ ic.textContent='−'; ic.style.background='#FFD700'; ic.style.color='white'; } }
 }
+window.toggleStory = toggleStory;
 function openLocked(n){
   document.querySelectorAll('[id^="locked"]').forEach(x=>{ if(x.id!=='locked'+n) x.style.display='none'; });
   let el=document.getElementById('locked'+n);

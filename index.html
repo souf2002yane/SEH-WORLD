@@ -126,7 +126,7 @@ html[dir="rtl"] .world-detail{text-align:right}
 <span id="todayDate">📅 Loading...</span>
 <span id="userLabel">🔥 SEH WORLD</span>
 <button id="sehLangBtn" class="lang-btn" onclick="SEH_LANG.toggle()">🌐 عربي</button>
-<button id="authBtn" class="auth-btn" onclick="location.href='INFO.html'" data-i18n="login_signup">Login / Sign Up</button>
+<button id="authBtn" class="auth-btn" data-i18n="login_signup">Login / Sign Up</button>
 </div>
 <div class="gold-header">
 <h2>Soufyane El Haddaoui</h2>
@@ -286,7 +286,7 @@ html[dir="rtl"] .world-detail{text-align:right}
 <div id="lightbox" onclick="this.classList.remove('active')"><img id="lightbox-img" alt="Enlarged gallery photo"></div>
 <div id="authModal" class="auth-modal"><div class="auth-box">
 <h3 id="authTitle" data-i18n="login">Login</h3>
-<input type="text" id="authName" placeholder="Your Name (For Sign Up Only)">
+<input type="text" id="authName" placeholder="Your Name (For Sign Up Only)" style="display:none">
 <input type="email" id="authEmail" placeholder="Email">
 <input type="password" id="authPass" placeholder="Password">
 <button id="authSubmit" data-i18n="login">Login</button>
@@ -314,14 +314,14 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 let currentUser = null;
-// ===== نظام النقاط الآمن - Firebase هو الصح، ماشي localStorage =====
 let points = 0;
 let dailyPoints = 0;
 let dailyDate = new Date().toDateString();
 let lastAddTime = 0;
+let sehIsBlocked = false;
 const MAX_PER_CLICK = 5;
 const MAX_PER_DAY = 700;
-const MAX_TOTAL = 10000;
+const MAX_TOTAL = 50000;
 function sehCheckNewDay(){
   const today = new Date().toDateString();
   if(dailyDate !== today){ dailyDate = today; dailyPoints = 0; }
@@ -329,14 +329,13 @@ function sehCheckNewDay(){
 sehCheckNewDay();
 let isSignup = false;
 window.__seh = { auth, db, getUser: ()=>currentUser };
-function sehCalcLevel(p){ return Math.floor(p/100)+1; }
+function sehCalcLevel(p){ return Math.min(1000, Math.floor(p/50)+1); }
 function sehGetLocalName(){
   try{ let acc = JSON.parse(localStorage.getItem('seh_account')||'{}'); if(acc.name) return acc.name; }catch(e){}
   let n = localStorage.getItem('seh_name'); if(n) return n;
   return null;
 }
-function updatePointsUI(){ document.getElementById('pointsNum').innerText=points; document.getElementById('levelNum').innerText=sehCalcLevel(points); const sp=document.getElementById('shopPoints'); if(sp) sp.innerText=points; }
-// الوحيدة اللي كتزيد النقاط - +5، 700 فالنهار، كولداون 2 ثواني
+function updatePointsUI(){ const pn=document.getElementById('pointsNum'); if(pn) pn.innerText=points; const lv=document.getElementById('levelNum'); if(lv) lv.innerText=sehCalcLevel(points); const sp=document.getElementById('shopPoints'); if(sp) sp.innerText=points; }
 window.addPoints = async function(n){
   sehCheckNewDay();
   if(!currentUser) return false;
@@ -413,7 +412,6 @@ onAuthStateChanged(auth, async (user)=>{
     try{
       const snap = await getDoc(doc(db,"users",user.uid));
       if(snap.exists()){
-        // Firebase هو الصح - ما كاناخدوش نقاط localStorage أبدا
         points = snap.data().points || 0;
         const today = new Date().toDateString();
         if(snap.data().dailyDate !== today){ dailyPoints = 0; dailyDate = today; }
@@ -423,10 +421,7 @@ onAuthStateChanged(auth, async (user)=>{
         const referrer = localStorage.getItem('seh_referrer');
         await setDoc(doc(db,"users",user.uid), { name: displayName, email: user.email, points: 0, dailyPoints: 0, dailyDate: new Date().toDateString(), createdAt: new Date(), referredBy: referrer||null }, { merge:true });
         if(referrer && referrer !== user.uid){
-          try{
-            // الإحالة كتتسجل فقط - النقاط كيعطيها الأدمن بيدو، ماشي تلقائيا +20
-            await addDoc(collection(db,"referrals"), { referrer, newUser: user.uid, newUserEmail: user.email, points:20, createdAt: new Date().toISOString() });
-          }catch(e){}
+          try{ await addDoc(collection(db,"referrals"), { referrer, newUser: user.uid, newUserEmail: user.email, points:20, createdAt: new Date().toISOString() }); }catch(e){}
           localStorage.removeItem('seh_referrer');
         }
       }
@@ -448,9 +443,12 @@ onAuthStateChanged(auth, async (user)=>{
   }
 });
 document.getElementById('authBtn').onclick = ()=>{
-  if(currentUser){ signOut(auth); localStorage.setItem('seh_logged','0'); location.reload(); }
-  else if(localStorage.getItem('seh_logged')==='1'){ localStorage.setItem('seh_logged','0'); location.reload(); }
-  else { location.href='INFO.html'; }
+  if(currentUser || localStorage.getItem('seh_logged')==='1'){
+    if(currentUser) signOut(auth);
+    localStorage.setItem('seh_logged','0'); location.reload();
+  } else {
+    document.getElementById('authModal').classList.add('show');
+  }
 };
 document.getElementById('signOutBtn').onclick = ()=>{ signOut(auth); localStorage.setItem('seh_logged','0'); hideAllBoxes(); location.reload(); };
 window.closeAuth = ()=> document.getElementById('authModal').classList.remove('show');
@@ -468,11 +466,12 @@ document.getElementById('authSubmit').onclick = async ()=>{
   const name = document.getElementById('authName').value.trim();
   const err = document.getElementById('authError');
   err.innerText = "";
+  if(!email || !pass){ err.innerText = "Please fill email and password"; return; }
   try{
     if(isSignup){
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       if(name) await updateProfile(cred.user, { displayName: name });
-      await setDoc(doc(db,"users",cred.user.uid), { name, email, points: 0, dailyPoints: 0, dailyDate: new Date().toDateString(), createdAt: new Date() }, { merge:true });
+      await setDoc(doc(db,"users",cred.user.uid), { name: name||email.split('@')[0], email, points: 0, dailyPoints: 0, dailyDate: new Date().toDateString(), createdAt: new Date() }, { merge:true });
       localStorage.setItem('seh_account', JSON.stringify({name, email}));
       localStorage.setItem('seh_name', name);
       localStorage.setItem('seh_logged','1');
@@ -481,6 +480,7 @@ document.getElementById('authSubmit').onclick = async ()=>{
       localStorage.setItem('seh_logged','1');
     }
     closeAuth();
+    location.reload();
   }catch(e){ err.innerText = e.message; }
 };
 document.getElementById('forgotPass').onclick = async () => {
@@ -495,16 +495,15 @@ try{
   const vRef = doc(db,"stats","visitors");
   const key = "seh_visit_"+new Date().toDateString();
   if(!sessionStorage.getItem(key)){ sessionStorage.setItem(key,"1"); await setDoc(vRef, { count: increment(1) }, { merge:true }); }
-  onSnapshot(vRef, (s)=>{ if(s.exists()){ document.getElementById('realVisitors').innerText = s.data().count; } });
+  onSnapshot(vRef, (s)=>{ if(s.exists()){ const el=document.getElementById('realVisitors'); if(el) el.innerText = s.data().count; } });
 }catch(e){}
 window.setStars = async (n)=>{
   if(sehIsBlocked){ alert('أنت محظور حالياً، لا يمكنك التقييم'); return; }
   document.querySelectorAll('.seh-star').forEach((el,i)=>{ el.className = 'seh-star ' + (i < n ? 'on' : 'off'); });
-  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ document.getElementById('starsMsg').innerText = msg('login_first_rate'); location.href='INFO.html'; return; }
+  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ document.getElementById('starsMsg').innerText = msg('login_first_rate'); document.getElementById('authModal').classList.add('show'); return; }
   try{
     await addDoc(collection(db,"ratings"), { userId: currentUser ? currentUser.uid : 'local', userName: currentUser ? (currentUser.displayName||currentUser.email) : (sehGetLocalName()||'Guest'), stars: n, createdAt: new Date().toISOString() });
     document.getElementById('starsMsg').innerText = msg('thanks_rate');
-    // التقييم ما كيعطيش نقاط - باش ما يتسباماش
     loadAvg();
   }catch(e){ document.getElementById('starsMsg').innerText = msg('error'); }
 };
@@ -518,7 +517,7 @@ async function loadAvg(){
 }
 loadAvg();
 window.buyItem = async (name, price)=>{
-  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ location.href='INFO.html'; return; }
+  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ document.getElementById('authModal').classList.add('show'); return; }
   if(points < price){ document.getElementById('shopMsg').innerText = msg('not_enough'); document.getElementById('shopMsg').style.color="red"; return; }
   const ok = await spendPoints(price);
   if(!ok){ document.getElementById('shopMsg').innerText = msg('error'); return; }
@@ -527,18 +526,18 @@ window.buyItem = async (name, price)=>{
 };
 window.copyInvite = ()=>{
   const v = document.getElementById('inviteLink').value;
-  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ location.href='INFO.html'; return; }
+  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ document.getElementById('authModal').classList.add('show'); return; }
   navigator.clipboard.writeText(v).then(()=>{ document.getElementById('inviteMsg').innerText=msg('copied')+" 🔥"; });
 };
 window.shareInvite = ()=>{
   const v = document.getElementById('inviteLink').value;
-  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ location.href='INFO.html'; return; }
+  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ document.getElementById('authModal').classList.add('show'); return; }
   const lang = localStorage.getItem('seh_lang')||'en';
   if(navigator.share){ navigator.share({title:'SEH World', text: lang==='ar'?'ادخل إلى SEH World واجمع النقاط معي!':'Join SEH World and earn points with me!', url: v}); } else { copyInvite(); }
 };
 window.sendReport = async ()=>{
   if(sehIsBlocked){ alert('أنت محظور حالياً، لا يمكنك إرسال تبليغ'); return; }
-  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ location.href='INFO.html'; return; }
+  if(!currentUser && localStorage.getItem('seh_logged')!=='1'){ document.getElementById('authModal').classList.add('show'); return; }
   const m = document.getElementById('reportMsg').value.trim();
   const where = document.getElementById('reportWhere').value;
   if(!m){ document.getElementById('reportMsgStatus').innerText=msg('write_problem'); return; }
@@ -548,7 +547,6 @@ window.sendReport = async ()=>{
     document.getElementById('reportMsg').value="";
   }catch(e){ document.getElementById('reportMsgStatus').innerText=msg('error'); }
 };
-let sehIsBlocked = false;
 async function sehCheckBlockedAndReplies(){
   if(!currentUser) return;
   try{
@@ -611,7 +609,7 @@ let challenges_ar = [
 "💪 اشرب كأس ماء وقل لنفسك: اليوم سأكون أفضل",
 "✍️ اكتب حلمك على ورقة وعلّقه أمامك"
 ];
-async function selectWorld(type){
+function selectWorld(type){
   document.getElementById('gamesDetail').classList.remove('show');
   document.getElementById('storiesDetail').classList.remove('show');
   document.getElementById('cardGames').classList.remove('active');
@@ -619,16 +617,14 @@ async function selectWorld(type){
   if(type==='games'){
     document.getElementById('gamesDetail').classList.add('show');
     document.getElementById('cardGames').classList.add('active');
-    // الكليك ما كيعطيش نقاط
   } else {
     document.getElementById('storiesDetail').classList.add('show');
     document.getElementById('cardStories').classList.add('active');
     document.getElementById('randomStory').innerText = stories[Math.floor(Math.random()*stories.length)];
-    // القراءة ما كتعطيش نقاط تلقائيا
   }
   document.getElementById('gamesDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-async function playGame(){ window.location.href='GAME.html'; }
+function playGame(){ window.location.href='GAME.html'; }
 function newChallenge(){
   const lang = localStorage.getItem('seh_lang')||'en';
   const arr = lang==='ar' ? challenges_ar : challenges_en;
