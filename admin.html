@@ -6,118 +6,106 @@
 <title>لوحة تحكم الإدارة - SEH-WORLD</title>
 <style>
   :root{
-    --bg:#2a3a66;
-    --bg2:#2f4273;
-    --card:#36487f;
-    --card2:#3d5290;
-    --border:#4a5fa0;
-    --gold:#ffd700;
-    --gold2:#ffec8b;
-    --text:#ffffff;
-    --muted:#cdd4ee;
+    --page:#f6f1e8;
+    --sidebar:#f0e7da;
+    --sidebar-active:#e8dbc8;
+    --card:#ffffff;
+    --border:#eee2d0;
+    --gold:#c9a25e;
+    --gold-light:#f3e8d3;
+    --text:#241a12;
+    --muted:#8a7a68;
     --radius:18px;
   }
   *{box-sizing:border-box}
-  body{font-family:'Segoe UI',Tahoma,Arial;background:linear-gradient(180deg,#31467c 0%,#2a3a66 40%,#243256 100%);color:var(--text);padding:18px;margin:0;max-width:1180px;margin-left:auto;margin-right:auto;min-height:100vh}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#3a4f8a,#2f4273);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:6px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
-  .top h1{margin:0;font-size:26px}
-  .top h1 span{color:var(--gold)}
-  .top p{color:var(--muted);margin:6px 0 0;font-size:13px}
+  body{font-family:'Segoe UI',Tahoma,Arial;background:var(--page);color:var(--text);margin:0;padding:16px}
+  .app{max-width:1280px;margin:auto;background:#fff;border-radius:24px;overflow:hidden;display:flex;box-shadow:0 20px 50px rgba(90,60,20,.12);min-height:calc(100vh - 32px)}
+  /* Sidebar - في الجنب اليمين حيت RTL */
+  .sidebar{width:250px;flex-shrink:0;background:var(--sidebar);padding:22px 16px;display:flex;flex-direction:column;gap:6px;border-left:1px solid var(--border)}
+  .logo{display:flex;align-items:center;gap:10px;padding:4px 8px 20px}
+  .logo-icon{width:38px;height:38px;border-radius:11px;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:20px;background:#fff}
+  .logo b{font-size:24px;letter-spacing:.3px}
+  .logo small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+  .side-label{font-size:12px;color:var(--muted);padding:10px 10px 4px}
+  .tabs{display:flex;flex-direction:column;gap:4px}
+  .tabs button{background:transparent;color:var(--text);padding:12px 12px;border-radius:12px;text-align:right;width:100%;font-size:14.5px;display:flex;gap:10px;align-items:center;font-weight:600}
+  .tabs button:hover{background:#e9dcc6}
+  .tabs button.active{background:var(--sidebar-active);color:#111;box-shadow:inset 0 0 0 1px #e0cdaa}
+  .tabs button.active::before{content:'';width:6px;height:22px;background:var(--gold);border-radius:99px}
+  .side-bottom{margin-top:auto;border-top:1px solid #e2d3ba;padding-top:14px}
+  .admin-mini{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px}
+  .admin-mini .avatar{width:38px;height:38px;border-radius:50%;background:var(--gold-light);display:grid;place-items:center;font-size:18px}
+  .admin-mini b{font-size:13px;display:block}
+  .admin-mini span{font-size:11px;color:var(--muted)}
+  /* Main */
+  .main{flex:1;min-width:0;padding:22px 26px;background:#fff}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .top h1{margin:0;font-size:30px;line-height:1.1}
+  .top p{color:var(--muted);margin:6px 0 0;font-size:13.5px}
   .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .badge{background:linear-gradient(135deg,#ffd700,#ffec8b);color:#111;padding:8px 14px;border-radius:20px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(255,215,0,.3)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}
-  .stat{background:linear-gradient(135deg,#3a4f8a,#31467c);padding:18px 14px;border-radius:var(--radius);border:1px solid var(--border);text-align:center;transition:.25s;position:relative;overflow:hidden}
-  .stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .stat:hover{transform:translateY(-3px);border-color:#ffd700aa;box-shadow:0 12px 24px rgba(0,0,0,.25)}
-  .stat b{font-size:30px;color:var(--gold);display:block;line-height:1.1}
-  .stat span{color:var(--muted);font-size:13px;display:block;margin-top:6px}
-  /* Layout جديد: جنب + محتوى */
-  .layout{display:flex;gap:14px;align-items:flex-start}
-  .main{flex:1;min-width:0}
-  .card{background:var(--card);padding:20px;border-radius:20px;margin:0 0 14px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.15)}
-  .card h3{margin:0 0 12px;font-size:19px}
+  .badge{background:#f7ecdc;color:#6b4a1f;padding:8px 13px;border-radius:20px;font-weight:800;font-size:12.5px;border:1px solid #eeddbd}
+  .date-pill{background:var(--gold-light);border:1px solid #eeddbd;padding:8px 12px;border-radius:20px;font-size:12.5px;font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:0 0 18px}
+  .stat{background:#fff;padding:16px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:0 4px 16px rgba(90,60,20,.06);position:relative}
+  .stat .row{display:flex;justify-content:space-between;align-items:center}
+  .stat span{color:var(--muted);font-size:13px}
+  .stat .icon{width:32px;height:32px;border-radius:50%;background:var(--gold-light);display:grid;place-items:center;font-size:15px}
+  .stat b{font-size:30px;display:block;margin:8px 0 4px;line-height:1}
+  .stat small{color:#2e7d4f;font-size:12px;font-weight:700}
+  .card{background:#fff;padding:20px;border-radius:var(--radius);margin:0 0 14px;border:1px solid var(--border);box-shadow:0 4px 16px rgba(90,60,20,.05)}
+  .card h3{margin:0 0 12px;font-size:18px}
   .card h4{margin:18px 0 8px}
-  input,textarea{padding:12px 14px;border-radius:12px;border:1px solid #5a6da8;background:#243256;color:#fff;width:100%;margin:6px 0;font-family:inherit;outline:none;transition:.2s}
-  input::placeholder,textarea::placeholder{color:#9aa8d0}
-  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,215,0,.15)}
+  input,textarea{padding:12px 14px;border-radius:12px;border:1px solid #e8dcc8;background:#fdfaf5;color:#241a12;width:100%;margin:6px 0;font-family:inherit;outline:none;transition:.2s}
+  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,94,.15)}
   textarea{min-height:80px;resize:vertical}
   button{border:0;padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:700;font-size:13.5px;transition:.2s}
-  button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-  button:active{transform:translateY(0)}
-  .btn-gold{background:linear-gradient(135deg,#ffd700,#ffec8b);color:#111}
-  .btn-red{background:#ef4444;color:#fff}
-  .btn-green{background:#22c55e;color:#fff}
-  .btn-gray{background:#5a6da8;color:#fff}
-  .btn-blue{background:#3b82f6;color:#fff}
-  .btn-orange{background:#f59e0b;color:#111}
-  .item{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:14px;margin:9px 0}
+  button:hover{filter:brightness(1.02);transform:translateY(-1px)}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-red{background:#e05252;color:#fff}
+  .btn-green{background:#2e9e62;color:#fff}
+  .btn-gray{background:#e8ddca;color:#4a3a28}
+  .btn-blue{background:#4a7dd8;color:#fff}
+  .btn-orange{background:#e8a63a;color:#fff}
+  .item{background:#fdfaf5;border:1px solid var(--border);border-radius:16px;padding:14px;margin:9px 0}
   .item-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
   .name{font-weight:800}
   .muted{color:var(--muted);font-size:12.5px}
   .text{margin:8px 0;line-height:1.7}
-  .reply-box{background:#fff8d6;color:#111;border-radius:12px;padding:11px;margin-top:8px;font-size:14px;border:1px solid #fde68a}
-  .reply-box b{color:#b45309}
+  .reply-box{background:#fff3cd;color:#5a3d00;border-radius:12px;padding:11px;margin-top:8px;font-size:14px;border:1px solid #ffe08a}
+  .reply-box b{color:#8a5a00}
   .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-  .blocked{border-color:#ff3b30!important;background:#5a2323!important}
-  /* Tabs في الجنب */
-  .tabs{display:flex;flex-direction:column;gap:8px;background:#31467c;padding:10px;border-radius:18px;border:1px solid var(--border);width:215px;flex-shrink:0;position:sticky;top:14px}
-  .tabs small{color:var(--muted);font-size:12px;padding:4px 8px}
-  .tabs button{background:transparent;color:#e2e7ff;padding:13px 12px;border-radius:12px;text-align:right;width:100%;font-size:14px;display:flex;gap:8px;align-items:center}
-  .tabs button:hover{background:#3d5290}
-  .tabs button.active{background:var(--gold);color:#111;box-shadow:0 4px 12px rgba(255,215,0,.3)}
+  .blocked{border-color:#ffb3b3!important;background:#fff0f0!important}
   .hidden{display:none!important}
   .maint-box{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
   .maint-box button{flex:1;min-width:170px;padding:15px;font-size:15px;border-radius:14px}
-  .maint-off{background:#22c55e;color:#fff}
-  .maint-on{background:#ef4444;color:#fff}
-  .logout-top{background:#5a2323!important;color:#ffb0b0!important;border:1px solid #ff3b3055}
+  .maint-off{background:#2e9e62;color:#fff}
+  .maint-on{background:#e05252;color:#fff}
+  .logout-top{background:#fff0f0!important;color:#c0392b!important;border:1px solid #ffcfcf}
   hr{border:0;border-top:1px solid var(--border);margin:16px 0}
-  @media(max-width:800px){
-    body{padding:12px}
-    .top{padding:14px}
-    .layout{flex-direction:column}
-    .tabs{width:100%;flex-direction:row;overflow-x:auto;position:static;padding:6px;scrollbar-width:none}
-    .tabs small{display:none}
-    .tabs button{flex:1;white-space:nowrap;text-align:center;justify-content:center;min-width:120px}
+  @media(max-width:900px){
+    body{padding:0}
+    .app{flex-direction:column;border-radius:0;min-height:100vh}
+    .sidebar{width:100%;border-left:0;border-bottom:1px solid var(--border);padding:14px}
+    .logo{padding-bottom:10px}
+    .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+    .tabs button{white-space:nowrap;width:auto}
+    .side-bottom{display:none}
+    .main{padding:16px}
+    .top h1{font-size:24px}
   }
 </style>
 </head>
 <body>
 
-<div class="top">
-  <div>
-    <h1>لوحة التحكم <span>👑</span> الإدارة</h1>
-    <p id="adminInfo">يتم التحقق من الحساب... يرجى الانتظار</p>
-  </div>
-  <div class="top-right">
-    <div class="badge">SEH-WORLD • الإدارة</div>
-    <button onclick="adminLogout()" class="logout-top">🚪 خروج</button>
-  </div>
-</div>
-
-<div id="loginBox" style="display:none;background:#36487f;padding:22px;border-radius:20px;max-width:420px;margin:20px auto;border:1px solid #4a5fa0">
-  <h3 style="margin-top:0">دخول المدير</h3>
-  <p style="color:#cdd4ee;font-size:13px">قم بتسجيل الدخول بالبريد الإلكتروني الخاص بالإدارة لعرض لوحة التحكم</p>
-  <input type="email" id="adminEmail" placeholder="البريد الإلكتروني">
-  <input type="password" id="adminPass" placeholder="كلمة المرور">
-  <button onclick="adminLogin()" class="btn-gold" style="width:100%;margin-top:10px">دخول</button>
-  <p id="loginErr" style="color:#ff9999"></p>
-</div>
-
-<div id="adminContent" style="display:none">
-
-  <div class="stats">
-    <div class="stat"><b id="totalUsers">0</b><span>إجمالي المستخدمين</span></div>
-    <div class="stat"><b id="todayUsers">0</b><span>سجلوا اليوم</span></div>
-    <div class="stat"><b id="avgStars">0</b><span>متوسط التقييم</span></div>
-    <div class="stat"><b id="totalReports">0</b><span>عدد التبليغات</span></div>
-    <div class="stat"><b id="totalComments">0</b><span>عدد التعليقات</span></div>
-    <div class="stat"><b id="totalPoints">0</b><span>إجمالي النقاط</span></div>
-  </div>
-
-  <div class="layout">
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">💎</div>
+      <div><b>SEH-WORLD</b><small>لوحة تحكم الإدارة 👑</small></div>
+    </div>
+    <div class="side-label">القائمة الرئيسية</div>
     <div class="tabs">
-      <small>القائمة الرئيسية</small>
       <button class="active" onclick="showTab('users',this)">👥 المستخدمون</button>
       <button onclick="showTab('comments',this)">💬 التعليقات</button>
       <button onclick="showTab('reports',this)">🚨 التبليغات</button>
@@ -125,8 +113,47 @@
       <button onclick="showTab('top',this)">🏆 أفضل النقاط</button>
       <button onclick="showTab('control',this)">🛠️ النقاط + الصيانة</button>
     </div>
+    <div class="side-bottom">
+      <div class="admin-mini">
+        <div class="avatar">👑</div>
+        <div style="flex:1"><b>الإدارة</b><span>Admin</span></div>
+        <button onclick="adminLogout()" class="logout-top" style="padding:8px 10px">🚪</button>
+      </div>
+    </div>
+  </aside>
 
-    <div class="main">
+  <!-- Main -->
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1>Dashboard</h1>
+        <p id="adminInfo">يتم التحقق من الحساب... يرجى الانتظار</p>
+      </div>
+      <div class="top-right">
+        <span class="date-pill">📅 اليوم</span>
+        <span class="badge">SEH-WORLD • الإدارة</span>
+      </div>
+    </div>
+
+    <div id="loginBox" style="display:none;background:#fff;padding:22px;border-radius:18px;max-width:420px;margin:20px auto;border:1px solid #eee2d0">
+      <h3 style="margin-top:0">دخول المدير</h3>
+      <p style="color:#8a7a68;font-size:13px">قم بتسجيل الدخول بالبريد الإلكتروني الخاص بالإدارة لعرض لوحة التحكم</p>
+      <input type="email" id="adminEmail" placeholder="البريد الإلكتروني">
+      <input type="password" id="adminPass" placeholder="كلمة المرور">
+      <button onclick="adminLogin()" class="btn-gold" style="width:100%;margin-top:10px">دخول</button>
+      <p id="loginErr" style="color:#e05252"></p>
+    </div>
+
+    <div id="adminContent" style="display:none">
+      <div class="stats">
+        <div class="stat"><div class="row"><span>إجمالي المستخدمين</span><span class="icon">👥</span></div><b id="totalUsers">0</b><small>▲ كل المستخدمين</small></div>
+        <div class="stat"><div class="row"><span>سجلوا اليوم</span><span class="icon">🆕</span></div><b id="todayUsers">0</b><small>▲ اليوم</small></div>
+        <div class="stat"><div class="row"><span>متوسط التقييم</span><span class="icon">⭐</span></div><b id="avgStars">0</b><small>▲ التقييمات</small></div>
+        <div class="stat"><div class="row"><span>عدد التبليغات</span><span class="icon">🚨</span></div><b id="totalReports">0</b><small>التبليغات</small></div>
+        <div class="stat"><div class="row"><span>عدد التعليقات</span><span class="icon">💬</span></div><b id="totalComments">0</b><small>التعليقات</small></div>
+        <div class="stat"><div class="row"><span>إجمالي النقاط</span><span class="icon">🏆</span></div><b id="totalPoints">0</b><small>▲ النقاط</small></div>
+      </div>
+
       <div id="tab-users" class="card">
         <h3>👥 قائمة المستخدمين</h3>
         <input type="text" id="searchInput" placeholder="ابحث بالاسم أو البريد الإلكتروني..." oninput="filterUsers()">
@@ -170,8 +197,7 @@
           <button class="btn-red" onclick="adminRemovePoints()">➖ نقص النقاط</button>
           <button class="btn-gray" onclick="adminResetPoints()">🔄 صفر النقاط</button>
         </div>
-        <p id="adminPointsMsg" style="color:#ffd700;font-size:13px"></p>
-
+        <p id="adminPointsMsg" style="color:#c9a25e;font-size:13px"></p>
         <hr>
         <h3>🚧 حبس الصفحات - Maintenance</h3>
         <p class="muted">إلا حبستي صفحة، الناس كيشوفو "قيد الإصلاح"، ونتا كتبقى خدامة عندك. ملي تسالي، عاود برك باش تطلقها.</p>
@@ -179,11 +205,10 @@
           <button id="btnGameMaint" class="maint-off" onclick="adminToggleMaint('maintenanceGame')">🎮 GAME: ...</button>
           <button id="btnStoriesMaint" class="maint-off" onclick="adminToggleMaint('maintenanceStories')">📚 STORIES: ...</button>
         </div>
-        <p id="maintMsg" style="color:#ffd700;font-size:13px;margin-top:10px"></p>
+        <p id="maintMsg" style="color:#c9a25e;font-size:13px;margin-top:10px"></p>
       </div>
     </div>
-  </div>
-
+  </main>
 </div>
 
 <script type="module">
