@@ -6,35 +6,40 @@
 <title>لوحة تحكم الإدارة - SEH-WORLD</title>
 <style>
   :root{
-    --bg:#0f1220;
-    --card:#1a1e35;
-    --card2:#14182c;
-    --border:#2a2f55;
+    --bg:#2a3a66;
+    --bg2:#2f4273;
+    --card:#36487f;
+    --card2:#3d5290;
+    --border:#4a5fa0;
     --gold:#ffd700;
     --gold2:#ffec8b;
-    --text:#fff;
-    --muted:#a8adc7;
+    --text:#ffffff;
+    --muted:#cdd4ee;
     --radius:18px;
   }
   *{box-sizing:border-box}
-  body{font-family:'Segoe UI',Tahoma,Arial;background:radial-gradient(600px 300px at 90% 0%, #232848 0%, transparent 60%), var(--bg);color:var(--text);padding:18px;margin:0;max-width:1100px;margin-left:auto;margin-right:auto}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#1e2340,#191c33);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-  .top h1{margin:0;font-size:26px;letter-spacing:.2px}
+  body{font-family:'Segoe UI',Tahoma,Arial;background:linear-gradient(180deg,#31467c 0%,#2a3a66 40%,#243256 100%);color:var(--text);padding:18px;margin:0;max-width:1180px;margin-left:auto;margin-right:auto;min-height:100vh}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,#3a4f8a,#2f4273);border:1px solid var(--border);border-radius:20px;padding:18px 20px;margin-bottom:6px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+  .top h1{margin:0;font-size:26px}
   .top h1 span{color:var(--gold)}
   .top p{color:var(--muted);margin:6px 0 0;font-size:13px}
   .top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .badge{background:linear-gradient(135deg,#ffd700,#ffec8b);color:#111;padding:8px 14px;border-radius:20px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(255,215,0,.25)}
+  .badge{background:linear-gradient(135deg,#ffd700,#ffec8b);color:#111;padding:8px 14px;border-radius:20px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(255,215,0,.3)}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}
-  .stat{background:linear-gradient(135deg,#1e2340,#191c33);padding:18px 14px;border-radius:var(--radius);border:1px solid var(--border);text-align:center;transition:.25s;position:relative;overflow:hidden}
+  .stat{background:linear-gradient(135deg,#3a4f8a,#31467c);padding:18px 14px;border-radius:var(--radius);border:1px solid var(--border);text-align:center;transition:.25s;position:relative;overflow:hidden}
   .stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-  .stat:hover{transform:translateY(-3px);border-color:#ffd70088;box-shadow:0 12px 24px rgba(0,0,0,.3)}
+  .stat:hover{transform:translateY(-3px);border-color:#ffd700aa;box-shadow:0 12px 24px rgba(0,0,0,.25)}
   .stat b{font-size:30px;color:var(--gold);display:block;line-height:1.1}
   .stat span{color:var(--muted);font-size:13px;display:block;margin-top:6px}
-  .card{background:var(--card);padding:20px;border-radius:20px;margin:14px 0;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  /* Layout جديد: جنب + محتوى */
+  .layout{display:flex;gap:14px;align-items:flex-start}
+  .main{flex:1;min-width:0}
+  .card{background:var(--card);padding:20px;border-radius:20px;margin:0 0 14px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.15)}
   .card h3{margin:0 0 12px;font-size:19px}
   .card h4{margin:18px 0 8px}
-  input,textarea{padding:12px 14px;border-radius:12px;border:1px solid #333;background:#0f1220;color:#fff;width:100%;margin:6px 0;font-family:inherit;outline:none;transition:.2s}
-  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,215,0,.12)}
+  input,textarea{padding:12px 14px;border-radius:12px;border:1px solid #5a6da8;background:#243256;color:#fff;width:100%;margin:6px 0;font-family:inherit;outline:none;transition:.2s}
+  input::placeholder,textarea::placeholder{color:#9aa8d0}
+  input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,215,0,.15)}
   textarea{min-height:80px;resize:vertical}
   button{border:0;padding:10px 15px;border-radius:11px;cursor:pointer;font-weight:700;font-size:13.5px;transition:.2s}
   button:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -42,7 +47,7 @@
   .btn-gold{background:linear-gradient(135deg,#ffd700,#ffec8b);color:#111}
   .btn-red{background:#ef4444;color:#fff}
   .btn-green{background:#22c55e;color:#fff}
-  .btn-gray{background:#3a405f;color:#fff}
+  .btn-gray{background:#5a6da8;color:#fff}
   .btn-blue{background:#3b82f6;color:#fff}
   .btn-orange{background:#f59e0b;color:#111}
   .item{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:14px;margin:9px 0}
@@ -53,18 +58,28 @@
   .reply-box{background:#fff8d6;color:#111;border-radius:12px;padding:11px;margin-top:8px;font-size:14px;border:1px solid #fde68a}
   .reply-box b{color:#b45309}
   .actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-  .blocked{border-color:#ff3b30!important;background:#2a1212}
-  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0;background:#161a30;padding:6px;border-radius:16px;border:1px solid var(--border);width:fit-content;max-width:100%}
-  .tabs button{background:transparent;color:#d6d9e8;padding:10px 14px;border-radius:12px}
+  .blocked{border-color:#ff3b30!important;background:#5a2323!important}
+  /* Tabs في الجنب */
+  .tabs{display:flex;flex-direction:column;gap:8px;background:#31467c;padding:10px;border-radius:18px;border:1px solid var(--border);width:215px;flex-shrink:0;position:sticky;top:14px}
+  .tabs small{color:var(--muted);font-size:12px;padding:4px 8px}
+  .tabs button{background:transparent;color:#e2e7ff;padding:13px 12px;border-radius:12px;text-align:right;width:100%;font-size:14px;display:flex;gap:8px;align-items:center}
+  .tabs button:hover{background:#3d5290}
   .tabs button.active{background:var(--gold);color:#111;box-shadow:0 4px 12px rgba(255,215,0,.3)}
   .hidden{display:none!important}
   .maint-box{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
   .maint-box button{flex:1;min-width:170px;padding:15px;font-size:15px;border-radius:14px}
   .maint-off{background:#22c55e;color:#fff}
   .maint-on{background:#ef4444;color:#fff}
-  .logout-top{background:#2a1212!important;color:#ff8080!important;border:1px solid #ff3b3044}
+  .logout-top{background:#5a2323!important;color:#ffb0b0!important;border:1px solid #ff3b3055}
   hr{border:0;border-top:1px solid var(--border);margin:16px 0}
-  @media(max-width:600px){body{padding:12px}.top{padding:14px}.tabs{width:100%}.tabs button{flex:1}}
+  @media(max-width:800px){
+    body{padding:12px}
+    .top{padding:14px}
+    .layout{flex-direction:column}
+    .tabs{width:100%;flex-direction:row;overflow-x:auto;position:static;padding:6px;scrollbar-width:none}
+    .tabs small{display:none}
+    .tabs button{flex:1;white-space:nowrap;text-align:center;justify-content:center;min-width:120px}
+  }
 </style>
 </head>
 <body>
@@ -80,13 +95,13 @@
   </div>
 </div>
 
-<div id="loginBox" style="display:none;background:#1a1e35;padding:22px;border-radius:20px;max-width:420px;margin:20px auto;border:1px solid #2a2f55">
+<div id="loginBox" style="display:none;background:#36487f;padding:22px;border-radius:20px;max-width:420px;margin:20px auto;border:1px solid #4a5fa0">
   <h3 style="margin-top:0">دخول المدير</h3>
-  <p style="color:#aaa;font-size:13px">قم بتسجيل الدخول بالبريد الإلكتروني الخاص بالإدارة لعرض لوحة التحكم</p>
+  <p style="color:#cdd4ee;font-size:13px">قم بتسجيل الدخول بالبريد الإلكتروني الخاص بالإدارة لعرض لوحة التحكم</p>
   <input type="email" id="adminEmail" placeholder="البريد الإلكتروني">
   <input type="password" id="adminPass" placeholder="كلمة المرور">
   <button onclick="adminLogin()" class="btn-gold" style="width:100%;margin-top:10px">دخول</button>
-  <p id="loginErr" style="color:#ff5555"></p>
+  <p id="loginErr" style="color:#ff9999"></p>
 </div>
 
 <div id="adminContent" style="display:none">
@@ -100,68 +115,73 @@
     <div class="stat"><b id="totalPoints">0</b><span>إجمالي النقاط</span></div>
   </div>
 
-  <div class="tabs">
-    <button class="active" onclick="showTab('users',this)">👥 المستخدمون</button>
-    <button onclick="showTab('comments',this)">💬 التعليقات</button>
-    <button onclick="showTab('reports',this)">🚨 التبليغات</button>
-    <button onclick="showTab('ratings',this)">⭐ التقييمات</button>
-    <button onclick="showTab('top',this)">🏆 أفضل النقاط</button>
-    <button onclick="showTab('control',this)">🛠️ النقاط + الصيانة</button>
-  </div>
-
-  <div id="tab-users" class="card">
-    <h3>👥 قائمة المستخدمين</h3>
-    <input type="text" id="searchInput" placeholder="ابحث بالاسم أو البريد الإلكتروني..." oninput="filterUsers()">
-    <div id="searchResult"></div>
-    <h4>آخر التسجيلات</h4>
-    <div id="lastUsers">جارٍ التحميل...</div>
-  </div>
-
-  <div id="tab-comments" class="card hidden">
-    <h3>💬 قائمة التعليقات</h3>
-    <p class="muted">هنا يمكنك حذف أي تعليق مسيء، والرد على أي مستخدم.</p>
-    <div id="commentsList">جارٍ التحميل...</div>
-  </div>
-
-  <div id="tab-reports" class="card hidden">
-    <h3>🚨 قائمة التبليغات عن المشاكل</h3>
-    <div id="reportsList">جارٍ التحميل...</div>
-  </div>
-
-  <div id="tab-ratings" class="card hidden">
-    <h3>⭐ قائمة التقييمات</h3>
-    <div id="ratingsList">جارٍ التحميل...</div>
-  </div>
-
-  <div id="tab-top" class="card hidden">
-    <h3>🏆 أفضل 10 في النقاط</h3>
-    <div id="top10">جارٍ التحميل...</div>
-  </div>
-
-  <div id="tab-control" class="card hidden">
-    <h3>⭐ إدارة النقاط</h3>
-    <p class="muted">قلب على المستخدم بالاسم ولا البريد، ومن بعد زيد ولا نقص. ولا كتب UID نيشان.</p>
-    <input type="text" id="pointsSearch" placeholder="🔍 قلب بالاسم / البريد / UID..." oninput="filterPointsUsers()">
-    <div id="pointsSearchResult"></div>
-    <hr>
-    <h4>زيد / نقص بـ UID مباشرة</h4>
-    <input type="text" id="adminUid" placeholder="UID ديال اللاعب">
-    <input type="number" id="adminPoints" placeholder="شحال؟ مثلا 100">
-    <div class="actions">
-      <button class="btn-green" onclick="adminAddPoints()">➕ زيد النقاط</button>
-      <button class="btn-red" onclick="adminRemovePoints()">➖ نقص النقاط</button>
-      <button class="btn-gray" onclick="adminResetPoints()">🔄 صفر النقاط</button>
+  <div class="layout">
+    <div class="tabs">
+      <small>القائمة الرئيسية</small>
+      <button class="active" onclick="showTab('users',this)">👥 المستخدمون</button>
+      <button onclick="showTab('comments',this)">💬 التعليقات</button>
+      <button onclick="showTab('reports',this)">🚨 التبليغات</button>
+      <button onclick="showTab('ratings',this)">⭐ التقييمات</button>
+      <button onclick="showTab('top',this)">🏆 أفضل النقاط</button>
+      <button onclick="showTab('control',this)">🛠️ النقاط + الصيانة</button>
     </div>
-    <p id="adminPointsMsg" style="color:#ffd700;font-size:13px"></p>
 
-    <hr>
-    <h3>🚧 حبس الصفحات - Maintenance</h3>
-    <p class="muted">إلا حبستي صفحة، الناس كيشوفو "قيد الإصلاح"، ونتا كتبقى خدامة عندك. ملي تسالي، عاود برك باش تطلقها.</p>
-    <div class="maint-box">
-      <button id="btnGameMaint" class="maint-off" onclick="adminToggleMaint('maintenanceGame')">🎮 GAME: ...</button>
-      <button id="btnStoriesMaint" class="maint-off" onclick="adminToggleMaint('maintenanceStories')">📚 STORIES: ...</button>
+    <div class="main">
+      <div id="tab-users" class="card">
+        <h3>👥 قائمة المستخدمين</h3>
+        <input type="text" id="searchInput" placeholder="ابحث بالاسم أو البريد الإلكتروني..." oninput="filterUsers()">
+        <div id="searchResult"></div>
+        <h4>آخر التسجيلات</h4>
+        <div id="lastUsers">جارٍ التحميل...</div>
+      </div>
+
+      <div id="tab-comments" class="card hidden">
+        <h3>💬 قائمة التعليقات</h3>
+        <p class="muted">هنا يمكنك حذف أي تعليق مسيء، والرد على أي مستخدم.</p>
+        <div id="commentsList">جارٍ التحميل...</div>
+      </div>
+
+      <div id="tab-reports" class="card hidden">
+        <h3>🚨 قائمة التبليغات عن المشاكل</h3>
+        <div id="reportsList">جارٍ التحميل...</div>
+      </div>
+
+      <div id="tab-ratings" class="card hidden">
+        <h3>⭐ قائمة التقييمات</h3>
+        <div id="ratingsList">جارٍ التحميل...</div>
+      </div>
+
+      <div id="tab-top" class="card hidden">
+        <h3>🏆 أفضل 10 في النقاط</h3>
+        <div id="top10">جارٍ التحميل...</div>
+      </div>
+
+      <div id="tab-control" class="card hidden">
+        <h3>⭐ إدارة النقاط</h3>
+        <p class="muted">قلب على المستخدم بالاسم ولا البريد، ومن بعد زيد ولا نقص. ولا كتب UID نيشان.</p>
+        <input type="text" id="pointsSearch" placeholder="🔍 قلب بالاسم / البريد / UID..." oninput="filterPointsUsers()">
+        <div id="pointsSearchResult"></div>
+        <hr>
+        <h4>زيد / نقص بـ UID مباشرة</h4>
+        <input type="text" id="adminUid" placeholder="UID ديال اللاعب">
+        <input type="number" id="adminPoints" placeholder="شحال؟ مثلا 100">
+        <div class="actions">
+          <button class="btn-green" onclick="adminAddPoints()">➕ زيد النقاط</button>
+          <button class="btn-red" onclick="adminRemovePoints()">➖ نقص النقاط</button>
+          <button class="btn-gray" onclick="adminResetPoints()">🔄 صفر النقاط</button>
+        </div>
+        <p id="adminPointsMsg" style="color:#ffd700;font-size:13px"></p>
+
+        <hr>
+        <h3>🚧 حبس الصفحات - Maintenance</h3>
+        <p class="muted">إلا حبستي صفحة، الناس كيشوفو "قيد الإصلاح"، ونتا كتبقى خدامة عندك. ملي تسالي، عاود برك باش تطلقها.</p>
+        <div class="maint-box">
+          <button id="btnGameMaint" class="maint-off" onclick="adminToggleMaint('maintenanceGame')">🎮 GAME: ...</button>
+          <button id="btnStoriesMaint" class="maint-off" onclick="adminToggleMaint('maintenanceStories')">📚 STORIES: ...</button>
+        </div>
+        <p id="maintMsg" style="color:#ffd700;font-size:13px;margin-top:10px"></p>
+      </div>
     </div>
-    <p id="maintMsg" style="color:#ffd700;font-size:13px;margin-top:10px"></p>
   </div>
 
 </div>
