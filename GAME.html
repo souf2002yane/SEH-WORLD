@@ -27,10 +27,10 @@
 <hr><br><br>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Fredoka',sans-serif}
-  body{min-height:100vh;display:block;padding:20px}
-  .container{background:white;width:100%;max-width:500px;border-radius:24px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,0.3);margin:0 auto 20px auto}
-  h1{text-align:center;font-size:30px;margin-bottom:6px}
-  .subtitle{text-align:center;color:#888;margin-bottom:22px}
+  body{min-height:100vh;display:block;padding:20px;background:#f6f1e8;color:#111}
+  .container{background:white;width:100%;max-width:500px;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(0,0,0,0.08);margin:0 auto 20px auto}
+  h1{text-align:center;font-size:30px;margin-bottom:6px;color:#111}
+  .subtitle{text-align:center;color:#555;margin-bottom:22px}
   .players{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
   .players input{padding:12px 14px;border:2px solid #e8e2f8;border-radius:12px;outline:none;font-size:15px}
   .btn{width:100%;padding:14px;background:#764ba2;color:white;border:none;border-radius:14px;font-size:18px;font-weight:600;cursor:pointer;margin-top:10px}
@@ -43,14 +43,21 @@
   input[type=number]{width:100%;padding:12px;border:2px solid #e8e2f8;border-radius:12px;margin:12px 0}
   .total{background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:16px;padding:16px;margin-top:20px;text-align:center;font-size:20px;display:none}
   .total.show{display:block}
-  .games-title{text-align:center;font-size:26px;margin:10px 0 5px}
-  .games-sub{text-align:center;color:#888;font-size:14px;margin-bottom:18px}
-  .games-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:500px;margin:0 auto 20px auto}
-  .game-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.12);cursor:pointer;text-align:center;padding-bottom:12px;border:2px solid transparent;position:relative}
+  /* ===== DESIGN JADID - WAD7 W QSSIR ===== */
+  .page{max-width:860px;margin:0 auto}
+  .top-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .top-grid > div{margin:0 !important}
+  .top-grid .progress-box,.top-grid .daily-box{max-width:none}
+  .mid-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:12px;margin-bottom:12px;align-items:start}
+  .mid-grid > div{margin:0 !important;max-width:none}
+  .games-title{text-align:center;font-size:26px;margin:10px 0 5px;color:#111}
+  .games-sub{text-align:center;color:#555;font-size:14px;margin-bottom:14px}
+  .games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:860px;margin:0 auto 16px auto}
+  .game-card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.07);cursor:pointer;text-align:center;padding-bottom:10px;border:1px solid #eee;position:relative}
   .game-card:active{transform:scale(.97)}
-  .game-card img{width:100%;height:130px;object-fit:cover;display:block}
-  .game-card b{font-size:16px;display:block;margin-top:8px}
-  .game-card span{font-size:12px;color:#888}
+  .game-card img{width:100%;height:115px;object-fit:cover;display:block}
+  .game-card b{font-size:15px;display:block;margin-top:8px;color:#111}
+  .game-card span{font-size:12px;color:#666}
   .new-badge{position:absolute;top:8px;right:8px;background:#ff0000;color:white;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold;z-index:2}
   .lock-badge{position:absolute;top:8px;left:8px;background:#111;color:#E9C46A;font-size:11px;padding:3px 8px;border-radius:10px;font-weight:bold;z-index:2}
   .game-card.locked{opacity:.75;filter:grayscale(.2)}
@@ -89,22 +96,22 @@
   .mode-btn{padding:10px 16px;border-radius:20px;border:2px solid #111;background:white !important;color:#111 !important;-webkit-text-fill-color:#111 !important;font-weight:bold;cursor:pointer;font-size:14px;white-space:nowrap}
   .mode-btn.active{background:#111 !important;color:white !important;-webkit-text-fill-color:white !important}
   .party-count-btn{padding:11px 0;width:30%;border-radius:14px;border:2px solid #111;background:white !important;color:#111 !important;-webkit-text-fill-color:#111 !important;font-weight:bold;cursor:pointer;font-size:14px}
-  .party-count-btn.active{background:#111 !important;color:white !important;-webkit-text-fill-color:white !important}.lb-wrap{max-width:500px;margin:20px auto;padding:0}
+  .party-count-btn.active{background:#111 !important;color:white !important;-webkit-text-fill-color:white !important}.lb-wrap{max-width:860px;margin:20px auto;padding:0}
   .lb-my-card{background:linear-gradient(135deg,#111,#3B2A1A);color:white;border-radius:22px;padding:20px;border:1px solid #E9C46A;text-align:center;margin-bottom:15px}
   .lb-row{display:flex;align-items:center;gap:12px;background:white;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 12px rgba(0,0,0,.08);border:1px solid #eee}
   .lb-row.me{background:#FFF8E1;border:2px solid #E9C46A}
   .lb-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#E9C46A,#B7791F);color:#111;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;flex-shrink:0;overflow:hidden}
   .lb-avatar img{width:100%;height:100%;object-fit:cover}
-  .seg{display:flex;gap:10px;justify-content:center;max-width:500px;margin:0 auto 12px auto}
-  .seg button{flex:1;padding:13px;border-radius:14px;border:2px solid #111;background:white !important;color:#111 !important;-webkit-text-fill-color:#111 !important;font-weight:800;cursor:pointer;font-size:15px}
+  .seg{display:flex;gap:10px;justify-content:center;max-width:860px;margin:0 auto 12px auto}
+  .seg button{flex:1;padding:12px;border-radius:14px;border:2px solid #111;background:white !important;color:#111 !important;-webkit-text-fill-color:#111 !important;font-weight:800;cursor:pointer;font-size:15px}
   .seg button.active{background:#111 !important;color:white !important;-webkit-text-fill-color:white !important}
-  .lang{display:flex;gap:8px;justify-content:center;max-width:500px;margin:0 auto 10px auto}
+  .lang{display:flex;gap:8px;justify-content:center;max-width:860px;margin:0 auto 10px auto}
   .lang button{padding:10px 10px;border-radius:20px;border:2px solid #764ba2;background:white !important;color:#111 !important;-webkit-text-fill-color:#111 !important;font-weight:800;cursor:pointer;font-size:15px;min-width:110px;white-space:nowrap}
   .lang button.active{background:#764ba2 !important;color:white !important;-webkit-text-fill-color:white !important}
-  .progress-box{max-width:500px;margin:0 auto 14px auto;background:white;border-radius:16px;padding:14px;box-shadow:0 4px 12px rgba(0,0,0,.08);text-align:center}
+  .progress-box{max-width:860px;margin:0 auto 14px auto;background:white;border-radius:16px;padding:14px;box-shadow:0 4px 12px rgba(0,0,0,.08);text-align:center}
   .progress-bar{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin-top:8px}
   .progress-fill{height:100%;background:linear-gradient(90deg,#E9C46A,#764ba2);width:0%;transition:.5s}
-  .daily-box{max-width:500px;margin:0 auto 14px auto;background:linear-gradient(135deg,#FFF8E1,#fff);border:2px solid #E9C46A;border-radius:16px;padding:14px;text-align:center}
+  .daily-box{max-width:860px;margin:0 auto 14px auto;background:linear-gradient(135deg,#FFF8E1,#fff);border:2px solid #E9C46A;border-radius:16px;padding:14px;text-align:center}
   .simon-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
   .simon-btn{aspect-ratio:1;border-radius:16px;border:none;font-size:40px;cursor:pointer;opacity:.85}
   .simon-btn.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 20px rgba(0,0,0,.3)}
@@ -117,17 +124,17 @@
   .snake-btn:active{background:#00ff41;color:#111}
   .lb-toggle-btn{width:100%;padding:12px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:800;cursor:pointer;margin-bottom:14px;font-size:15px}
   /* ===== عجلة الحظ - ديزاين واعر ===== */
-  .seh-wheel-wrap{text-align:center;background:linear-gradient(135deg,#111,#2a0a4a);border-radius:24px;padding:22px 14px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);border:2px solid #E9C46A;position:relative;overflow:hidden;max-width:500px;margin:0 auto 14px auto}
+  .seh-wheel-wrap{text-align:center;background:linear-gradient(135deg,#111,#2a0a4a);border-radius:24px;padding:18px 14px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);border:2px solid #E9C46A;position:relative;overflow:hidden;max-width:860px;margin:0 auto 14px auto}
   .seh-wheel-wrap h2{margin:0 0 5px;font-size:22px}
   .seh-wheel-wrap p{color:#E9C46A;font-size:13px;margin:0 0 14px}
-  .wheel-box{position:relative;width:280px;height:280px;margin:0 auto}
-  .wheel-pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:10;font-size:34px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
-  #sehWheel{width:280px;height:280px;border-radius:50%;border:6px solid #E9C46A;box-shadow:0 0 0 6px #fff,0 0 25px #ff00ff,0 0 50px rgba(255,0,255,.4);transition:transform 4.5s cubic-bezier(0.15,0.9,0.25,1);background:conic-gradient(#FFD700 0 45deg,#ff4d6d 45deg 90deg,#00c853 90deg 135deg,#2575fc 135deg 180deg,#ff00ff 180deg 225deg,#ff8c00 225deg 270deg,#00e5ff 270deg 315deg,#999 315deg 360deg);position:relative}
+  .wheel-box{position:relative;width:240px;height:240px;margin:0 auto}
+  .wheel-pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:10;font-size:30px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}
+  #sehWheel{width:240px;height:240px;border-radius:50%;border:6px solid #E9C46A;box-shadow:0 0 0 6px #fff,0 0 25px #ff00ff,0 0 50px rgba(255,0,255,.4);transition:transform 4.5s cubic-bezier(0.15,0.9,0.25,1);background:conic-gradient(#FFD700 0 45deg,#ff4d6d 45deg 90deg,#00c853 90deg 135deg,#2575fc 135deg 180deg,#ff00ff 180deg 225deg,#ff8c00 225deg 270deg,#00e5ff 270deg 315deg,#999 315deg 360deg);position:relative}
   .wheel-label{position:absolute;width:100%;height:100%;top:0;left:0}
   .wheel-label span{position:absolute;left:50%;top:50%;font-weight:bold;color:#fff;text-shadow:0 2px 4px #000;font-size:13px;transform-origin:0 0}
-  #sehSpinBtn{background:linear-gradient(45deg,#FFD700,#ff00ff);color:#fff;border:none;padding:14px 32px;border-radius:25px;font-weight:bold;font-size:17px;cursor:pointer;margin-top:18px;box-shadow:0 5px 15px rgba(255,0,255,.5)}
+  #sehSpinBtn{background:linear-gradient(45deg,#FFD700,#ff00ff);color:#fff;border:none;padding:12px 28px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:14px;box-shadow:0 5px 15px rgba(255,0,255,.5)}
   #sehSpinBtn:disabled{background:#555;cursor:not-allowed;box-shadow:none}
-  .wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.4);border:3px solid #E9C46A}
+  .wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.4);border:3px solid #E9C46A}
   #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none}
   .prize-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:10000;justify-content:center;align-items:center;padding:15px}
   .prize-modal.show{display:flex}
@@ -137,32 +144,127 @@
   .prize-box p{color:#555;font-size:14px}
   .prize-box button{background:#111;color:#fff;border:none;padding:12px 24px;border-radius:20px;font-weight:bold;margin-top:12px;cursor:pointer;width:100%}
   .level-badge-game{background:linear-gradient(135deg,#E9C46A,#B7791F);color:#111;padding:6px 14px;border-radius:20px;font-weight:900;font-size:13px;display:inline-block;margin-top:6px}
+  .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .shop-grid > div{padding:12px !important}
+  .shop-grid .shop-buy-btn{padding:7px 16px !important;font-size:13px !important}
+  @media(max-width:700px){
+    .page{max-width:100%}
+    .top-grid,.mid-grid{grid-template-columns:1fr 1fr}
+    .games-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .game-card img{height:100px}
+    .shop-grid{grid-template-columns:repeat(2,1fr)}
+    .wheel-box{width:220px;height:220px}
+    #sehWheel{width:220px;height:220px}
+  }
+  @media(max-width:420px){
+    .top-grid,.mid-grid{grid-template-columns:1fr}
+    body{padding:10px}
+  }
 </style>
-<div style="max-width:500px;margin:0 auto">
+<div class="page">
   <div class="seg"><button id="offlineBtn" class="active" onclick="setGameMode('offline')" data-i18n="offline">📱 OFFLINE</button><button id="onlineBtn" onclick="setGameMode('online')" data-i18n="online">🌐 ONLINE</button></div>
-  <div class="progress-box"><b id="unlockText" data-i18n="unlock">🔒 2 New Games locked - Reach 1000 Points</b><div class="progress-bar"><div class="progress-fill" id="unlockFill"></div></div><small id="unlockSub">0 / 1000</small><br><span class="level-badge-game">🏆 <span data-i18n="level">Level</span>: <b id="levelNumGame">1 / 1000</b></span></div>
-  <div class="daily-box"><b>🎁 <span data-i18n="daily">Daily Reward</span></b><p id="starsText" style="margin:6px 0">⭐ Stars: 0 / 30</p><button class="btn" id="dailyBtn" onclick="claimDaily()" style="margin-top:0" data-i18n="claim">Claim +5 ⭐ Today</button><small id="dailyMsg" style="display:block;margin-top:6px;color:#666"></small></div>
-  <div style="background:white;border-radius:16px;padding:14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-bottom:14px">
-    <h3 style="margin:0">🎵 Game Music</h3>
-    <p style="color:#888;font-size:13px;margin:6px 0">Background music like real games - Needs Sound Pack</p>
-    <button id="musicBtn" onclick="sehToggleMusic()" style="background:#111;color:#fff;border:none;padding:11px 24px;border-radius:20px;font-weight:bold;cursor:pointer">🎵 Play Music</button>
-    <p id="musicStatus" style="font-size:12px;color:green;margin-top:6px"></p>
+  <div class="top-grid">
+    <div class="progress-box"><b id="unlockText" data-i18n="unlock">🔒 2 New Games locked - Reach 1000 Points</b><div class="progress-bar"><div class="progress-fill" id="unlockFill"></div></div><small id="unlockSub">0 / 1000</small><br><span class="level-badge-game">🏆 <span data-i18n="level">Level</span>: <b id="levelNumGame">1 / 1000</b></span></div>
+    <div class="daily-box"><b>🎁 <span data-i18n="daily">Daily Reward</span></b><p id="starsText" style="margin:6px 0">⭐ Stars: 0 / 30</p><button class="btn" id="dailyBtn" onclick="claimDaily()" style="margin-top:0" data-i18n="claim">Claim +5 ⭐ Today</button><small id="dailyMsg" style="display:block;margin-top:6px;color:#666"></small></div>
   </div>
-</div>
-<!-- ===== عجلة الحظ ===== -->
-<div class="seh-wheel-wrap">
-  <h2>🎡 <span data-i18n="wheel_title">Wheel of Fortune</span></h2>
-  <p id="wheelStatus" data-i18n="wheel_sub">✨ 1 Free Spin Every Day</p>
-  <div class="wheel-box">
-    <div class="wheel-pointer">👇</div>
-    <div id="sehWheel"><div class="wheel-label" id="wheelLabels"></div><div class="wheel-center">🎡</div></div>
+    <div class="seh-wheel-wrap">
+      <h2>🎡 <span data-i18n="wheel_title">Wheel of Fortune</span></h2>
+      <p id="wheelStatus" data-i18n="wheel_sub">✨ 1 Free Spin Every Day</p>
+      <div class="wheel-box">
+        <div class="wheel-pointer">👇</div>
+        <div id="sehWheel"><div class="wheel-label" id="wheelLabels"></div><div class="wheel-center">🎡</div></div>
+      </div>
+      <button id="sehSpinBtn" onclick="spinWheel()" data-i18n="wheel_spin">🎡 SPIN NOW</button>
+      <p style="font-size:12px;color:#aaa;margin-top:10px">🏆 <span data-i18n="level">Level</span>: <b id="wheelLevel">1 / 1000</b> | ⭐ <span data-i18n="points">Points</span>: <b id="wheelPoints">0</b></p>
+    </div>
   </div>
-  <button id="sehSpinBtn" onclick="spinWheel()" data-i18n="wheel_spin">🎡 SPIN NOW</button>
-  <p style="font-size:12px;color:#aaa;margin-top:10px">🏆 <span data-i18n="level">Level</span>: <b id="wheelLevel">1 / 1000</b> | ⭐ <span data-i18n="points">Points</span>: <b id="wheelPoints">0</b></p>
 </div>
 <canvas id="confettiCanvas"></canvas>
 <div id="prizeModal" class="prize-modal"><div class="prize-box"><div style="font-size:50px" id="prizeEmoji">🎉</div><h3 id="prizeTitle">You Won!</h3><p id="prizeText">+50 Points</p><button onclick="closePrize()" data-i18n="wheel_awesome">Awesome!</button></div></div>
-<h2 class="games-title" data-i18n="game_title">🎮 Choose Your Game</h2>
+
+<!-- ===== 📖 HOW TO PLAY ===== -->
+<div style="max-width:860px;margin:16px auto;padding:0 10px">
+  <div style="background:white;border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.07);border:1px solid #eee">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:22px">📖 <span data-i18n="how_title">How To Play Games</span></h2>
+      <button onclick="SEH_LANG.toggle()" style="background:#111;color:#fff;border:none;padding:8px 16px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px">🌐 <span data-i18n="how_lang_btn">العربية</span></button>
+    </div>
+    <p style="color:#666;font-size:13px;margin:8px 0 14px" data-i18n="how_sub">Click on any game to see how to play and how to win points.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="howToGrid">
+      <div style="background:#f8f5ff;border-radius:14px;padding:12px;border:1px solid #e8e2f8">
+        <b>🎉 Challenge Party</b>
+        <p data-i18n="how_challenge" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Choose players, get a random challenge, do it to win. Then guess the number to get +5 Points.</p>
+      </div>
+      <div style="background:#fff8e1;border-radius:14px;padding:12px;border:1px solid #E9C46A">
+        <b>❌⭕ Tic Tac Toe</b>
+        <p data-i18n="how_xo" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Put 3 X or 3 O in a row to win. Play VS Friend, VS Computer or Online. Win = +5 Points.</p>
+      </div>
+      <div style="background:#f8f5ff;border-radius:14px;padding:12px;border:1px solid #e8e2f8">
+        <b>✊ Rock Paper Scissors</b>
+        <p data-i18n="how_rps" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Rock beats Scissors, Paper beats Rock, Scissors beats Paper. Win 5 in a row = +5 Points.</p>
+      </div>
+      <div style="background:#fff8e1;border-radius:14px;padding:12px;border:1px solid #E9C46A">
+        <b>♟️ Checkers</b>
+        <p data-i18n="how_dama" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Move diagonally, eat your opponent pieces. Reach the end to become King 👑. Eat all pieces to win +5 Points.</p>
+      </div>
+      <div style="background:#f8f5ff;border-radius:14px;padding:12px;border:1px solid #e8e2f8">
+        <b>🧠 Memory Game</b>
+        <p data-i18n="how_memory" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Flip 2 cards, find the same pair. Find all 8 pairs to finish and get +5 Points.</p>
+      </div>
+      <div style="background:#fff8e1;border-radius:14px;padding:12px;border:1px solid #E9C46A">
+        <b>🧠 Quiz</b>
+        <p data-i18n="how_quiz" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Answer 5 questions. Morocco, World or Sport. Answer all 5 correct = +5 Points.</p>
+      </div>
+      <div style="background:#f8f5ff;border-radius:14px;padding:12px;border:1px solid #e8e2f8">
+        <b>🔤 Guess The Word</b>
+        <p data-i18n="how_word" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Read the hint, arrange the letters to make the word. Guess 5 words = +5 Points. Locked until 1000 Points.</p>
+      </div>
+      <div style="background:#fff8e1;border-radius:14px;padding:12px;border:1px solid #E9C46A">
+        <b>🎵 Fast Memory (Simon)</b>
+        <p data-i18n="how_simon" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Watch the colors, then repeat the same order. Finish 5 levels = +5 Points. Locked until 1000 Points.</p>
+      </div>
+      <div style="background:#f8f5ff;border-radius:14px;padding:12px;border:1px solid #e8e2f8">
+        <b>🐍 Snake Game</b>
+        <p data-i18n="how_snake" style="font-size:12.5px;color:#444;line-height:1.7;margin:6px 0 0">Use arrows to move, eat to grow. Do not hit the wall or yourself. Reach 100 score = +5 Points.</p>
+      </div>
+    </div>
+
+    <div style="background:#FFF8E1;border-radius:12px;padding:10px;margin-top:12px;text-align:center;font-size:13px">
+      <b data-i18n="how_footer">⭐ Every win = +5 Points | 🎡 Wheel = up to +100 | 🎁 Daily = +5 Stars</b>
+    </div>
+  </div>
+</div>
+
+ <!-- ===== 🎵 GAME MUSIC - 3 أنواع ===== -->
+<div style="background:white;border-radius:20px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,.07);border:1px solid #eee;text-align:center">
+  <h3 style="margin:0;font-size:20px">🎵 <span data-i18n="music_title">Game Music</span></h3>
+  <p style="color:#666;font-size:13px;margin:6px 0 14px" data-i18n="music_sub">Choose your vibe - Music plays while you play</p>
+
+  <div style="display:grid;gap:10px">
+    <!-- 1 - CHILL -->
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#f0f7ff;border:1px solid #dbeafe;border-radius:14px;padding:10px 12px">
+      <div style="text-align:left"><b>🌙 <span data-i18n="music_chill">Chill - Relax</span></b><br><span style="font-size:11px;color:#666" data-i18n="music_chill_desc">Calm music for focus</span></div>
+      <button onclick="SEH_MUSIC.play('chill',this)" style="background:#111;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px">▶️ <span data-i18n="music_play">Play</span></button>
+    </div>
+    <!-- 2 - EPIC -->
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#fff1f2;border:1px solid #fecdd3;border-radius:14px;padding:10px 12px">
+      <div style="text-align:left"><b>🔥 <span data-i18n="music_epic">Epic - Action</span></b><br><span style="font-size:11px;color:#666" data-i18n="music_epic_desc">Strong music for challenge</span></div>
+      <button onclick="SEH_MUSIC.play('epic',this)" style="background:#111;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px">▶️ <span data-i18n="music_play">Play</span></button>
+    </div>
+    <!-- 3 - HAPPY -->
+    <div style="display:flex;align-items:center;justify-content:space-between;background:#fefce8;border:1px solid #fde68a;border-radius:14px;padding:10px 12px">
+      <div style="text-align:left"><b>🎉 <span data-i18n="music_happy">Happy - Party</span></b><br><span style="font-size:11px;color:#666" data-i18n="music_happy_desc">Fun music for party games</span></div>
+      <button onclick="SEH_MUSIC.play('happy',this)" style="background:#111;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px">▶️ <span data-i18n="music_play">Play</span></button>
+    </div>
+  </div>
+
+  <button onclick="SEH_MUSIC.stop()" style="margin-top:12px;background:#eee;border:none;padding:8px 18px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px">⏹️ <span data-i18n="music_stop">Stop Music</span></button>
+  <p id="musicNow" style="font-size:12px;color:#888;margin:8px 0 0"></p>
+</div>
+
+
+<h2 class="games-title" data-i18n="game_title">🎮 Choose Your Game<h2>
 <p class="games-sub" data-i18n="game_sub">Click on an image to play - 9 Games</p>
 <div class="games-grid" id="gamesMenu">
   <div class="game-card" data-mode="offline" onclick="openGame('challenge',this)">
@@ -215,29 +317,31 @@
 <div id="view-word" class="game-view"><div class="container"><h1>🔤 <span data-i18n="wordTitle">Guess Word</span></h1><p style="text-align:center;color:#888"><span data-i18n="wordSub">Arrange letters - 5 words = +5 Points</span> | ✅ <b id="wordScore">0 / 5</b></p><p id="wordHint" style="text-align:center;font-weight:600;margin:12px 0"></p><div class="word-answer" id="wordAnswer"></div><div class="word-letters" id="wordLetters"></div><p id="wordMsg" style="text-align:center;font-weight:600"></p><div style="display:flex;gap:8px"><button class="btn" onclick="checkWord()">Check ✅</button><button class="btn" style="background:#ff5a6a" onclick="resetWordLetters()">Reset 🔄</button></div><button class="btn" onclick="initWord()" style="background:#111">Next Word →</button></div></div>
 <div id="view-simon" class="game-view"><div class="container"><h1>🎵 <span data-i18n="simonTitle">Fast Memory</span></h1><p style="text-align:center;color:#888"><span data-i18n="simonSub">Repeat the colors - 5 Levels = +5 Points</span> | Level: <b id="simonLevel">0 / 5</b></p><p id="simonMsg" style="text-align:center;font-weight:600;margin:10px 0">Press Start</p><div class="simon-grid"><button class="simon-btn" style="background:#ff5a6a" onclick="simonClick(0)">🔴</button><button class="simon-btn" style="background:#00c896" onclick="simonClick(1)">🟢</button><button class="simon-btn" style="background:#667eea" onclick="simonClick(2)">🔵</button><button class="simon-btn" style="background:#E9C46A" onclick="simonClick(3)">🟡</button></div><button class="btn" onclick="startSimon()">Start ▶️</button></div></div>
 <div id="view-snake" class="game-view"><div class="container" style="text-align:center"><h1>🐍 Snake Game</h1><p style="color:#888;font-size:14px">Eat to grow - Don't hit wall or yourself</p><p style="margin:10px 0;font-weight:bold">Score: <b id="snakeScore" style="color:#00c896">0</b> | Best: <b id="snakeBest">0</b> | Points: <b id="snakePoints">0</b></p><canvas id="snakeCanvas" width="300" height="300" style="background:#000;border-radius:12px;max-width:100%;border:2px solid #00ff41"></canvas><br><br><div style="display:flex;gap:8px"><button class="btn" onclick="startSnake()" style="margin:0;background:#00c896">▶ Play Snake</button><button class="btn" onclick="stopSnake()" style="margin:0;background:#111">⏹ Stop</button></div><div style="margin-top:14px"><button class="snake-btn" onclick="sehSnakeDir(0,-1)">⬆️</button><br><button class="snake-btn" onclick="sehSnakeDir(-1,0)">⬅️</button><button class="snake-btn" onclick="sehSnakeDir(1,0)">➡️</button><br><button class="snake-btn" onclick="sehSnakeDir(0,1)">⬇️</button></div><p style="font-size:12px;color:#888;margin-top:10px">PC: Use Arrow Keys | Phone: Use Buttons</p><p id="snakeMsg" style="font-weight:600;margin-top:8px"></p></div></div>
-<div style="max-width:500px;margin:20px auto"><button class="btn-secondary" onclick="showMoreGames()" id="moreGamesBtn" style="width:100%; padding:13px; border:1px solid #382201; background:white; color:black; border-radius:8px; cursor:pointer;" data-i18n="more_games_btn"><b>Click here for more games →</b></button></div>
-<div id="moreGames" style="display:none;max-width:500px;margin:0 auto"><h1 style="margin-bottom:20px" data-i18n="more_games_title">🔥 More Games - Coming Soon</h1><div class="container" style="text-align:center"><p data-i18n="more_games_p1">🎲 A new game is coming soon...</p><p style="color:#888;margin-top:10px" data-i18n="more_games_p2">Stay with us, we add new games every week</p></div></div>
-<div style="max-width:500px;margin:20px auto;padding:0 10px">
+<div style="max-width:860px;margin:20px auto"><button class="btn-secondary" onclick="showMoreGames()" id="moreGamesBtn" style="width:100%; padding:13px; border:1px solid #382201; background:white; color:black; border-radius:8px; cursor:pointer;" data-i18n="more_games_btn"><b>Click here for more games →</b></button></div>
+<div id="moreGames" style="display:none;max-width:860px;margin:0 auto"><h1 style="margin-bottom:20px" data-i18n="more_games_title">🔥 More Games - Coming Soon</h1><div class="container" style="text-align:center"><p data-i18n="more_games_p1">🎲 A new game is coming soon...</p><p style="color:#888;margin-top:10px" data-i18n="more_games_p2">Stay with us, we add new games every week</p></div></div>
+<div style="max-width:860px;margin:20px auto;padding:0 10px">
   <div style="background:white;border-radius:22px;padding:20px;box-shadow:0 10px 25px rgba(0,0,0,.12)">
     <h2 style="text-align:center;font-size:24px" data-i18n="shop_title">🛒 Points Shop</h2>
-    <p style="text-align:center;color:#888;font-size:14px" data-i18n="shop_sub">Buy with your points - Real items, real effects</p>
+    <p style="text-align:center;color:#666;font-size:14px" data-i18n="shop_sub">Buy with your points - Real items, real effects</p>
     <p style="text-align:center;margin:10px 0"><b data-i18n="your_points">You have</b> <b id="shopPoints" style="color:#B7791F;font-size:20px">0</b> <span data-i18n="points_word">points</span> <span id="shopVipBadge"></span></p>
     <div id="shopInventory" style="display:none;background:#FFF8E1;border:2px solid #E9C46A;border-radius:16px;padding:14px;margin-bottom:14px"><b>🎒 <span data-i18n="my_items">My Items</span></b><div id="shopInventoryList" style="font-size:13px;margin-top:6px"></div><div id="shopColorBox" style="display:none;margin-top:12px"><b>🎨 <span data-i18n="choose_color">Choose Site Color:</span></b><br><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button onclick="sehSetTheme('#764ba2')" style="background:#764ba2;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer">Purple</button><button onclick="sehSetTheme('#dc2626')" style="background:#dc2626;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer">Red</button><button onclick="sehSetTheme('#16a34a')" style="background:#16a34a;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer">Green</button><button onclick="sehSetTheme('#ea580c')" style="background:#ea580c;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer">Orange</button><button onclick="sehSetTheme('#111')" style="background:#111;color:#fff;border:none;padding:8px 14px;border-radius:20px;cursor:pointer">Black</button></div></div><div id="shopSoundBox" style="display:none;margin-top:12px"><label style="cursor:pointer"><input type="checkbox" id="shopSoundToggle" onchange="sehToggleSound()"> 🔊 <span data-i18n="enable_sounds">Enable Sounds</span></label></div></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-      <div style="background:#f8f5ff;padding:14px;border-radius:16px;text-align:center;border:2px solid #d6c9ff"><div style="font-size:32px">👑</div><b>VIP Badge - 500</b><br><small style="color:#888">Crown + 2x Points</small><br><button onclick="sehBuy('vip',500)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
-      <div style="background:#f8f5ff;padding:14px;border-radius:16px;text-align:center;border:2px solid #d6c9ff"><div style="font-size:32px">🎨</div><b>Color Theme - 250</b><br><small style="color:#888">Change Site Color</small><br><button onclick="sehBuy('color',250)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
-      <div style="background:#f8f5ff;padding:14px;border-radius:16px;text-align:center;border:2px solid #d6c9ff"><div style="font-size:32px">🎮</div><b>Extra Game - 400</b><br><small style="color:#888">Snake Game</small><br><button onclick="sehBuy('game',400)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
-      <div style="background:#FFF8E1;padding:14px;border-radius:16px;text-align:center;border:2px solid #E9C46A"><div style="font-size:32px">📝</div><b>My Diary - 600</b><br><small style="color:#888">Private Secret Diary + Lock</small><br><button onclick="sehBuy('diary',600)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
-      <div style="background:#f8f5ff;padding:14px;border-radius:16px;text-align:center;border:2px solid #d6c9ff"><div style="font-size:32px">🔊</div><b>Sound Pack - 150</b><br><small style="color:#888">Game Music + Sounds</small><br><button onclick="sehBuy('sound',150)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
+    <div class="shop-grid">
+      <div style="background:#f8f5ff;padding:14px;border-radius:16px;text-align:center;border:2px solid #d6c9ff"><div style="font-size:32px">👑</div><b>VIP Badge - 500</b><br><small style="color:#666">Crown + 2x Points</small><br><button onclick="sehBuy('vip',500)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
+      <div style="background:#f8f5ff;padding:14px;border-radius:16px;text-align:center;border:2px solid #d6c9ff"><div style="font-size:32px">🎨</div><b>Color Theme - 250</b><br><small style="color:#666">Change Site Color</small><br><button onclick="sehBuy('color',250)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
+      <div style="background:#f8f5ff;padding:14px;border-radius:16px;text-align:center;border:2px solid #d6c9ff"><div style="font-size:32px">🎮</div><b>Extra Game - 400</b><br><small style="color:#666">Snake Game</small><br><button onclick="sehBuy('game',400)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
+      <div style="background:#FFF8E1;padding:14px;border-radius:16px;text-align:center;border:2px solid #E9C46A"><div style="font-size:32px">📝</div><b>My Diary - 600</b><br><small style="color:#666">Private Secret Diary + Lock</small><br><button onclick="sehBuy('diary',600)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
+      <div style="background:#f8f5ff;padding:14px;border-radius:16px;text-align:center;border:2px solid #d6c9ff"><div style="font-size:32px">🔊</div><b>Sound Pack - 150</b><br><small style="color:#666">Game Music + Sounds</small><br><button onclick="sehBuy('sound',150)" class="shop-buy-btn" data-i18n="buy_btn">Buy</button></div>
     </div>
     <div id="shopSecretGame" style="display:none;background:#111;color:#fff;padding:16px;border-radius:16px;margin-top:14px;text-align:center"><h3>🎮 Snake Unlocked!</h3><p style="font-size:13px;color:#ccc">You bought Extra Game - Snake is now in Games</p><button onclick="openGame('snake',document.getElementById('card-snake'))" style="background:#22c55e;color:#fff;padding:10px 20px;border:none;border-radius:10px;font-weight:bold;cursor:pointer">▶️ Play Snake Now</button></div>
     <div id="shopDiary" style="display:none;background:#fff;padding:16px;border-radius:16px;margin-top:14px;border:2px solid #ec4899"><h3 style="text-align:center" data-i18n="diary_title">📝 My Diary - Private</h3><p style="text-align:center;font-size:12px;color:#888" data-i18n="diary_sub">Only you can see this. Saved on your phone.</p><div id="diaryLockBox" style="text-align:center"><input id="diaryPinInput" type="password" placeholder="Set PIN or Enter PIN" style="width:70%;padding:10px;border-radius:10px;border:1px solid #ddd"><button onclick="sehUnlockDiary()" style="padding:10px 16px;background:#ec4899;color:#fff;border:none;border-radius:10px;font-weight:bold;cursor:pointer" data-i18n="diary_unlock">🔓 Unlock</button><p style="font-size:11px;color:#999;margin-top:6px" data-i18n="diary_pin_hint">First time? Write a PIN and Unlock, it will be saved.</p></div><div id="diaryWriteBox" style="display:none"><div style="display:flex;gap:8px;margin-bottom:8px"><select id="diaryMood" style="padding:8px;border-radius:10px;border:1px solid #ddd"><option value="😊">😊 Happy</option><option value="😢">😢 Sad</option><option value="😡">😡 Angry</option><option value="😍">😍 Love</option><option value="🤔">🤔 Thinking</option><option value="🔥">🔥 Excited</option></select><input id="diaryTitle" placeholder="Title..." style="flex:1;padding:8px;border-radius:10px;border:1px solid #ddd"></div><textarea id="diaryText" placeholder="Write what happened today... Your secrets are safe here ❤️" style="width:100%;height:90px;padding:10px;border-radius:12px;border:1px solid #ddd"></textarea><button onclick="sehSaveDiary()" style="width:100%;padding:12px;background:#ec4899;color:#fff;border:none;border-radius:12px;font-weight:bold;margin-top:8px;cursor:pointer" data-i18n="diary_save">💾 Save in My Diary (+5 Points)</button><input id="diarySearch" oninput="sehRenderDiary()" placeholder="🔍 Search in my diary..." style="width:100%;padding:8px;border-radius:10px;border:1px solid #ddd;margin-top:12px"><div id="diaryList" style="margin-top:10px"></div><button onclick="sehLockDiary()" style="width:100%;padding:8px;background:#eee;border:none;border-radius:10px;margin-top:8px;cursor:pointer" data-i18n="diary_lock">🔒 Lock Diary</button></div></div>
   </div>
 </div>
-<div class="lb-wrap"><h1 style="margin-bottom:5px" data-i18n="lb_title">🏆 Leaderboard </h1><p style="text-align:center;color:#888;font-size:14px;margin-bottom:18px" data-i18n="lb_sub">Top Players in SEH</p><div class="lb-my-card"><div style="font-size:32px">👑</div><h2 id="myNameLB" style="margin:5px 0">Guest</h2>
+<div class="lb-wrap"><h1 style="margin-bottom:5px" data-i18n="lb_title">🏆 Leaderboard </h1><p style="text-align:center;color:#666;font-size:14px;margin-bottom:18px" data-i18n="lb_sub">Top Players in SEH</p><div class="lb-my-card"><div style="font-size:32px">👑</div><h2 id="myNameLB" style="margin:5px 0">Guest</h2>
 <p id="myRankLB" style="color:#E9C46A;font-weight:800;margin:0">Guest - 0 Points</p>
 <p id="myLevelLB" style="color:white;font-size:13px;margin-top:5px">LEVEL 1 / 1000</p></div>
 <button id="lbToggleBtn" class="lb-toggle-btn" onclick="toggleLeaderboardView()" data-i18n="lb_show_all">👀 Show All</button><div id="leaderList"></div></div>
+
+
 <script src="seh-lang.js"></script>
 <script type="module"> 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -253,10 +357,8 @@ let sehLastAdd = 0;
 const MAX_PER_CLICK = 5, MAX_PER_DAY = 700, MAX_TOTAL = 50000;
 function sehCheckDay(){ const t=new Date().toDateString(); if(sehDailyDate!==t){ sehDailyDate=t; sehDailyPoints=0; } }
 window.sehOnSnap = onSnapshot; window.sehDoc = doc; window.sehSetDoc = setDoc; window.sehUpdateDoc = updateDoc;
-// ===== LEVEL على 1000 - 50000 نقطة = Level 1000 =====
 window.getLevelFromPoints = function(p){ let lvl = Math.floor((p||0)/50)+1; if(lvl>1000) lvl=1000; if(lvl<1) lvl=1; return lvl; };
 window.updateLevelUI = function(){ const lvl = window.getLevelFromPoints(window.sehPoints||0); const a=document.getElementById('levelNumGame'); if(a) a.textContent = lvl+' / 1000'; const b=document.getElementById('wheelLevel'); if(b) b.textContent = lvl+' / 1000'; const c=document.getElementById('wheelPoints'); if(c) c.textContent = window.sehPoints||0; };
-// ===== جيمايل: حساب واحد فقط - جهاز واحد = حساب واحد - بلا تبديل قواعد =====
 function checkOneAccountPerDevice(user){
   if(!user) return true;
   let saved = localStorage.getItem('seh_device_uid');
@@ -304,7 +406,6 @@ window.addPoints = async function(n) {
     return true;
   } catch(e){ console.log('Points blocked', e.message); return false; }
 };
-// ===== عجلة الحظ: زيادة نقاط العجلة - بلا تبديل القواعد =====
 window.sehAddWheelPoints = async function(n){
   if(!window.sehUser) return false;
   sehCheckDay();
@@ -367,6 +468,46 @@ window.renderLeaderboardReal = async function() {
     document.getElementById('myNameLB').textContent = myName; document.getElementById('myRankLB').textContent = 'Your Rank: #' + myRank + ' • ⭐ ' + myPoints + ' Points'; document.getElementById('myLevelLB').textContent = '⭐ LEVEL ' + myLevel + ' / 1000';
   } catch(e){ console.log("Leaderboard error", e); }
 };
+const SEH_MUSIC = {
+  ctx:null, timer:null, current:null, btn:null,
+  notes: {
+    chill: [262, 330, 392, 440, 392, 330],
+    epic: [220, 220, 262, 330, 392, 440, 392, 330],
+    happy: [523, 659, 784, 659, 784, 880, 784, 659]
+  },
+  play(type, btn){
+    this.stop(true);
+    if(!this.ctx) this.ctx = new (window.AudioContext||window.webkitAudioContext)();
+    this.ctx.resume();
+    this.current = type; this.btn = btn;
+    let i = 0;
+    const speed = type==='epic' ? 280 : type==='happy' ? 220 : 450;
+    const playNote = () => {
+      const freq = this.notes[type][i % this.notes[type].length];
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type==='epic' ? 'sawtooth' : 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.4);
+      osc.connect(gain); gain.connect(this.ctx.destination);
+      osc.start(); osc.stop(this.ctx.currentTime + 0.4);
+      i++;
+    };
+    playNote();
+    this.timer = setInterval(playNote, speed);
+    if(btn) btn.textContent = '⏸️ Playing...';
+    const names = { chill:'🌙 Chill', epic:'🔥 Epic', happy:'🎉 Happy' };
+    document.getElementById('musicNow').textContent = 'Now Playing: ' + names[type];
+  },
+  stop(silent){
+    if(this.timer) clearInterval(this.timer);
+    this.timer = null;
+    if(this.btn && !silent) this.btn.textContent = '▶️ Play';
+    this.btn = null;
+    if(!silent) document.getElementById('musicNow').textContent = '';
+  }
+};
 </script>
 <script>
 document.getElementById('todayDate').innerText = "📅 " + new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -379,7 +520,6 @@ function tryOpenLocked(name,el){ if(getPoints()<1000){ alert('🔒 You need 1000
 function getStars(){ return parseInt(localStorage.getItem('seh_stars')||'0'); }
 function updateStarsUI(){ let s=getStars(); let el=document.getElementById('starsText'); if(el) el.textContent=`⭐ Stars: ${s} / 30`; let btn=document.getElementById('dailyBtn'); let today=new Date().toDateString(); let last=localStorage.getItem('seh_daily_last'); if(btn){ if(last==today){ btn.textContent='✅ Already claimed today - Come back tomorrow'; btn.disabled=true; btn.style.opacity='.6'; } else { btn.textContent='Claim +5 ⭐ Today'; btn.disabled=false; btn.style.opacity='1'; } } }
 async function claimDaily(){ let today=new Date().toDateString(); if(localStorage.getItem('seh_daily_last')==today){ alert('Already claimed today!'); return; } let s=getStars()+5; localStorage.setItem('seh_daily_last',today); if(s>=30){ s=s-30; localStorage.setItem('seh_stars',s); await addPoints(5); alert('🎉 30 Stars! You got +5 Points!'); } else { localStorage.setItem('seh_stars',s); } updateStarsUI(); document.getElementById('dailyMsg').textContent='You got +5 ⭐! Come back tomorrow.'; }
-// ===== عجلة الحظ - حركة + نفاخات =====
 const WHEEL_PRIZES = [
   { label: '+5', points: 5, emoji: '⭐' },
   { label: 'TRY AGAIN', points: 0, emoji: '😅' },
