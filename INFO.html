@@ -24,50 +24,63 @@
 <hr>
 <style>
 fieldset{max-width:650px;margin:15px auto}
-.steps{text-align:center;font-weight:800;color:#B7791F;margin:10px 0}
+.steps{text-align:center;font-weight:800;color:#111;margin:10px 0}
 .steps span{background:#E9C46A;color:#111;padding:5px 12px;border-radius:20px}
-.top-nav{display:flex;justify-content:space-between;max-width:650px;margin:0 auto;align-items:center}
+.top-nav{display:flex;justify-content:space-between;max-width:900px;margin:0 auto;align-items:center}
 .back-btn{background:#111;color:white;border:none;padding:10px 18px;border-radius:12px;font-size:16px;cursor:pointer}
 .btn-next{width:100%;padding:14px;border:none;border-radius:13px;background:#111;color:#fff;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
 .btn-confirm{width:100%;padding:15px;border:none;border-radius:13px;background:#22c55e;color:white;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px}
-.btn-login{width:100%;padding:15px;border:none;border-radius:13px;background:#0866ff;color:white;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px}
+.btn-login{width:100%;padding:15px;border:none;border-radius:13px;background:#111;color:white;font-weight:900;font-size:17px;cursor:pointer;margin-top:10px}
 input.error{border:2px solid red !important}
 .err-msg{color:red;font-weight:bold;text-align:center;display:none}
-/* ===== PROFILE CLEAN - بلا كثرة الزواق ===== */
-.profile-card{background:#fff;border-radius:20px;max-width:500px;margin:16px auto;border:1px solid #eee;box-shadow:0 6px 20px rgba(0,0,0,.06);overflow:hidden;padding:0}
-.profile-top{text-align:center;padding:28px 20px 18px;border-bottom:1px solid #f0f0f0}
-.profile-avatar{width:92px;height:92px;border-radius:50%;background:#111;color:#E9C46A;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;border:3px solid #E9C46A;overflow:hidden;cursor:pointer;margin:0 auto;flex-shrink:0}
+/* ===== PROFILE - أبيض + رمادي + دهبي مفتوح ===== */
+body{background:#F5F5F5}
+.profile-card{background:#fff;border-radius:18px;max-width:900px;margin:16px auto;border:2px solid #E9C46A;overflow:hidden;padding:0;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+
+/* ===== 🔥 البلاصة الفوقانية - 3 ألوان كيتحركو: أزرق + وردي + أصفر ===== */
+.profile-top{text-align:center;padding:32px 20px 22px;border-bottom:2px solid #E9C46A;position:relative;overflow:hidden;
+background:linear-gradient(120deg,#2196F3,#F48FB1,#FFC107,#2196F3,#F48FB1,#FFC107);
+background-size:300% 300%;
+animation:sehMove 6s ease infinite;
+}
+@keyframes sehMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+.profile-top h2, .profile-top p{position:relative;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.profile-avatar{width:102px;height:102px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;border:3px solid #fff;overflow:hidden;cursor:pointer;margin:0 auto;flex-shrink:0;position:relative;z-index:2;box-shadow:0 6px 18px rgba(0,0,0,.30)}
 .profile-avatar img{width:100%;height:100%;object-fit:cover}
-.level-badge{background:#111;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block;margin-top:10px}
-.profile-body{padding:18px}
-.progress{background:#f1f1f1;height:10px;border-radius:20px;margin-top:14px;overflow:hidden}
+.level-badge{background:#111;color:#fff;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:800;display:inline-block;margin-top:12px;position:relative;z-index:2}
+.profile-body{padding:22px;background:#fff}
+.progress{background:#EDEDED;height:10px;border-radius:20px;margin-top:14px;overflow:hidden}
 .progress div{height:100%;background:#E9C46A;border-radius:20px;transition:.5s}
-.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
-.stat-box{background:#fafafa;border:1px solid #eee;border-radius:14px;padding:14px 5px;text-align:center}
-.stat-box b{font-size:22px;display:block;color:#111}
-.stat-box span{font-size:12px;color:#888}
-.streak-box{background:#FFF8E1;border:1px solid #E9C46A;border-radius:14px;padding:12px;text-align:center;margin-bottom:14px}
-.streak-box b{font-size:16px}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.info-item{background:#fafafa;border:1px solid #eee;border-radius:12px;padding:12px}
-.info-item small{font-size:11px;font-weight:800;color:#888;text-transform:uppercase}
-.info-item b{font-size:13px;display:block;margin-top:4px;word-break:break-word;color:#111}
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0}
+.stat-box{background:#F7F7F7;border:1px solid #E9C46A;border-radius:14px;padding:18px 5px;text-align:center}
+.stat-box b{font-size:28px;display:block;color:#111}
+.stat-box span{font-size:13px;color:#666;font-weight:700}
+.streak-box{background:#FFFDF5;border:1px solid #E9C46A;border-radius:14px;padding:13px;text-align:center;margin-bottom:14px}
+.streak-box b{font-size:16px;color:#111}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info-item{background:#fff;border:1px solid #E5E5E5;border-radius:14px;padding:14px}
+.info-item small{font-size:11px;font-weight:800;color:#999;text-transform:uppercase}
+.info-item b{font-size:15px;display:block;margin-top:4px;word-break:break-word;color:#111}
 .btn-pro{width:100%;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;margin-top:10px}
-.btn-gold{background:#111;color:#fff}
-.btn-white{background:#f1f1f1;color:#111}
-.btn-red{background:#fff;color:#ff3b30;border:1px solid #ff3b30}
-.btn-dark{background:#fff;color:#111;border:1px solid #ddd}
+.btn-gold{background:#111;color:#E9C46A}
+.btn-white{background:#22c55e;color:#fff}
+.btn-red{background:#fff;color:#FF3B30;border:2px solid #FF3B30}
+.btn-dark{background:#F1F1F1;color:#111;border:1px solid #DDD}
 </style>
-<!-- PROFILE - CLEAN DESIGN -->
+<!-- PROFILE -->
 <div id="profileBox" class="profile-card" style="display:none">
   <div class="profile-top">
     <div class="profile-avatar" id="dashAvatar" onclick="document.getElementById('photoInput').click()">S</div>
-    <h2 id="dashName" style="margin:12px 0 0;font-size:23px;line-height:1.1">Soufyane</h2>
-    <p id="dashCity" style="margin:5px 0 0;color:#888;font-size:13px">Martil • Morocco 🇲🇦</p>
+    <h2 id="dashName" style="margin:12px 0 0;font-size:24px;line-height:1.1;color:#fff">Soufyane</h2>
+    <p id="dashCity" style="margin:5px 0 0;color:#fff;font-size:13px;font-weight:700">Martil • Morocco 🇲🇦</p>
     <span class="level-badge" id="dashLevel">⭐ LEVEL 1 / 1000</span>
   </div>
   <div class="profile-body">
-    <div class="streak-box"><span style="font-size:20px">🔥</span> <b id="streakText">Streak: 1 Day</b><br><small id="streakSub" style="color:#888">Come back tomorrow for +5 Points</small></div>
+    <div class="streak-box"><span style="font-size:18px">🔥</span> <b id="streakText">Streak: 1 Day</b><br><small id="streakSub" style="color:#888">Come back tomorrow for +5 Points</small></div>
     <div class="progress"><div id="levelBar" style="width:0%"></div></div>
     <p id="levelText" style="font-size:12px;text-align:right;color:#888;margin-top:6px">0 / 50 points to next level</p>
     <div class="stats-row">
@@ -85,7 +98,7 @@ input.error{border:2px solid red !important}
       <div class="info-item"><small data-i18n="time_label">🕒 Time</small><b id="infoTime">-</b></div>
       <div class="info-item"><small>🌍 Language</small><b id="infoLang">-</b></div>
     </div>
-    <p id="infoAbout" style="background:#fafafa;border:1px solid #eee;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:12px 0 0;color:#333">-</p>
+    <p id="infoAbout" style="background:#F7F7F7;border:1px solid #E9C46A;padding:14px;border-radius:14px;font-size:14px;line-height:1.7;margin:14px 0 0;color:#333">-</p>
     <div id="badgesBox" style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap"></div>
     <button class="btn-pro btn-gold" onclick="location.href='GAME.html'" data-i18n="go_games">🎮 Go To Games</button>
     <button class="btn-pro btn-white" onclick="editProfile()" data-i18n="edit_info">✏️ Edit My Info</button>
@@ -100,24 +113,24 @@ input.error{border:2px solid red !important}
 <div id="allSteps">
 <div id="loginBox" style="display:none">
   <h1 align="center" data-i18n="welcome_back">Welcome Back 👋</h1>
-  <p style="text-align:center;color:#B7791F;font-weight:bold" id="loginWelcome"></p>
+  <p style="text-align:center;color:#111;font-weight:bold" id="loginWelcome"></p>
   <fieldset>
     <legend>LOGIN</legend>
     <label data-i18n="email_label">Email:</label><br><input type="email" id="loginEmail" maxlength="120" autocomplete="email" placeholder="Enter your email"><br>
     <label data-i18n="password_label">Password:</label><br><input type="password" id="loginPass" autocomplete="current-password" maxlength="64" placeholder="Enter your password"><br>
     <div style="display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px">
       <label style="display:flex;align-items:center;gap:6px;font-weight:normal;margin:0"><input type="checkbox" onclick="document.getElementById('loginPass').type=this.checked?'text':'password'" style="width:18px"> <span data-i18n="show_pass">Show password</span></label>
-      <a href="#" onclick="showReset();return false;" style="color:#0866ff;font-size:13px;font-weight:700;text-decoration:none" data-i18n="forgot_pass">Forgot password?</a>
+      <a href="#" onclick="showReset();return false;" style="color:#111;font-size:13px;font-weight:700;text-decoration:none" data-i18n="forgot_pass">Forgot password?</a>
     </div>
     <p id="loginError" class="err-msg"></p>
     <button class="btn-login main-cta" onclick="doLogin()" data-i18n="login_btn">LOGIN ➡️</button>
-    <p style="text-align:center;font-size:13px;margin-top:12px"><span data-i18n="no_account">No account yet?</span> <a href="#" onclick="showRegister();return false;" style="color:#0866ff;font-weight:800" data-i18n="create_one">Create one</a></p>
+    <p style="text-align:center;font-size:13px;margin-top:12px"><span data-i18n="no_account">No account yet?</span> <a href="#" onclick="showRegister();return false;" style="color:#111;font-weight:800" data-i18n="create_one">Create one</a></p>
   </fieldset>
 </div>
 <div id="step1" style="display:none">
   <p class="steps"><span>STEP 1 / 3</span> - <span data-i18n="step1_title">Personal Info</span></p>
   <h1 align="center" data-i18n="signup_first">Sign Up - First Time</h1>
-  <p style="text-align:center;color:#B7791F;font-weight:bold" data-i18n="signup_sub">Create your account, only one time</p>
+  <p style="text-align:center;color:#111;font-weight:bold" data-i18n="signup_sub">Create your account, only one time</p>
   <fieldset>
     <legend data-i18n="personal_info">PERSONAL INFORMATION</legend>
     <label data-i18n="name_label">Name:</label><br><input type="text" id="userName" maxlength="50" autocomplete="given-name" placeholder="Your name"><br>
@@ -134,7 +147,7 @@ input.error{border:2px solid red !important}
     <label data-i18n="address_label">Address:</label><br><input type="text" id="userAddress" placeholder="Your address"><br>
     <p id="errorMsg" class="err-msg"></p>
     <button class="btn-next main-cta" onclick="goToStep2()" data-i18n="next_btn">NEXT ➡️</button>
-    <p style="text-align:center;font-size:13px;margin-top:10px"><span data-i18n="already_have">Already have an account?</span> <a href="#" onclick="showLoginBox();return false;" style="color:#0866ff;font-weight:800" data-i18n="login_btn">Login</a></p>
+    <p style="text-align:center;font-size:13px;margin-top:10px"><span data-i18n="already_have">Already have an account?</span> <a href="#" onclick="showLoginBox();return false;" style="color:#111;font-weight:800" data-i18n="login_btn">Login</a></p>
   </fieldset>
 </div>
 <div id="step2" style="display:none">
@@ -170,7 +183,7 @@ input.error{border:2px solid red !important}
     <label>Spanish</label><input type="radio" name="lang" value="Spanish"><br>
     <input type="range" id="rangeSpanish" min="0" max="100" value="50"><span id="valSpanish">50%</span><br>
     <h1 align="center" data-i18n="hobbies_title">Hobbies</h1>
-    <span data-i18n="choose_hobby">Choose the best hobby:</span> <b style="color:#B7791F" data-i18n="hobby_note">(Used only for your profile, not for password recovery)</b><br>
+    <span data-i18n="choose_hobby">Choose the best hobby:</span> <b style="color:#111" data-i18n="hobby_note">(Used only for your profile, not for password recovery)</b><br>
     <select id="userHobby">
       <option>Playing football</option><option>Reading books</option><option>Watching movies</option><option>Writing stories</option><option>Others</option>
     </select>
@@ -186,7 +199,7 @@ input.error{border:2px solid red !important}
     </div>
     <p style="color:#666;font-size:13px" data-i18n="forgot_desc">We will send you a secure link to your email to reset your password.</p>
     <label data-i18n="email_label">Your Email:</label><input type="email" id="resetEmail" placeholder="Enter your email" style="width:100%;padding:11px;margin:6px 0 10px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box">
-    <button onclick="saveNewPass()" style="width:100%;padding:13px;background:#0866ff;color:white;border:none;border-radius:10px;font-weight:800;cursor:pointer" data-i18n="send_reset">Send Reset Link</button>
+    <button onclick="saveNewPass()" style="width:100%;padding:13px;background:#111;color:white;border:none;border-radius:10px;font-weight:800;cursor:pointer" data-i18n="send_reset">Send Reset Link</button>
     <button onclick="closeReset()" style="width:100%;padding:10px;background:transparent;border:none;color:#65676b;cursor:pointer;margin-top:5px" data-i18n="cancel_btn">Cancel</button>
     <p id="resetMsg2" style="color:green;font-size:13px;text-align:center"></p>
   </div>
@@ -201,10 +214,8 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 window.__seh = { auth, db, getUser: ()=> auth.currentUser };
-// ===== LEVEL على 1000 - نفس الحساب في كل الموقع =====
 window.getLevelFromPoints = function(p){ let lvl = Math.floor((p||0)/50)+1; if(lvl>1000) lvl=1000; if(lvl<1) lvl=1; return lvl; };
 window.getPointsToNextLevel = function(p){ return 50 - ((p||0)%50); };
-// ===== FIX: Firebase هو الأصل - localStorage غير للعرض =====
 window.sehPoints = 0;
 function sehGetPoints(){ return window.sehPoints || 0; }
 async function syncPointsFromFirebase(user){
@@ -239,7 +250,6 @@ function updateStreak(){
 }
 onAuthStateChanged(auth, async (user)=>{
   if(user){
-    // جهاز واحد = حساب واحد
     let saved = localStorage.getItem('seh_device_uid');
     if(saved && saved !== user.uid){ alert('This device already has an account! Please login with the first account.'); await signOut(auth); return; }
     if(!saved) localStorage.setItem('seh_device_uid', user.uid);
@@ -251,7 +261,6 @@ onAuthStateChanged(auth, async (user)=>{
 });
 window.__doFirebaseLogin = async (email, pass)=> signInWithEmailAndPassword(auth, email, pass);
 window.__doFirebaseSignup = async (email, pass, profile)=>{
-  // منع حساب ثاني من نفس الجهاز
   let saved = localStorage.getItem('seh_device_uid');
   if(saved){ throw new Error('This device already has an account! Please login with the first account.'); }
   const cred = await createUserWithEmailAndPassword(auth, email, pass);
@@ -385,7 +394,7 @@ function showProfile(acc){
   if(points>=50) badges.push('⭐ Level 2');
   if(points>=500) badges.push('👑 500 Points');
   if(points>=5000) badges.push('💎 5000 Points - Legend');
-  document.getElementById('badgesBox').innerHTML=badges.map(b=>'<span style="background:#111;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">'+b+'</span>').join('')||'<span style="color:#aaa;font-size:13px">Play to earn badges 🏆</span>';
+  document.getElementById('badgesBox').innerHTML=badges.map(b=>'<span style="background:#111;color:#E9C46A;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">'+b+'</span>').join('')||'<span style="color:#aaa;font-size:13px">Play to earn badges 🏆</span>';
 }
 function changePhoto(e){
   let file=e.target.files[0]; if(!file) return;
