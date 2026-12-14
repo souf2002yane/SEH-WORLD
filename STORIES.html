@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
 <link rel="stylesheet" href="style.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,18 +77,22 @@ body{font-family:sans-serif; padding:20px; padding-bottom:110px; max-width:999px
 }
 </style>
 
-<div class="top-auth"><span id="userLabel">🔥 SEH WORLD - STORIES</span><span class="level-badge">🏆 <span data-i18n="level">Level</span>: <b id="levelNum">1 / 1000</b></span><span>⭐ <span data-i18n="points">Points</span>: <b id="pointsNum">0</b></span><div style="display:flex;gap:6px"><button id="authBtn">Login / Sign Up</button><button id="sehLangBtn" onclick="SEH_LANG.toggle()" style="background:#fff;color:#111">🌐 عربي</button></div></div>
+<div class="top-auth"><span id="userLabel">🔥 SEH WORLD - STORIES</span><span>⭐ <span data-i18n="points">Points</span>: <b id="pointsNum">0</b></span><div style="display:flex;gap:6px"><button id="authBtn">Login / Sign Up</button><button id="sehLangBtn" onclick="SEH_LANG.toggle()" style="background:#fff;color:#111">🌐 عربي</button></div></div>
 
 <form autocomplete="off" onsubmit="return false;" style="margin:0">
   <input type="text" name="seh_search_xyz_987" id="searchBox" placeholder="🔍 Search stories (e.g. lion, honest, phone...)" onkeyup="searchStory()" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" onblur="this.setAttribute('readonly','readonly')" style="width:100%; padding:12px 18px; border-radius:25px; border:2px solid #ddd; outline:none; font-size:15px; margin-bottom:20px;">
 </form>
-
-<h1 data-i18n="stories_title">📚 15 Stories</h1>
-<p style="color:#666;font-size:14px;line-height:1.6">4 stories are free for everyone. Stories 5 to 15 can be unlocked forever with <b>1000 Points</b> each. Play games, earn points, unlock stories. All stories are original works by Soufyane El Haddaoui.</p>
-<p style="color:#666;font-size:14px;line-height:1.6" dir="rtl">4 قصص مجانية للجميع. القصص من 5 حتى 15 يمكنك فتحها للأبد بـ <b>1000 نقطة</b> لكل قصة. العب، اجمع النقاط، افتح القصص. جميع القصص أصلية من كتابة سفيان الحدادوي.</p>
+<fieldset>
+   <legend data-i18n="stories_title" style="padding:19px 26px ;font-size:18px" >📚 15 Stories</legend>
+<p style="color:#666;font-size:14px;line-height:1.6">4 stories are free for everyone. Stories 5 to 15 can be unlocked forever with <b>1000 Points</b> each. Play games, earn points, unlock stories.</p>
+<p style="color:#666;font-size:14px;line-height:1.6" dir="rtl">4 قصص مجانية للجميع. القصص من 5 حتى 15 يمكنك فتحها للأبد بـ <b>1000 نقطة</b> لكل قصة. العب، اجمع النقاط، افتح القصص.  .</p>
+</fieldset>
 <button type="button" class="main-cta" onclick="toggleStory(1)" data-i18n="read_now">📖 READ A STORY NOW</button>
 
 <div id="storiesContainer"><p style="text-align:center;color:#888;padding:20px">Loading stories... ⏳</p></div>
+<!-- زيد غير هاد الزر مورا READ NOW - ما تبدل والو آخر -->
+<button onclick="location.href='VIDEO.html'" type="button" class="main-cta">🎬 WATCH VIDEO STORIES → <br>
+  <span style="font-size:12px;font-weight:normal;">شاهد قصص الفيديو</span></button>
 
 <div id="authModal" class="auth-modal"><div class="auth-box">
 <h3 id="authTitle">Login</h3>

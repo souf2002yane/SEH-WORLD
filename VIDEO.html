@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Stories – SEH World | 10 New Stories</title>
+<meta name="description" content="Watch 10 new original video stories in Arabic with English translation ."><meta name="author" content="Soufyane El Haddaoui">
+<link rel="canonical" href="https://souf2002yane.github.io/SEH-WORLD/VIDEO.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SEH World">
+<meta property="og:title" content="Short Stories – SEH World | Video Stories">
+<meta property="og:description" content="Video Stories. Read, comment, like and watch stories .">
+<meta property="og:url" content="https://souf2002yane.github.io/SEH-WORLD/VIDEO.html">
+</head>
+<body>
+<br><br>
+<style>
+body{font-family:sans-serif;padding:20px;padding-bottom:110px;max-width:999px;margin:auto;background:#0f0f1a;color:#fff}
+.top-auth{display:flex;justify-content:space-between;align-items:center;background:#111;color:#fff;padding:10px 14px;border-radius:14px;margin-bottom:15px;gap:8px;flex-wrap:wrap;border:1px solid #333}
+.top-auth button{background:#E9C46A;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(135deg,#ff00ff,#793502,#E9C46A);padding:22px;border-radius:20px;text-align:center;margin-bottom:18px}
+.hero h1{margin:0;font-size:24px}.hero p{opacity:.9;font-size:14px;line-height:1.6}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.filter-row button{border:none;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:bold;background:#222;color:#fff}
+.filter-row button.active{background:#E9C46A;color:#111}
+#searchVideo{width:100%;padding:12px 18px;border-radius:25px;border:2px solid #333;outline:none;font-size:15px;margin-bottom:18px;background:#1a1a2e;color:#fff}
+.video-card{background:#fff;color:#111;border-radius:18px;margin-bottom:18px;overflow:hidden;border:1px solid #eee;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.video-thumb{position:relative;cursor:pointer;background:#000}
+.video-thumb img{width:100%;height:220px;object-fit:cover;display:block}
+.play-big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;background:rgba(0,0,0,.35)}
+.duration{position:absolute;right:10px;bottom:10px;background:#000;color:#fff;padding:4px 8px;border-radius:10px;font-size:12px;font-weight:bold}
+.video-body{padding:16px}
+.video-body h3{margin:0 0 8px;font-size:17px;color:#793502}
+.video-body p{color:#555;font-size:14px;line-height:1.6;margin:0}
+.video-body .moral{background:#fff8e1;border-left:4px solid #FFD700;padding:8px 10px;border-radius:8px;margin-top:12px;font-weight:bold;font-size:13.5px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:none;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:13px}
+.btn-watch{background:#ff0000;color:#fff}.btn-read{background:#111;color:#fff}.btn-share{background:#25D366;color:#fff}
+.story-text{display:none;margin-top:12px;line-height:1.7;font-size:14.5px;color:#333;white-space:pre-line}.story-text.show{display:block}
+.note{background:#fff3cd;color:#111;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6;margin-bottom:16px;text-align:center}
+@media(max-width:600px){body{padding:12px;padding-bottom:120px}.video-thumb img{height:180px}}
+</style>
+
+<div class="top-auth"><span data-i18n="video_top_title">🎬 SEH WORLD - VIDEO STORIES</span><span data-i18n="video_top_badge">⭐ 10 New Stories</span><div>
+<button id="sehLangBtn" onclick="SEH_LANG.toggle()" style="background:#fff; color:black">🌐 عربي</button>
+</div></div>
+<button onclick="location.href='STORIES.html'" type="button" class="main-cta"><span data-i18n="video_back_btn">BACK TO 📚 Stories</span></button>
+<div class="hero">
+<h2 data-i18n="video_hero_title">🎬 10 Video Stories</h2><br><hr>
+<p data-i18n="video_hero_sub">Watch the story in Arabic video, then read it in English + Arabic.</p>
+</div>
+<div class="note"><span data-i18n="video_note">The video opens on YouTube and shows you real videos in Fusha Arabic about the same story topic.</span></div>
+<div class="filter-row">
+<button class="active" onclick="filterCat('all',this)"><span data-i18n="video_filter_all">🌍 All</span></button>
+<button onclick="filterCat('Motivation',this)"><span data-i18n="video_filter_motivation">💪 Motivation</span></button>
+<button onclick="filterCat('Success',this)"><span data-i18n="video_filter_success">🚀 Success</span></button>
+<button onclick="filterCat('Kindness',this)"><span data-i18n="video_filter_kindness">❤️ Kindness</span></button>
+<button onclick="filterCat('Family',this)"><span data-i18n="video_filter_family">👨‍👩‍👦 Family</span></button>
+</div>
+
+<input id="searchVideo" data-i18n-placeholder="video_search_placeholder" placeholder="🔍 Search video stories..." onkeyup="searchVideo()">
+
+<div id="videoContainer"></div>
+
+<script src="seh-lang.js"></script>
+<script>
+const SEH_VIDEOS = [
+{id:1,cat:"Motivation",img:"IMAGES/story1.jpeg",dur:"2:05",yt_search:"من الفقر المدقع إلى المليونيرات قصة شاب تحدى المستحيل",title_en:"🎬 1. The Boy Who Sold Water in Summer",title_ar:"🎬 1. الفتى الذي باع الماء في الصيف",
+body_en:`Youssef had no money for school. In summer, the heat was very strong in Casablanca. Everyone was thirsty. Youssef took 5 bottles of cold water from home and sold them in the market. On the first day he earned 10 dirhams. On the second day he earned 20 dirhams. People laughed at him. But he did not stop. After one month, he bought a small fridge. After 3 months, he had his own small shop. His secret was simple: He saw a problem, and he solved it. You do not need a big company to start. You need to see what people need.`,
+body_ar:`لم يكن لدى يوسف مالٌ للمدرسة. وفي فصل الصيف، كان الحر شديداً في مدينة الدار البيضاء. وكان الجميع يشعر بالعطش. فأخذ يوسف خمس قنينات من الماء البارد من بيته وباعها في السوق. وفي اليوم الأول ربح عشرة دراهم. وفي اليوم الثاني ربح عشرين درهماً. فضحك الناس عليه. لكنه لم يتوقف. وبعد شهر واحد، اشترى ثلاجة صغيرة. وبعد ثلاثة أشهر، أصبح لديه متجر صغير خاص به. وكان سره بسيطاً: لقد رأى مشكلة، وقام بحلها. أنت لا تحتاج إلى شركة كبيرة لكي تبدأ. أنت تحتاج فقط إلى أن ترى ما يحتاجه الناس.`,
+moral_en:"Moral: Find a problem, solve it, earn from it.",moral_ar:"العبرة: جد مشكلة، وقم بحلها، واربح منها."},
+{id:2,cat:"Success",img:"IMAGES/story2.jpeg",dur:"2:12",yt_search:"قصة الفتاة التي تعلمت إصلاح الهواتف قصة نجاح",title_en:"🎬 2. The Girl Who Fixed Phones",title_ar:"🎬 2. الفتاة التي كانت تصلح الهواتف",
+body_en:`Salma's phone broke. The repair shop asked for 800 dirhams. She had no money. So she opened YouTube and learned how to fix it herself. She fixed her phone in 2 hours. Her neighbour asked her to fix his phone. Then another neighbour. Then the whole street. After 6 months, Salma opened a small repair corner in her house. She became the best phone fixer in her neighbourhood. She learned one lesson: YouTube is a school if you use it right.`,
+body_ar:`تعطل هاتف سلمى. وطلب منها محل الإصلاح ثمانمئة درهم. ولم يكن لديها مال. ففتحت موقع يوتيوب وتعلمت كيف تصلحه بنفسها. وأصلحت هاتفها في ساعتين. ثم طلب منها جارها أن تصلح هاتفه. ثم جار آخر. ثم الحي كله. وبعد ستة أشهر، فتحت سلمى ركناً صغيراً للإصلاح في بيتها. وأصبحت أفضل من يصلح الهواتف في حيها. وتعلمت درساً واحداً: إن يوتيوب مدرسة إذا استعملته بطريقة صحيحة.`,
+moral_en:"Moral: Learn a skill, it will pay you forever.",moral_ar:"العبرة: تعلم مهارة، فإنها ستدفع لك إلى الأبد."},
+{id:3,cat:"Motivation",img:"IMAGES/story3.jpeg",dur:"1:58",yt_search:"قصة الطالب الذي أصبح دكتور قلب في لندن بفضل معلمه",title_en:"🎬 3. The Teacher Who Never Gave Up On Me",title_ar:"🎬 3. الأستاذ الذي لم يتخلَّ عني",
+body_en:`Adam failed 3 times in school. Everyone said he is stupid. Only one teacher believed in him. That teacher stayed after class every day to help him. He said: You are not stupid, you just learn differently. Adam started to believe. He studied slowly, day by day. One year later, Adam became the first in his class. When they asked him how, he said: One teacher changed my life. Never underestimate the power of one person who believes in you.`,
+body_ar:`رسب آدم ثلاث مرات في المدرسة. وقال الجميع إنه غبي. وأستاذ واحد فقط آمن به. وكان ذلك الأستاذ يبقى بعد الحصة كل يوم ليساعده. وقال له: أنت لست غبياً، أنت فقط تتعلم بطريقة مختلفة. فبدأ آدم يؤمن بنفسه. ودرس ببطء، يوماً بعد يوم. وبعد سنة واحدة، أصبح آدم الأول في قسمه. وعندما سألوه كيف فعل ذلك، قال: أستاذ واحد غيّر حياتي. لا تستهين أبداً بقوة شخص واحد يؤمن بك.`,
+moral_en:"Moral: One believer can change your life.",moral_ar:"العبرة: شخص واحد يؤمن بك قد يغيّر حياتك."},
+{id:4,cat:"Success",img:"IMAGES/story4.jpeg",dur:"2:20",yt_search:"قصة متجر صغير أصبح كبيرا قصة نجاح تجارة",title_en:"🎬 4. The Small Shop That Became Big",title_ar:"🎬 4. المتجر الصغير الذي أصبح كبيراً",
+body_en:`Hassan had a very small shop, only 2 meters. Big shops laughed at him. But Hassan had a secret: He smiled to every customer. He remembered their names. He gave them good service. Customers left big shops and came to Hassan. After 2 years, Hassan bought the big shop next to him. The big shop owners asked: How? He said: People do not buy from shops, they buy from people they love.`,
+body_ar:`كان لدى حسن متجر صغير جداً، لا يتجاوز مترين. وضحكت عليه المتاجر الكبيرة. لكن حسن كان لديه سر: كان يبتسم لكل زبون. وكان يتذكر أسماءهم. وكان يقدم لهم خدمة جيدة. فترك الزبائن المتاجر الكبيرة وجاءوا إلى حسن. وبعد سنتين، اشترى حسن المتجر الكبير الذي بجانبه. فسأله أصحاب المتاجر الكبيرة: كيف فعلت ذلك؟ فقال: الناس لا يشترون من المتاجر، بل يشترون ممن يحبونهم.`,
+moral_en:"Moral: Kindness is the best marketing.",moral_ar:"العبرة: اللطف هو أفضل تسويق."},
+{id:5,cat:"Motivation",img:"IMAGES/story5.jpeg",dur:"2:02",yt_search:"قصة شاب كاد يحذف موقعه قصة تحفيزية",title_en:"🎬 5. The Night I Almost Deleted My Website",title_ar:"🎬 5. الليلة التي كدت أحذف فيها موقعي",
+body_en:`Soufyane built a website. Zero visitors for 3 months. He was tired. One night at 2 AM, he put his finger on Delete. He was about to delete everything. Then a message came: Brother, your website helped me learn HTML. Thank you. That one message stopped the delete. Today that website has thousands of visitors. If you are about to quit, wait one more night. Your message is coming.`,
+body_ar:`بنى سفيان موقعاً. وظل بدون زوار لمدة ثلاثة أشهر. وكان متعباً. وفي إحدى الليالي، في الساعة الثانية صباحاً، وضع إصبعه على زر الحذف. وكان على وشك حذف كل شيء. ثم وصلته رسالة: أخي، لقد ساعدني موقعك في تعلم HTML. شكراً لك. فأوقفت تلك الرسالة الواحدة عملية الحذف. واليوم أصبح لذلك الموقع آلاف الزوار. وإذا كنت على وشك الاستسلام، فانتظر ليلة واحدة أخرى. فرسالتك قادمة.`,
+moral_en:"Moral: Do not delete your dream one night before success.",moral_ar:"العبرة: لا تحذف حلمك في الليلة التي تسبق النجاح."},
+{id:6,cat:"Success",img:"IMAGES/story6.jpeg",dur:"2:15",yt_search:"تعلم الإنجليزية من القصص قصة واقعية مؤثرة",title_en:"🎬 6. The Boy Who Learned English From Cartoons",title_ar:"🎬 6. الفتى الذي تعلم الإنجليزية من الرسوم المتحركة",
+body_en:`Karim did not have money for English school. He watched cartoons in English every day. He repeated every word. His friends laughed: Cartoons are for kids! But after one year, Karim spoke English better than everyone. He got a job in a company because of his English. His friends asked: How? He said: I did not watch cartoons, I studied with cartoons.`,
+body_ar:`لم يكن لدى كريم مال لمدرسة اللغة الإنجليزية. وكان يشاهد الرسوم المتحركة باللغة الإنجليزية كل يوم. وكان يردد كل كلمة. فضحك عليه أصدقاؤه وقالوا: الرسوم المتحركة للأطفال! لكن بعد سنة واحدة، أصبح كريم يتكلم الإنجليزية أفضل من الجميع. وحصل على وظيفة في شركة بسبب لغته الإنجليزية. فسأله أصدقاؤه: كيف فعلت ذلك؟ فقال: أنا لم أشاهد الرسوم المتحركة، بل درست بها.`,
+moral_en:"Moral: Use what you have to learn what you need.",moral_ar:"العبرة: استعمل ما لديك لتتعلم ما تحتاجه."},
+{id:7,cat:"Kindness",img:"IMAGES/story7.jpeg",dur:"1:55",yt_search:"سائق تاكسي أمين أعاد المال قصة حقيقية المغرب",title_en:"🎬 7. The Honest Taxi Driver",title_ar:"🎬 7. سائق سيارة الأجرة الأمين",
+body_en:`A woman forgot her bag in a taxi. Inside was 20000 dirhams for her son's operation. The driver found it. He could keep it. But he drove back 2 hours to return it. The woman cried and said: You saved my son. The driver said: I am a driver, but my honesty is my licence. Months later, that woman's son became a doctor and helped the driver's family for free. Honesty always returns.`,
+body_ar:`نسيت امرأة حقيبتها في سيارة أجرة. وكان بداخلها عشرون ألف درهم لعملية ابنها. فوجدها السائق. وكان بإمكانه الاحتفاظ بها. لكنه قاد ساعتين ليُعيدها. فبكت المرأة وقالت: لقد أنقذت ابني. فقال السائق: أنا سائق، لكن أمانتي هي رخصتي. وبعد أشهر، أصبح ابن تلك المرأة طبيباً وساعد عائلة السائق مجاناً. إن الأمانة تعود دائماً.`,
+moral_en:"Moral: Honesty is the real licence of life.",moral_ar:"العبرة: الأمانة هي الرخصة الحقيقية للحياة."},
+{id:8,cat:"Family",img:"IMAGES/story8.jpeg",dur:"2:08",yt_search:"وصفة الجدة السرية قصة مؤثرة بر الوالدين",title_en:"🎬 8. My Grandmother's Secret Recipe",title_ar:"🎬 8. وصفة جدتي السرية",
+body_en:`His grandmother made the best couscous in Morocco. Everyone asked for the recipe. She always smiled and said: Secret. When she became old, she called her grandson and said: The secret is not in the couscous. The secret is love. I cook with love, that is why it tastes different. That day he understood: The secret of every success is to do it with love.`,
+body_ar:`كانت جدته تصنع أفضل كسكس في المغرب. وكان الجميع يطلب الوصفة. وكانت دائماً تبتسم وتقول: إنه سر. وعندما تقدمت في السن، نادت حفيدها وقالت: السر ليس في الكسكس. السر هو الحب. أنا أطبخ بحب، ولهذا مذاقه مختلف. وفي ذلك اليوم فهم: إن سر كل نجاح هو أن تفعله بحب.`,
+moral_en:"Moral: Do it with love, it will taste different.",moral_ar:"العبرة: افعله بحب، سيكون مذاقه مختلفاً."},
+{id:9,cat:"Family",img:"IMAGES/story9.jpeg",dur:"2:10",yt_search:"بر الوالدين قصة الابن الذي ساعد أمه قصة مؤثرة",title_en:"🎬 9. The Boy Who Helped His Mother",title_ar:"🎬 9. الفتى الذي ساعد أمه",
+body_en:`His mother cleaned houses to feed him. He was ashamed to tell his friends. One day he went with her to clean a house. He saw how hard she worked. He cried and said: Mama, one day I will buy you a house, you will never clean again. He studied hard, worked hard, and after 5 years he bought her a small house. On the first day in the new house, his mother said: My son, you already bought me the world when you respected my work.`,
+body_ar:`كانت أمه تنظف البيوت لتطعمه. وكان يخجل أن يخبر أصدقاءه. وفي يوم من الأيام ذهب معها لتنظيف بيت. فرأى كم تعمل بجد. فبكى وقال: يا أمي، يوماً ما سأشتري لك بيتاً، ولن تنظفي أبداً. فدرس بجد، وعمل بجد، وبعد خمس سنوات اشترى لها بيتاً صغيراً. وفي أول يوم في البيت الجديد، قالت أمه: يا بني، لقد اشتريت لي الدنيا عندما احترمت عملي.`,
+moral_en:"Moral: Respect your mother's work, it is your first school.",moral_ar:"العبرة: احترم عمل أمك، فهو مدرستك الأولى."},
+{id:10,cat:"Motivation",img:"IMAGES/story10.jpeg",dur:"2:18",yt_search:"قصة نجاح شاب مغربي من الدار البيضاء من الصفر",title_en:"🎬 10. The Dream That Started In Casablanca",title_ar:"🎬 10. الحلم الذي بدأ في الدار البيضاء",
+body_en:`In a small room in Casablanca, a boy had a dream: To build a website for all Morocco. He had only an old phone. No money, no team, no office. People said: Impossible. But he wrote one line of code every day. Day 1, day 100, day 365. Today his website is SEH World. And he says to you: If a boy from Casablanca can do it with an old phone, you can do it too. Your dream is waiting for you to start.`,
+body_ar:`في غرفة صغيرة في مدينة الدار البيضاء، كان فتى لديه حلم: أن يبني موقعاً لكل المغرب. ولم يكن لديه إلا هاتف قديم. لا مال، ولا فريق، ولا مكتب. وقال الناس: هذا مستحيل. لكنه كان يكتب سطراً واحداً من الأكواد كل يوم. اليوم الأول، اليوم المئة، اليوم الثلاثمئة والخامس والستون. واليوم موقعه هو SEH World. وهو يقول لك: إذا استطاع فتى من الدار البيضاء أن يفعلها بهاتف قديم، فأنت تستطيع أيضاً. إن حلمك ينتظرك لكي تبدأ.`,
+moral_en:"Moral: Your city is not small, your dream is big.",moral_ar:"العبرة: مدينتك ليست صغيرة، حلمك كبير."}
+];
+function isAr(){return (localStorage.getItem('seh_lang')||'en')==='ar'}
+function T(k,fallback){ if(window.SEH_LANG && SEH_LANG.t) return SEH_LANG.t(k); return fallback; }
+function catLabel(cat){
+  if(cat==='Motivation') return T('video_filter_motivation','💪 Motivation').replace('💪 ','');
+  if(cat==='Success') return T('video_filter_success','🚀 Success').replace('🚀 ','');
+  if(cat==='Kindness') return T('video_filter_kindness','❤️ Kindness').replace('❤️ ','');
+  if(cat==='Family') return T('video_filter_family','👨‍👩‍👦 Family').replace('👨‍👩‍👦 ','');
+  return cat;
+}
+function renderVideos(list){
+  const c=document.getElementById('videoContainer'); c.innerHTML='';
+  (list||SEH_VIDEOS).forEach(v=>{
+    const div=document.createElement('div'); div.className='video-card';
+    div.innerHTML=`<div class="video-thumb" onclick="playVideo(${v.id})"><img src="${v.img}" onerror="this.src='IMAGES/story1.jpeg'"><div class="play-big">▶️</div><div class="duration">▶ ${v.dur}</div></div><div class="video-body"><h3>${isAr()?v.title_ar:v.title_en}</h3><p>${T('video_card_desc','Watch the story in Arabic video, then read the full story here.')} | ${catLabel(v.cat)}</p><div class="moral">${isAr()?v.moral_ar:v.moral_en}</div><div class="story-text" id="text${v.id}">${isAr()?v.body_ar:v.body_en}\n\n${isAr()?v.moral_ar:v.moral_en}</div><div class="btn-row"><button class="btn btn-watch" onclick="playVideo(${v.id})">${T('video_btn_watch','▶ Watch Video')}</button><button class="btn btn-read" onclick="toggleText(${v.id})">${T('video_btn_read','📖 Read Story')}</button><button class="btn btn-share" onclick="shareV(${v.id})">${T('video_btn_share','📤 WhatsApp')}</button></div></div>`;
+    c.appendChild(div);
+  });
+}
+function playVideo(id){
+  const v=SEH_VIDEOS.find(x=>x.id===id);
+  const url='https://www.youtube.com/results?search_query='+encodeURIComponent(v.yt_search);
+  window.open(url,'_blank');
+}
+function toggleText(id){ const t=document.getElementById('text'+id); t.classList.toggle('show'); }
+function filterCat(cat,btn){
+  document.querySelectorAll('.filter-row button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
+  if(cat==='all') renderVideos(SEH_VIDEOS); else renderVideos(SEH_VIDEOS.filter(v=>v.cat===cat));
+}
+function searchVideo(){
+  const q=document.getElementById('searchVideo').value.toLowerCase().trim();
+  if(!q) return renderVideos(SEH_VIDEOS);
+  renderVideos(SEH_VIDEOS.filter(v=>(v.title_en+v.title_ar+v.body_en+v.body_ar).toLowerCase().includes(q)));
+}
+function shareV(id){ const v=SEH_VIDEOS.find(x=>x.id===id); const txt='🎬 '+(isAr()?v.title_ar:v.title_en)+' - SEH World\n'+location.href; window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'); }
+renderVideos(SEH_VIDEOS);
+if(window.SEH_LANG){ const o=window.SEH_LANG.apply.bind(window.SEH_LANG); window.SEH_LANG.apply=function(){ o(); renderVideos(SEH_VIDEOS); }; }
+</script>
+<div style="text-align:center;padding:25px 15px 100px;background:#111;color:#fff;font-size:14px"><a href="index.html" style="color:#E9C46A"><span data-i18n="video_footer_home">Home</span></a> · <a href="STORIES.html" style="color:#E9C46A"><span data-i18n="video_footer_stories">Stories</span></a> · <a href="VIDEO.html" style="color:#E9C46A"><span data-i18n="video_footer_video">Video</span></a><p><span data-i18n="video_footer_copy">© 2026 Soufyane El Haddaoui – SEH World · Made in Morocco 🇲🇦</span></p></div>
+</body>
+</html>

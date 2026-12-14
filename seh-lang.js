@@ -33,7 +33,7 @@ const SEH_LANG = {
     game_world: { en: "GAME WORLD", ar: "عالم الألعاب" },
     game_world_desc: {
       en: "Exciting Games - Challenge - Fun - Focus",
-      ar: "ألعاب مشوقة - تحدٍّ - متعة - تركيز",
+      ar: "ألعاب مشوقة - تحدٍّ - متعة - تركيز", 
     },
     enter_world: { en: "ENTER WORLD →", ar: "ادخل العالم ←" },
     story_world: { en: "STORY WORLD", ar: "عالم القصص" },
@@ -227,7 +227,7 @@ const SEH_LANG = {
       ar: "📋 نسخ الرابط وإرساله إلى صديق",
     },
     home_link: { en: "Home", ar: "الرئيسية" },
-    stories_title: { en: "📚 10 Stories", ar: "📚 10 قصص" },
+    stories_title: { en: "📚 15 Stories", ar: "📚 15 قصص" },
     info_title: {
       en: "My Profile & Account – SEH World",
       ar: "ملفي وحسابي – عالم SEH",
@@ -363,12 +363,12 @@ const SEH_LANG = {
       en: "PC: Use Arrow Keys | Phone: Use Buttons",
       ar: "الحاسوب: استخدم الأسهم | الهاتف: استخدم الأزرار",
     },
-    music_title: { en: "🎵 Game Music", ar: "🎵 موسيقى الألعاب" },
+    music_title: { en: "Game Music", ar: "موسيقى الألعاب" },
     music_desc: {
       en: "Background music like real games - Needs Sound Pack",
       ar: "موسيقى خلفية مثل الألعاب الحقيقية - تحتاج إلى حزمة الأصوات",
     },
-    music_play: { en: "🎵 Play Music", ar: "🎵 تشغيل الموسيقى" },
+    music_play: { en: "Play", ar: "تشغيل" },
     music_pause: { en: "⏸ Pause Music", ar: "⏸ إيقاف الموسيقى" },
     music_playing: {
       en: "🎵 Music is playing...",
@@ -474,7 +474,6 @@ const SEH_LANG = {
       en: "⭐ Every win = +5 Points | 🎡 Wheel = up to +100 | 🎁 Daily = +5 Stars",
       ar: "⭐ كل فوز = +5 نقاط | 🎡 العجلة = حتى +100 | 🎁 المكافأة اليومية = +5 نجوم",
     },
-    music_title: { en: "Game Music", ar: "موسيقى الألعاب" },
     music_sub: {
       en: "Choose your vibe - Music plays while you play",
       ar: "اختر الموسيقى التي تناسبك - الموسيقى تعمل أثناء اللعب",
@@ -494,8 +493,35 @@ const SEH_LANG = {
       en: "Fun music for party games",
       ar: "موسيقى ممتعة لألعاب الحفلات",
     },
-    music_play: { en: "Play", ar: "تشغيل" },
     music_stop: { en: "Stop Music", ar: "إيقاف الموسيقى" },
+
+    // ===== VIDEO PAGE - NEW | صفحة الفيديو - جديد - EN is base, AR is Fusha =====
+    video_top_title: { en: "🎬 SEH WORLD - VIDEO STORIES", ar: "🎬 عالم SEH - قصص الفيديو" },
+    video_top_badge: { en: "⭐ 10 New Stories", ar: "⭐ 10 قصص جديدة" },
+    video_back_btn: { en: "BACK TO 📚 Stories", ar: "العودة إلى 📚 القصص" },
+    video_hero_title: { en: "🎬 10 Video Stories", ar: "🎬 10 قصص فيديو" },
+    video_hero_sub: { en: "Watch the story in Arabic video, then read it in English + Arabic.", ar: "شاهد القصة في فيديو باللغة العربية، ثم اقرأها كاملة باللغة الإنجليزية والعربية. عشر قصص جديدة بالكامل." },
+    video_note: { en: "The video opens on YouTube and shows you real videos in Fusha Arabic about the same story topic.", ar: "الفيديو يفتح في يوتيوب، ويعرض لك فيديوات حقيقية باللغة العربية الفصحى حول نفس موضوع القصة." },
+    video_filter_all: { en: "🌍 All", ar: "🌍 الكل" },
+    video_filter_motivation: { en: "💪 Motivation", ar: "💪 تحفيز" },
+    video_filter_success: { en: "🚀 Success", ar: "🚀 نجاح" },
+    video_filter_kindness: { en: "❤️ Kindness", ar: "❤️ لطف" },
+    video_filter_family: { en: "👨‍👩‍👦 Family", ar: "👨‍👩‍👦 عائلة" },
+    video_search_placeholder: { en: "🔍 Search video stories...", ar: "🔍 ابحث عن قصة..." },
+    video_card_desc: { en: "Watch the story in Arabic video, then read the full story here.", ar: "شاهد القصة في فيديو باللغة العربية، ثم اقرأ القصة كاملة هنا." },
+    video_btn_watch: { en: "▶ Watch Video", ar: "▶ شاهد الفيديو" },
+    video_btn_read: { en: "📖 Read Story", ar: "📖 اقرأ القصة" },
+    video_btn_share: { en: "📤 WhatsApp", ar: "📤 واتساب" },
+    video_footer_home: { en: "Home", ar: "الرئيسية" },
+    video_footer_stories: { en: "Stories", ar: "القصص" },
+    video_footer_video: { en: "Video", ar: "الفيديو" },
+    video_footer_copy: { en: "© 2026 Soufyane El Haddaoui – SEH World · Made in Morocco 🇲🇦", ar: "© 2026 سفيان الحدادوي - عالم SEH · صُنع في المغرب 🇲🇦" },
+  },
+  // Helper for VIDEO.html buttons - EN is base
+  t(key) {
+    const entry = this.dict[key];
+    if (!entry) return key;
+    return entry[this.current] || entry.en || key;
   },
   apply() {
     document.documentElement.lang = this.current === "ar" ? "ar" : "en";
@@ -504,6 +530,12 @@ const SEH_LANG = {
       const key = el.getAttribute("data-i18n");
       const entry = this.dict[key];
       if (entry) el.innerText = entry[this.current];
+    });
+    // NEW: placeholders - for VIDEO search + others
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      const entry = this.dict[key];
+      if (entry) el.placeholder = entry[this.current];
     });
     const btn = document.getElementById("sehLangBtn");
     if (btn) btn.innerText = this.current === "en" ? "🌐 عربي" : "🌐 English";
